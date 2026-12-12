@@ -94,7 +94,27 @@ Podczas próby 3B podgląd na żywo w Copilocie wyświetlił czerwony komunikat 
 
 ---
 
-## 6. Rekomendacja końcowa: jakiej ścieżki użyć na UEW?
+## 6. Eksperyment 4: Porównanie 5 modeli na tym samym briefie i silniku v2
+
+Aby sprawdzić, czy jakość zależy od najdroższego modelu AI, czy od **dobrze zaprojektowanego silnika + instrukcji**, uruchomiliśmy ten sam 5-slajdowy brief (*„Wpływ pracy hybrydowej na wydajność małego zespołu IT”*) na 4 kolejnych modelach w CLI/IDE (obok przetestowanego wcześniej Microsoft 365 Copilot):
+
+| Model / Narzędzie | Sposób użycia | Ocena | Czas | Koszt / tokeny | Obserwacja |
+|---|---|---:|---:|---:|---|
+| **Microsoft 365 Copilot** (`Auto`) | Załączony `index.html` (przeglądarka UEW) | **100% stylu UEW** | **~1 min** | **0 zł** (licencja UEW) | Najszybszy, zero instalacji, podgląd na żywo |
+| **Claude Haiku 5.5** | Skill v2 + `engine/` | **21 / 22** | **1 min 34 s** | **~$0,64** (1,71 mln tok.) | Najszybszy agent CLI; 5,5× tańszy od Sonneta przy niemal identycznym efekcie |
+| **Claude Sonnet 5.5** | Skill v2 + `engine/` | **22 / 22** | **3 min 38 s** | **~$3,51** (3,66 mln tok.) | Sam zrobił audyt na zrzutach z Chrome i wyłapał bug `<br>` w panelu notatek silnika |
+| **Gemini 4 Carbon** (`high`) | `AGENTS.md` + `engine/` | **22 / 22** | **10 min 27 s** | w planie | Najbogatsze merytorycznie i wizualnie układy (slajd 2 z `.big` + `.meter`, suma zespołu w tabeli) |
+| **DeepSeek V4.1 Flash Free** | `AGENTS.md` + `engine/` (OpenCode) | **22 / 22** | **10 min 51 s** | **0 zł** (darmowy) | Darmowy model sam zweryfikował 5 stron PDF w Chrome i naprawił 3 kolizje |
+
+![Wykres z testu v2: Claude Sonnet 5.5 ze skillem (22/22)](docs/research/07-sonnet-skill-v2-wykres.png)
+
+![Wykres z testu v2: darmowy DeepSeek V4.1 Flash Free (22/22, 0 zł)](docs/research/08-deepseek-free-v2-wykres.png)
+
+> **Główny wniosek Eksperymentu 4:** wydzielenie gotowego silnika (`engine/uew-slides.css` + `engine/uew-slides.js`) wyrównuje poziom między modelami. Nawet **darmowy DeepSeek**, **tani Haiku (~$0,64)** oraz **uczelniany Microsoft 365 Copilot (0 zł)** osiągają ten sam wysoki poziom wizualny i animacyjny co najdroższe modele.
+
+---
+
+## 7. Rekomendacja końcowa: jakiej ścieżki użyć na UEW?
 
 | Ścieżka | Dla kogo | Co trzeba zainstalować | Jak to działa | Jakość wizualna |
 |---|---|---|---|---|
@@ -104,7 +124,7 @@ Podczas próby 3B podgląd na żywo w Copilocie wyświetlił czerwony komunikat 
 
 ---
 
-## 7. Najważniejsze zasady, które potwierdził ten research
+## 8. Najważniejsze zasady, które potwierdził ten research
 
 1. **Nie każ AI wymyślać silnika od zera.** Oddzielenie gotowego, sprawdzonego silnika (`<style>` + `UEWSlides`) od treści slajdów i `DATA` podnosi jakość nawet w przeglądarkowym Copilocie do poziomu ręcznie dopracowanej prezentacji.
 2. **Zawsze sprawdzaj slajdy wzrokowo, nie tylko w konsoli.** Drobne błędy CSS (jak łamanie `<span>` czy zjedzone spacje w flexboxie) nie zgłaszają żadnych błędów w DevTools.

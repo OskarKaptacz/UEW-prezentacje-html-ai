@@ -60,20 +60,21 @@ Każde kryterium oceniamy w skali **0 / 1 / 2**:
 
 ---
 
-## 3. Tabela wyników
+## 3. Tabela wyników (stan na 12.12.2026)
 
-| Narzędzie / Model | Tryb | Wersja / podejście | Data testu | Wynik | Liczba rund poprawek | Największy plus | Największy minus / wnioski |
-|---|---|---|---:|---:|---:|---|---|
-| Claude Sonnet 5.5 | Claude Code (CLI)* | v1 — same wytyczne (20 pkt) | 2026-12-12 | **19 / 20** (techn.) | 0 | Czysty kod, idealny PDF, sam wyłapał błąd CSS i niespójność danych w briefie | Wizualnie zbyt „płaski” (prosty *wipe*, brak faktury tła i kart-kotwic); 2 drobne bugi CSS |
-| Microsoft 365 Copilot (Auto) | Przeglądarka (konto UEW) | sam link do GitHuba (bez załącznika) | 2026-12-12 | **niezaliczony** (styl) | 0 | Wbudowany Code Interpreter, zapis do OneDrive i podgląd HTML na żywo | **GitHub zwrócił 403** w sandboxie Copilota — nie odczytał wytycznych ani szablonu; wygenerował generyczny ciemny szablon |
-| Microsoft 365 Copilot (Auto) | Przeglądarka (konto UEW) | **załączony `index.html` (silnik UEW)** | 2026-12-12 | **sukces wizualny!** | 0 | **100% naszego wyglądu UEW w 1 kroku** (paleta, karta „Plan wystąpienia”, KPI, wzór tła, wykres, podgląd na żywo w Copilocie) | Wykrył błąd `history.replaceState` + CSP Google Fonts w `iframe` podglądu Copilota (naprawione w silniku v2.1) |
-| GitHub Copilot (GPT-4o / GPT-5) | VS Code | v2 (22 pkt) | — | — | — | — | — |
-| GitHub Copilot (Claude Sonnet) | VS Code | v2 (22 pkt) | — | — | — | — | — |
-| Claude Code (Sonnet / Opus) | Terminal / IDE | v2 (22 pkt) | — | — | — | — | — |
-| ChatGPT | Przeglądarka | v2 (22 pkt) | — | — | — | — | — |
-| Gemini | Przeglądarka / CLI | v2 (22 pkt) | — | — | — | — | — |
+| Narzędzie / Model | Podejście | Wynik | Czas | Tokeny / szac. koszt* | Największy plus | Największy minus / wnioski |
+|---|---|---:|---:|---:|---|---|
+| **Microsoft 365 Copilot** (`Auto`, konto UEW) | Załączony `index.html` (spinacz) | **wysoki** (100% stylu UEW) | **~1 min** (~53 s) | **0 zł** (licencja UEW) | Zero instalacji, Code Interpreter, zapis do OneDrive, podgląd HTML na żywo | Sam link do GitHuba daje błąd `403` — plik trzeba załączyć z dysku |
+| **Claude Haiku 5.5** (Claude Code) | Skill v2 + `engine/` + `szablon.html` | **21 / 22** | **1 min 34 s** | 1,71 mln tok. (**~$0,64**) | **Najlepszy stosunek szybkości i kosztu do jakości** w CLI (5,5× taniej niż Sonnet) | Nie odpalił sam weryfikacji w Chrome (etykieta `3,7 h` lekko dotykała kapsuły — naprawione w silniku v2.1) |
+| **Claude Sonnet 5.5** (Claude Code) | Skill v2 + `engine/` + `szablon.html` | **22 / 22** | **3 min 38 s** *(1 min 36 s gen. + 2 min 02 s Chrome)* | 3,66 mln tok. (**~$3,51**) | Sam zrobił weryfikację w Chrome na zrzutach, sam poprawił etykiety i wyłapał bug w silniku (`<br>` w notatkach) | Najwyższy koszt API (głównie przez pętlę weryfikacji na zrzutach) |
+| **Gemini 4 Carbon** (`high`, Antigravity) | `AGENTS.md` + `engine/` + `szablon.html` | **22 / 22** | **10 min 27 s** *(w trybie `high`)* | w planie (brak metryki API) | **Najbogatszy wizualnie układ** (slajd 2 z `.big` + `.meter`, slajd 4 z sumą zespołu i `.notice`) | Długi czas wykonania w trybie `high` |
+| **DeepSeek V4.1 Flash Free** (OpenCode) | `AGENTS.md` + `engine/` + `szablon.html` | **22 / 22** | **10 min 51 s** *(103 kroki z Chrome)* | **0 zł** (darmowy) | **Darmowy model dorównał płatnym** — sam wyrenderował PDF/PNG i naprawił 3 kolizje | Wolny (wiele iteracji narzędziowych), wymaga lokalnego CLI |
+| *Claude Sonnet 5.5 (punkt odniesienia v1)* | *Same wytyczne Markdown (bez silnika)* | *19 / 20 (techn.)* | *5 min 04 s* | *1,56 mln tok. (~$2,94)* | *Czysty kod, idealny PDF, wyłapał błędy w naszych wytycznych v1* | *Płaski wygląd (brak faktury tła i kart-kotwic) + 2 drobne bugi CSS* |
+| *Microsoft 365 Copilot (próba błędna)* | *Sam link do GitHuba (bez załącznika)* | *niezaliczony* | *~53 s* | *0 zł* | *Code Interpreter i podgląd na żywo* | *Sandbox dostał `403` od GitHuba — wygenerował ciemny generyczny styl* |
+| GitHub Copilot (VS Code) | `.github/copilot-instructions.md` | — | — | 0 zł (GitHub Education) | Do przetestowania ręcznie w VS Code | — |
+| ChatGPT (przeglądarka) | Załączony `index.html` (`PROMPT.md`) | — | — | 0 zł (Free) / Plus | Do przetestowania ręcznie w przeglądarce | — |
 
-*\*Uwaga metodologiczna (test v1): sesja testowa wystartowała w katalogu nadrzędnym z podobnymi konwencjami slajdów w `AGENTS.md`, choć model nie otwierał żadnych plików spoza repo testowego. Kolejne testy v2 uruchamiamy bezpośrednio z katalogu `UEW-prezentacje-html-ai`.*
+*\*Szacunkowy koszt API dla Claude policzony z prawdziwych logów tokenów JSONL (input/output/cache read/cache write wg stawek API Sonnet $3/$15 i Haiku $1/$5; przy subskrypcji zużywa limit okna zamiast bezpośredniej opłaty). W teście v1 (same wytyczne) i v2 (silnik + `szablon.html`) użyto briefów z niniejszego pliku oraz bliźniaczego 5-slajdowego briefu „Praca hybrydowa w IT” (wspólnego dla Microsoft 365 Copilot i wszystkich 4 testów v2).*
 
 ---
 

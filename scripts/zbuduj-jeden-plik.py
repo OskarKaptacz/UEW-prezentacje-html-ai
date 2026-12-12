@@ -26,13 +26,10 @@ def bundle(src_path: Path, out_path: Path) -> None:
     # Ścieżki fontów względem katalogu głównego (plus Google Fonts fallback poniżej)
     css = css.replace('url("../assets/fonts/', 'url("assets/fonts/')
 
-    # Dodaj Google Fonts jako fallback, gdy ktoś otworzy sam pojedynczy plik bez assets/fonts/
-    google_font_link = (
-        '<link rel="stylesheet" '
-        'href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">\n'
-    )
-
-    css_tag = f"{google_font_link}<style>\n{css}\n</style>"
+    # Nie dodajemy zewnętrznego <link href="https://fonts.googleapis.com/..."> —
+    # w podglądzie HTML Microsoft 365 Copilot blokuje go CSP (style-src 'unsafe-inline').
+    # Lokalnie (obok folderu assets/fonts/) ładuje się Poppins z @font-face; w sandboxie czysty sans-serif.
+    css_tag = f"<style>\n{css}\n</style>"
     js_tag = f"<script>\n{js}\n</script>"
 
     html_out, n_css = re.subn(

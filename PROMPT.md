@@ -4,19 +4,22 @@ Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 
 ---
 
-## Wariant 0 (NAJLEPSZY dla wykładowcy i Microsoft Copilot): z gotowym silnikiem z tego repo
+## Wariant 0 (NAJLEPSZY dla uczelnianego Microsoft 365 Copilot / ChatGPT): załącz jeden plik `index.html`
 
-1. Kliknij na GitHubie **Code → Download ZIP** i rozpakuj folder na komputerze.
-2. Załącz w czacie (Microsoft Copilot / ChatGPT / Claude / Gemini) lekki plik [`szablon.html`](szablon.html) i wyślij ten prompt:
+> **Ważne (sprawdzone w teście):** uczelniany **Microsoft 365 Copilot** (`copilot.cloud.microsoft`) nie potrafi pobrać plików z linku na GitHubie (dostaje błąd `403`). **Zamiast wklejać link, pobierz plik [`index.html`](index.html) na dysk i załącz go przez spinacz!** Copilot użyje Code Interpretera i pokaże gotowe slajdy w podglądzie na żywo.
+
+1. Pobierz plik [`index.html`](index.html) (albo całe repo przez **Code → Download ZIP**).
+2. Załącz `index.html` przez spinacz w Microsoft 365 Copilot / ChatGPT / Claude i wklej ten prompt:
 
 ```text
-Przygotuj nową prezentację, modyfikując wyłącznie załączony plik szablon.html (NIE przepisuj i NIE zmieniaj odwołań do engine/uew-slides.css ani engine/uew-slides.js — silnik animacji i wyglądu jest już gotowy).
+Użyj załączonego pliku index.html jako dokładnego szablonu.
+KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie treść slajdów <section class="slide"> oraz obiekt DATA i wywołania UEWSlides.lineChart / UEWSlides.init.
 
 ZASADY:
-- Używaj wyłącznie gotowych klas z szablon.html (.cover, .title-wrap, .bubbles, .cover-kpis, .row.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .ptbl, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...) i UEWSlides.init(...).
+- Używaj wyłącznie gotowych klas z index.html (.cover, .title-wrap, .cover-card, .cover-kpis, .row.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .ptbl, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...) i UEWSlides.init(...).
 - Wszystkie liczby zapisz raz w stałej DATA w <script> i generuj z nich karty/tabele/wykres. Nie zmyślaj liczb — brakujące oznacz [DO UZUPEŁNIENIA].
 - Na każdym slajdzie dodaj krótkie notatki mówcy w <aside class="speaker"> z szacowanym czasem i krokami [klik 1], [klik 2].
-- Zwróć pełny kod gotowego pliku szablon.html (bez skracania).
+- Zwróć gotowy, kompletny plik HTML do pobrania.
 
 MÓJ TEMAT I MATERIAŁY:
 - Temat: [WPISZ TEMAT]
@@ -25,8 +28,8 @@ MÓJ TEMAT I MATERIAŁY:
 [WKLEJ SWOJE NOTATKI, PUNKTY, LICZBY]
 ```
 
-3. Podmień zawartość `szablon.html` w rozpakowanym folderze i otwórz go dwuklikiem w przeglądarce (a jeśli chcesz wysłać komuś **jeden samowystarczalny plik**, uruchom `python3 scripts/zbuduj-jeden-plik.py szablon.html prezentacja.html`).
-4. *(Opcjonalnie)* Chcesz oficjalne logo i wzór UEW? Pobierz `UEW.zip` z https://uew.pl/materialy-do-pobrania/ i wrzuć pliki jako `assets/uew-logo.svg` oraz `assets/uew-pattern.svg` — silnik wykryje je automatycznie.
+3. Pobierz wygenerowany plik `.html` i otwórz go dwuklikiem w przeglądarce (plan B na salę: `Cmd/Ctrl + P` → PDF).
+4. *(Opcjonalnie)* Chcesz oficjalne logo i wzór UEW oraz lokalny font Poppins offline? Rozpakuj ZIP repo, pobierz `UEW.zip` z https://uew.pl/materialy-do-pobrania/ i wrzuć pliki jako `assets/uew-logo.svg` oraz `assets/uew-pattern.svg` obok pliku HTML — silnik wykryje je automatycznie.
 
 ---
 

@@ -62,6 +62,8 @@
   /* ---------- Automatyczne wykrywanie lokalnych plików UEW ---------- */
   function probeImage(src, onOk) {
     if (!src) return;
+    /* W sandboxed iframe (np. podgląd HTML w Microsoft 365 Copilot) brak lokalnych plików względnych */
+    if (location.protocol === 'about:' || location.protocol === 'data:' || location.protocol === 'blob:') return;
     const img = new Image();
     img.onload = () => onOk(src);
     img.onerror = () => {};
@@ -487,7 +489,7 @@
       notes.scrollTop = 0;
       prog.style.width = `${((n + 1) / slides.length) * 100}%`;
       cnt.textContent = `${n + 1} / ${slides.length}`;
-      history.replaceState(null, '', '#' + (n + 1));
+      try { history.replaceState(null, '', '#' + (n + 1)); } catch (_) {}
     };
 
     const go = (n, dir = 1) => {

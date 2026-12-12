@@ -62,10 +62,11 @@ Każde kryterium oceniamy w skali **0 / 1 / 2**:
 
 ## 3. Tabela wyników
 
-| Narzędzie / Model | Tryb | Wersja wytycznych | Data testu | Wynik | Liczba rund poprawek | Największy plus | Największy minus / wnioski |
+| Narzędzie / Model | Tryb | Wersja / podejście | Data testu | Wynik | Liczba rund poprawek | Największy plus | Największy minus / wnioski |
 |---|---|---|---:|---:|---:|---|---|
-| Claude Sonnet 5.5 | Claude Code (CLI)* | v1 (20 pkt) | 2026-12-12 | **19 / 20** (techn.) | 0 | Czysty kod, idealny PDF, sam wyłapał błąd CSS i niespójność danych w briefie | Wizualnie zbyt „płaski” (prosty *wipe*, brak faktury tła i kart-kotwic); 2 drobne bugi CSS (`.kpi span`, `display: flex` zjadł spacje na timeline) |
-| Microsoft 365 Copilot | Przeglądarka (konto UEW) | v2 (22 pkt) | — | — | — | — | — |
+| Claude Sonnet 5.5 | Claude Code (CLI)* | v1 — same wytyczne (20 pkt) | 2026-12-12 | **19 / 20** (techn.) | 0 | Czysty kod, idealny PDF, sam wyłapał błąd CSS i niespójność danych w briefie | Wizualnie zbyt „płaski” (prosty *wipe*, brak faktury tła i kart-kotwic); 2 drobne bugi CSS |
+| Microsoft 365 Copilot (Auto) | Przeglądarka (konto UEW) | sam link do GitHuba (bez załącznika) | 2026-12-12 | **niezaliczony** (styl) | 0 | Wbudowany Code Interpreter, zapis do OneDrive i podgląd HTML na żywo | **GitHub zwrócił 403** w sandboxie Copilota — nie odczytał wytycznych ani szablonu; wygenerował generyczny ciemny szablon |
+| Microsoft 365 Copilot (Auto) | Przeglądarka (konto UEW) | **załączony `index.html` (silnik UEW)** | 2026-12-12 | **sukces wizualny!** | 0 | **100% naszego wyglądu UEW w 1 kroku** (paleta, karta „Plan wystąpienia”, KPI, wzór tła, wykres, podgląd na żywo w Copilocie) | Wykrył błąd `history.replaceState` + CSP Google Fonts w `iframe` podglądu Copilota (naprawione w silniku v2.1) |
 | GitHub Copilot (GPT-4o / GPT-5) | VS Code | v2 (22 pkt) | — | — | — | — | — |
 | GitHub Copilot (Claude Sonnet) | VS Code | v2 (22 pkt) | — | — | — | — | — |
 | Claude Code (Sonnet / Opus) | Terminal / IDE | v2 (22 pkt) | — | — | — | — | — |

@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analityka czasu reakcji dziekanatu — wzorzec UEW HTML</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 <style>
 /* ============================================================================
    UEW-prezentacje-html-ai — Silnik wizualny i animacji (v2)
@@ -1248,6 +1247,8 @@ aside.speaker { display: none; }
   /* ---------- Automatyczne wykrywanie lokalnych plików UEW ---------- */
   function probeImage(src, onOk) {
     if (!src) return;
+    /* W sandboxed iframe (np. podgląd HTML w Microsoft 365 Copilot) brak lokalnych plików względnych */
+    if (location.protocol === 'about:' || location.protocol === 'data:' || location.protocol === 'blob:') return;
     const img = new Image();
     img.onload = () => onOk(src);
     img.onerror = () => {};
@@ -1673,7 +1674,7 @@ aside.speaker { display: none; }
       notes.scrollTop = 0;
       prog.style.width = `${((n + 1) / slides.length) * 100}%`;
       cnt.textContent = `${n + 1} / ${slides.length}`;
-      history.replaceState(null, '', '#' + (n + 1));
+      try { history.replaceState(null, '', '#' + (n + 1)); } catch (_) {}
     };
 
     const go = (n, dir = 1) => {

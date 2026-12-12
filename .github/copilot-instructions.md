@@ -1,0 +1,18 @@
+# GitHub Copilot Instructions — UEW Prezentacje HTML
+
+Przy tworzeniu lub edycji prezentacji HTML w tym repozytorium **zawsze stosuj pełną specyfikację z `WYTYCZNE.md`**.
+
+## Najważniejsze wymagania
+- **Format:** pojedynczy, samowystarczalny plik `.html` (czysty HTML + CSS + Vanilla JS, zero zewnętrznych frameworków i bundlerów).
+- **Scena:** stały rozmiar `1600×900` wewnątrz `.viewport`, skalowany proporcjonalnie (`Math.min(innerWidth/1600, innerHeight/900)`). Pilnuj, aby treść każdego slajdu mieściła się bezpiecznie między `top: 186px` a `bottom: 100px`, z marginesami bocznymi `72px`.
+- **Kolorystyka i typografia (UEW):** `--brand: #192878`, `--accent: #FAAF0F`, `--accent-ink: #b47a00`, `--paper: #ffffff`, `--ink: #323232`, `--muted: #62666f`, `--rule: #e2e3e8`, dodatkowe `--green: #73BE78`, `--violet: #643C82`, `--sky: #AFE1FA`, `--gray: #B4B4B4`. Font: `Poppins` (fallback `Helvetica Neue, Arial, sans-serif`), `font-variant-numeric: tabular-nums` dla liczb.
+- **Logo:** nie commituj plików logo/patternu UEW do publicznego repo (zostaw neutralny placeholder i komentarz dla lokalnego `assets/uew-logo.svg`). Nigdy nie animuj logo.
+- **Dane i wykresy:** trzymaj dane liczbowe w jednym miejscu w `<script>` i generuj z nich inline SVG oraz tabele. Nie zmyślaj danych — braki oznacz jako `[DO UZUPEŁNIENIA]`.
+- **Interakcja i animacje:**
+  - 2 rodzaje przejść: delikatne w ramach tej samej części (`data-part`), wyraźna plansza przejścia (*wipe*) przy zmianie części.
+  - Kroki na kliknięcie (`.frag` + `data-krok`), animowane wykresy SVG, czyszczenie timerów/RAF przy zmianie slajdu.
+  - Przy cofaniu (`←`) pokazuj stan końcowy slajdu.
+  - Skróty: `→`/`←`/`Spacja`/`PageDown`/`PageUp`/`Home`/`End`/`F`/`N`/`R` + `hashchange` (`#1`, `#2`, …).
+- **Notatki mówcy:** na każdym slajdzie dodaj `<aside class="speaker">` z szacowanym czasem (np. `ok. 40 s`) i oznaczeniami kroków `[klik 1]`, `[klik 2]`.
+- **Eksport do PDF:** obowiązkowy blok `@media print` (`@page { size: 1600px 900px; margin: 0 }`, `print-color-adjust: exact`, stan końcowy wszystkich animacji) oraz handler `beforeprint`.
+- **Język:** polski zapis liczb (przecinek dziesiętny), krótkie komunikaty na slajdach (bez ścian tekstu), bez błędów w konsoli.

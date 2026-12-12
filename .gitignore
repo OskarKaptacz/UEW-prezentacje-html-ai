@@ -1,0 +1,17 @@
+# Systemowe i edytory
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/*
+!.vscode/extensions.json
+
+# Lokalne oficjalne grafiki UEW (pobierane osobno ze strony/intranetu UEW — nie publikować w otwartym repo)
+**/uew-logo*.svg
+**/uew-logo*.png
+**/uew-sygnet*.svg
+**/uew-sygnet*.png
+**/uew-pattern*.svg
+**/uew-pattern*.png
+
+# Lokalne wyniki testów (opcjonalnie usuń linię, jeśli zechcesz je opublikować)
+wyniki-testow/

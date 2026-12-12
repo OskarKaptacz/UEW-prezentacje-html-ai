@@ -1,0 +1,54 @@
+---
+name: uew-prezentacja-html
+description: Tworzy pojedynczy, interaktywny plik HTML z prezentacją w stylu identyfikacji wizualnej UEW (1600×900, animacje, wykresy SVG z danych, notatki mówcy i eksport do PDF) na podstawie notatek, danych lub briefu użytkownika.
+---
+
+# Skill: Prezentacja HTML w stylu UEW
+
+Używaj tego skilla zawsze, gdy użytkownik prosi o stworzenie, scalenie lub dopracowanie prezentacji HTML w tym repozytorium.
+
+## Krok 1: Przeczytaj specyfikację i zbierz dane
+1. Przeczytaj [`WYTYCZNE.md`](../../../WYTYCZNE.md) — zawiera pełną paletę, siatkę `1600×900`, zasady animacji, notatek i PDF.
+2. Przejrzyj materiały dostarczone przez użytkownika (notatki `.md`, dane liczbowe, cele prezentacji, limit czasu).
+3. Jeśli brakuje kluczowych danych lub liczb: **nie wymyślaj ich**. Użyj wyraźnego znacznika `[DO UZUPEŁNIENIA]` i wypisz listę braków na końcu odpowiedzi.
+
+## Krok 2: Zaplanuj architekturę slajdów (zanim napiszesz kod)
+Zaprojektuj kolejność slajdów tak, aby:
+- każdy slajd miał **jedną główną tezę** i mieścił się bez ścisku w obszarze `1456×614 px` (wewnątrz sceny `1600×900`),
+- układy były zróżnicowane (np. okładka, 3–4 karty, układ 2-kolumnowy z wykresem SVG po lewej i KPI po prawej, tabela danych, duża karta z celem/wnioskiem, podsumowanie),
+- sekcje były pogrupowane atrybutem `data-part` (zmiana części odpala planszę przejścia *wipe*),
+- tam, gdzie są liczby, zaplanować **jeden blok danych w JS** (single source of truth), z którego generują się wykresy SVG i ewentualna tabela zapasowa.
+
+## Krok 3: Wygeneruj samowystarczalny plik `.html`
+Stosuj rygorystycznie:
+- **Zero zewnętrznych bibliotek** (czysty HTML + CSS + Vanilla JS).
+- **Paleta UEW:** `#192878`, `#FAAF0F`, `#b47a00`, `#ffffff`, `#323232`, `#62666f`, `#e2e3e8`, `#73BE78`, `#643C82`, `#AFE1FA`, `#B4B4B4`.
+- **Typografia:** `Poppins` (`@font-face` lokalny lub Google Fonts jako fallback + `sans-serif`), `font-variant-numeric: tabular-nums`, polskie przecinki dziesiętne.
+- **Logo:** nie używaj animacji na logo i nie osadzaj w publicznym repo plików graficznych logo UEW — wstaw neutralny placeholder (np. prosty blok tekstowy/geometryczny) oraz zakomentowany tag `<img src="assets/uew-logo.svg">` gotowy do włączenia lokalnie.
+- **Każdy slajd (`<section class="slide">`):**
+  - atrybuty `data-title`, `data-part`, `data-crumb`,
+  - wspólny nagłówek i stopka wstrzykiwane raz przez JS (albo spójne w HTML),
+  - notatki w `<aside class="speaker">` z szacowanym czasem (np. `ok. 45 s`) i znacznikami kroków `[klik 1]`, `[klik 2]`.
+- **Silnik nawigacji:**
+  - `→`, `PageDown`, `Spacja`, `Enter` → następny krok (`.frag` / kontroler) lub następny slajd,
+  - `←`, `PageUp`, `Backspace` → poprzedni slajd od razu w stanie końcowym,
+  - `F` (fullscreen), `N` (notatki), `R` (powtórz animację), `Home`/`End`, kliknięcie (70% prawo / 30% lewo),
+  - `hashchange` (`#1`, `#2`, …) bez przeładowania strony,
+  - pełne czyszczenie `setTimeout` i `requestAnimationFrame` przy zmianie slajdu.
+- **Eksport do PDF:**
+  - `@media print` z `@page { size: 1600px 900px; margin: 0 }`, `print-color-adjust: exact`, wszystkie slajdy i fragmenty widoczne w stanie końcowym,
+  - zdarzenie `beforeprint` przełączające wszystkie wykresy/liczniki w stan końcowy.
+- **Dostępność:** `@media (prefers-reduced-motion: reduce)`.
+
+## Krok 4: Weryfikacja jakości (obowiązkowa przed oddaniem)
+Sprawdź kod pod kątem najczęstszych błędów modeli AI:
+1. **Przepełnienie slajdów:** czy któryś slajd ma zbyt dużo kart/wierszy tabeli, które mogą wyjść poza wysokość `900px` lub wejść na stopkę? Jeśli tak — skróć treść lub podziel na dwa slajdy.
+2. **Kontrast:** czy gdziekolwiek użyto żółtego `#FAAF0F` jako koloru tekstu na białym tle? Jeśli tak — zamień na `#b47a00` lub `#192878`.
+3. **Błędy JS / SVG:** sprawdź poprawność składni JS, unikalność `id` w SVG (`<linearGradient>`, `<mask>`, `<pattern>`) i czy `viewBox` wykresów mieści wszystkie etykiety (żadne napisy nie są ucięte na krawędziach SVG).
+4. **Spójność danych:** sprawdź, czy sumy i liczby w tekście, na wykresach SVG i w notatkach mówcy są identyczne.
+5. **PDF i cofanie:** upewnij się, że `beforeprint` + `@media print` nie zostawiają niewidocznych elementów (`opacity: 0` lub `stroke-dashoffset: 1`).
+
+Na koniec wypisz użytkownikowi:
+- liczbę slajdów i szacowany czas wystąpienia,
+- listę ewentualnych miejsc `[DO UZUPEŁNIENIA]`,
+- krótką instrukcję otwarcia pliku i eksportu do PDF (`Cmd/Ctrl + P`).

@@ -3,7 +3,7 @@
 Wszystkie szczegółowe zasady wizualne i techniczne tworzenia prezentacji HTML znajdują się w pliku [`WYTYCZNE.md`](WYTYCZNE.md). **Przeczytaj go w całości przed wygenerowaniem lub edycją jakiejkolwiek prezentacji.**
 
 ## Zasady nadrzędne
-1. **Jeden plik HTML bez zewnętrznych bibliotek JS/CSS.** Prezentacja musi otwierać się bezpośrednio w przeglądarce i działać offline.
+1. **Korzystaj z gotowego silnika `engine/uew-slides.css` + `engine/uew-slides.js` (wzorzec: `index.html`).** Nie przepisuj silnika animacji, przejść *wipe*, skalowania ani `@media print` od zera — twórz lekki plik HTML z samymi slajdami `<section class="slide">`, obiektem `DATA`, wywołaniem `UEWSlides.lineChart(...)` i `UEWSlides.init(...)`. (Jedynie gdy użytkownik wyraźnie poprosi o pojedynczy plik bez folderu `engine/`, wygeneruj pełny standalone HTML.)
 2. **Stała scena `1600×900`** skalowana przez `transform: scale(var(--scale))` w `.viewport`. Zero ucinania treści i nachodzenia na nagłówek lub stopkę.
 3. **Paleta i typografia UEW** z `WYTYCZNE.md`: `#192878`, `#FAAF0F`, `#323232`, `#62666f`, `#e2e3e8`, dodatkowe `#73BE78`, `#643C82`, `#AFE1FA`, `#B4B4B4`; krój **Poppins** (`tabular-nums` dla liczb).
 4. **Ochrona znaku i brak zmyślania:**

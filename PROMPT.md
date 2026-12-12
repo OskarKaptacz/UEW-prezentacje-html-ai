@@ -1,10 +1,36 @@
 # Gotowy prompt do przeglądarki (Microsoft Copilot / ChatGPT / Claude / Gemini)
 
-Nie korzystasz z gita ani VS Code? Użyj jednego z dwóch poniższych promptów w czacie przeglądarkowym.
+Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 
 ---
 
-## Wariant 1 (zalecany): z załączonym plikiem `WYTYCZNE.md`
+## Wariant 0 (NAJLEPSZY dla wykładowcy i Microsoft Copilot): z gotowym silnikiem z tego repo
+
+1. Kliknij na GitHubie **Code → Download ZIP** i rozpakuj folder na komputerze.
+2. Załącz w czacie (Microsoft Copilot / ChatGPT / Claude / Gemini) plik [`index.html`](index.html) i wyślij ten prompt:
+
+```text
+Przygotuj nową prezentację, modyfikując wyłącznie załączony plik index.html (NIE przepisuj i NIE zmieniaj odwołań do engine/uew-slides.css ani engine/uew-slides.js — silnik animacji i wyglądu jest już gotowy).
+
+ZASADY:
+- Używaj wyłącznie gotowych klas z index.html (.cover, .title-wrap, .bubbles, .cover-kpis, .row.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .ptbl, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...) i UEWSlides.init(...).
+- Wszystkie liczby zapisz raz w stałej DATA w <script> i generuj z nich karty/tabele/wykres. Nie zmyślaj liczb — brakujące oznacz [DO UZUPEŁNIENIA].
+- Na każdym slajdzie dodaj krótkie notatki mówcy w <aside class="speaker"> z szacowanym czasem i krokami [klik 1], [klik 2].
+- Zwróć pełny kod gotowego pliku index.html (bez skracania).
+
+MÓJ TEMAT I MATERIAŁY:
+- Temat: [WPISZ TEMAT]
+- Liczba slajdów i czas: [NP. 8 slajdów, ok. 6 minut]
+- Moje notatki i dane:
+[WKLEJ SWOJE NOTATKI, PUNKTY, LICZBY]
+```
+
+3. Podmień zawartość `index.html` w rozpakowanym folderze i otwórz go dwuklikiem w przeglądarce.
+4. *(Opcjonalnie)* Chcesz oficjalne logo i wzór UEW? Pobierz `UEW.zip` z https://uew.pl/materialy-do-pobrania/ i wrzuć pliki jako `assets/uew-logo.svg` oraz `assets/uew-pattern.svg` — silnik wykryje je automatycznie.
+
+---
+
+## Wariant 1: pojedynczy plik HTML z załączonym `WYTYCZNE.md` (bez folderu `engine/`)
 
 Załącz plik [`WYTYCZNE.md`](WYTYCZNE.md) (albo wklej jego treść poniżej) i wyślij ten prompt:
 

@@ -19,7 +19,9 @@ Zaprojektuj kolejność slajdów tak, aby:
 - sekcje były pogrupowane atrybutem `data-part` (zmiana części odpala planszę przejścia *wipe*),
 - tam, gdzie są liczby, zaplanować **jeden blok danych w JS** (single source of truth), z którego generują się wykresy SVG i ewentualna tabela zapasowa.
 
-## Krok 3: Wygeneruj samowystarczalny plik `.html`
+## Krok 3: Wygeneruj plik `.html` (domyślnie na gotowym silniku `engine/`)
+Domyślnie buduj prezentację jako lekki, czytelny plik `.html` (~150–250 linii) oparty na gotowym silniku `engine/uew-slides.css` + `engine/uew-slides.js` (wzorzec: [`index.html`](../../../index.html)). Dzięki temu wszystkie animacje (najazd kamery, skośny *wipe*, `data-words`, zakreślacz `em`, wykresy `UEWSlides.lineChart`, notatki mówcy i eksport PDF) działają od razu bez pisania silnika od nowa. Tylko jeśli użytkownik wyraźnie poprosi o pojedynczy plik bez folderu `engine/`, wygeneruj pełny standalone HTML.
+
 Stosuj rygorystycznie:
 - **Zero zewnętrznych bibliotek** (czysty HTML + CSS + Vanilla JS).
 - **Paleta UEW:** `#192878`, `#FAAF0F`, `#b47a00`, `#ffffff`, `#323232`, `#62666f`, `#e2e3e8`, `#73BE78`, `#643C82`, `#AFE1FA`, `#B4B4B4`.

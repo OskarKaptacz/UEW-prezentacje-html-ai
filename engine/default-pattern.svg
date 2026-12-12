@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 900" fill="none">
+  <!-- Neutralny, otwarty wzór geometryczny (MIT) dla UEW-prezentacje-html-ai.
+       Nie jest oficjalnym wzorem UEW — oficjalny wzór można podłożyć lokalnie jako assets/uew-pattern.svg. -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192878" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#192878" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAAF0F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FAAF0F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#192878" stroke-opacity="0.07" stroke-width="1.5">
+    <path d="M220 -40 L860 600"/>
+    <path d="M310 -40 L860 510"/>
+    <path d="M400 -40 L860 420"/>
+    <path d="M490 -40 L860 330"/>
+    <path d="M580 -40 L860 240"/>
+    <path d="M130 -40 L860 690"/>
+    <path d="M40 -40 L860 780"/>
+    <path d="M-20 80 L820 920"/>
+    <path d="M860 120 L180 800"/>
+    <path d="M860 240 L260 840"/>
+    <path d="M860 360 L340 880"/>
+  </g>
+  <polygon points="520,60 820,360 620,560 320,260" fill="url(#g1)"/>
+  <polygon points="640,480 840,680 700,820 500,620" fill="url(#g2)"/>
+  <g fill="#192878" fill-opacity="0.09">
+    <circle cx="520" cy="60" r="4"/>
+    <circle cx="640" cy="180" r="4"/>
+    <circle cx="760" cy="300" r="4"/>
+    <circle cx="440" cy="380" r="4"/>
+    <circle cx="560" cy="500" r="4"/>
+    <circle cx="680" cy="620" r="4"/>
+    <circle cx="380" cy="680" r="4"/>
+  </g>
+  <rect x="612" y="212" width="12" height="12" transform="rotate(45 618 218)" fill="#FAAF0F" fill-opacity="0.35"/>
+  <rect x="716" y="544" width="10" height="10" transform="rotate(45 721 549)" fill="#192878" fill-opacity="0.14"/>
+</svg>

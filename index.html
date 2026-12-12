@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analityka czasu reakcji dziekanatu — wzorzec UEW HTML</title>
+<link rel="stylesheet" href="engine/uew-slides.css">
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+
+<!-- ===================== 0. OKŁADKA ===================== -->
+<section class="slide cover" data-title="Okładka" data-part="0" data-crumb="Wzorzec prezentacji HTML · dane fikcyjne" data-cue="→ dalej / krok · ← wstecz · R powtórz · F pełny ekran · N notatki mówcy" data-src="UEW-prezentacje-html-ai">
+  <div class="title-wrap">
+    <div class="kicker" data-a style="--d:0">Wzorzec prezentacji HTML · styl UEW</div>
+    <h1 data-a style="--d:1">Analityka czasu<br>reakcji <em>dziekanatu</em></h1>
+    <p data-a style="--d:2">Przykładowa prezentacja na gotowym silniku: od problemu, przez dane na wykresie SVG, po plan wdrożenia i eksport do PDF.</p>
+  </div>
+  <div class="bubbles">
+    <div class="msg u" data-a style="--d:5">Kiedy mija termin złożenia wniosku o&nbsp;stypendium?</div>
+    <div class="msg b" data-stream><span class="dots"><i></i><i></i><i></i></span><span class="body">Przed zmianą średnio po <b>38 h</b>. Nasz cel po automatyzacji to odpowiedź w&nbsp;<b>6 h</b> z&nbsp;linkiem do źródła.<span class="meta">Dane fikcyjne · przykład wzorca HTML</span></span></div>
+  </div>
+  <div class="cover-kpis">
+    <div class="stat" data-a style="--d:3"><span class="k">Skala semestru</span><div class="v"><span data-cu="1240">1 240</span></div><p>spraw studenckich do obsługi</p></div>
+    <div class="stat" data-a style="--d:4"><span class="k">Przed zmianą</span><div class="v"><span data-cu="38">38</span><small>h średnio</small></div><p>średni czas odpowiedzi w&nbsp;T1–T6</p></div>
+    <div class="stat hl" data-a style="--d:5"><span class="k">Cel po automatyzacji</span><div class="v"><span data-cu="6">6</span><small>h</small></div><p>szybka odpowiedź z&nbsp;<b>oficjalnym źródłem</b></p></div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 25 s
+    <p>Dzień dobry. Pokażę przykład prezentacji HTML opartej o nasz gotowy silnik. Wszystkie liczby są fikcyjne: <b>1 240 spraw</b> w semestrze, średni czas odpowiedzi <b>38 h</b> przed zmianą i cel <b>6 h</b> po automatyzacji.</p>
+  </aside>
+</section>
+
+<!-- ===================== 1. PROBLEM ===================== -->
+<section class="slide" data-title="Problem" data-part="1" data-crumb="01 · Problem i dane" data-cue="Kategorie z jednego źródła danych (zgodne z tabelą na slajdzie 4)" data-src="Dane testowe · 1 240 spraw">
+  <h2 data-words>Skąd biorą się <em>opóźnienia</em> w&nbsp;odpowiedziach?</h2>
+  <div class="content">
+    <p class="lead" data-a style="--d:0">Większość czasu pracy pochłaniają powtarzalne pytania o&nbsp;terminy i&nbsp;regulaminy.</p>
+    <div class="row r3" id="problem-cards" style="flex:1"></div>
+    <div class="band" data-a style="--d:5">
+      <span class="k">Kluczowy wniosek</span>
+      <p><b>82% spraw</b> (1 017 z&nbsp;1 240) dotyczy powtarzalnych terminów i&nbsp;wniosków — dokładnie tego, co można obsłużyć automatycznie ze źródłem.</p>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 40 s
+    <p>Opóźnienia biorą się z trzech grup spraw: powtarzalne pytania o terminy i sesję to <b>54%</b> (670 spraw), wnioski i zaświadczenia <b>28%</b> (347 spraw), a sprawy indywidualne i kolejki przed sesją <b>18%</b> (223 sprawy).</p>
+    <p>Wniosek jest prosty: największa część obciążenia jest najbardziej powtarzalna.</p>
+  </aside>
+</section>
+
+<!-- ===================== 2. WYKRES SVG (2 KLIKNIĘCIA) ===================== -->
+<section class="slide" data-title="Czas odpowiedzi T1–T6" data-part="1" data-crumb="01 · Problem i dane · 2 kliknięcia" data-cue="Kliknij → aby narysować serię „Po zmianie” [klik 1] i wyróżnić tydzień T6 [klik 2]" data-src="Wykres SVG generowany z DATA">
+  <h2 data-words>Czas odpowiedzi <em>przed i&nbsp;po</em> zmianie</h2>
+  <div class="content">
+    <div class="chart-grid">
+      <div class="chart-wrap">
+        <div class="chart-legend" data-a style="--d:0">
+          <span class="leg ref"><i></i>Przed zmianą (śr. 38 h)</span>
+          <span class="leg frag" data-step="1"><i></i>Po zmianie (T1–T6)</span>
+        </div>
+        <div class="chart-box" id="response-chart"></div>
+      </div>
+      <div class="chart-side">
+        <div class="stat hl" data-a style="--d:2">
+          <span class="k">Tydzień T6 · szczyt przed sesją</span>
+          <div class="v"><span data-cu="48">48</span><small>h przed zmianą</small></div>
+          <p>Bez automatyzacji czas reakcji rośnie wraz z&nbsp;falą pytań przed sesją.</p>
+        </div>
+        <div class="duo">
+          <div class="stat frag" data-step="2">
+            <span class="k">T6 po zmianie</span>
+            <div class="v"><span data-cu="6" data-suffix=" h">6 h</span></div>
+            <p>osiągnięty cel</p>
+          </div>
+          <div class="stat warm frag" data-step="2">
+            <span class="k">Spadek w&nbsp;T6</span>
+            <div class="v" style="color:var(--accent-ink)"><span data-cu="87.5" data-dec="1" data-suffix="%">87,5%</span></div>
+            <p>o&nbsp;<b>42 h</b> krócej</p>
+          </div>
+        </div>
+        <div class="stat frag" data-step="2">
+          <span class="k">Wniosek</span>
+          <p>Największy zysk pojawia się w&nbsp;tygodniu szczytowym (<b>T6</b>), gdy kolejka wcześniej rosła najszybciej.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 55 s · <b>2 kliknięcia</b>
+    <p>Szara linia przerywana pokazuje czas odpowiedzi przed zmianą w sześciu tygodniach semestru — średnio dokładnie <b>38 h</b>, ze szczytem <b>48 h</b> w T6.</p>
+    <p>[klik 1: seria „po zmianie”] Granatowa linia spada konsekwentnie z <b>14 h</b> w T1 do <b>6 h</b> w T6.</p>
+    <p>[klik 2: wyróżnienie T6] W szczytowym tygodniu T6 skracamy czas z 48 h do 6 h — to spadek o <b>87,5%</b> (o 42 godziny krócej).</p>
+  </aside>
+</section>
+
+<!-- ===================== 3. TABELA KATEGORII ===================== -->
+<section class="slide" data-title="Kategorie spraw" data-part="2" data-crumb="02 · Rozwiązanie i plan" data-cue="Wszystkie wartości wyliczone automatycznie z tej samej tablicy DATA" data-src="Jedno źródło prawdy w JS">
+  <h2 data-words>Co możemy <em>zautomatyzować</em>?</h2>
+  <div class="content">
+    <table class="ptbl" style="margin-top:8px">
+      <thead>
+        <tr>
+          <th>Kategoria sprawy</th>
+          <th class="n">Liczba spraw</th>
+          <th class="n">Udział</th>
+          <th class="n">Automatycznie</th>
+          <th class="n">Szacunek spraw*</th>
+        </tr>
+      </thead>
+      <tbody id="cat-rows"></tbody>
+    </table>
+    <p class="lead" data-a style="--d:5;font-size:15px">* Wyliczenie: liczba spraw × odsetek obsługi automatycznej, zaokrąglone do pełnych spraw.</p>
+    <div class="facts" data-a style="--d:6;margin-top:auto">
+      <div class="fact"><span class="k">Obsługa automatyczna</span><b>ok. 800 spraw (64,5%)*</b></div>
+      <div class="fact"><span class="k">Priorytet 1</span><b>Terminy i&nbsp;sesja (85%)</b></div>
+      <div class="fact"><span class="k">Z udziałem pracownika</span><b>Sprawy indywidualne (90%)</b></div>
+      <div class="fact"><span class="k">Zasada bezpieczeństwa</span><b>Źródło albo przekazanie</b></div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 45 s
+    <p>Tabela korzysta dokładnie z tej samej tablicy danych co slajd 2. Terminy i sesja pozwalają zautomatyzować <b>85%</b> spraw, wnioski i zaświadczenia <b>60%</b>, a sprawy indywidualne tylko <b>10%</b> — tam nadal decyduje człowiek.</p>
+    <p>Łącznie daje to około <b>800 spraw</b> w semestrze, czyli <b>64,5%</b> całego wolumenu.</p>
+  </aside>
+</section>
+
+<!-- ===================== 4. PLAN WDROŻENIA ===================== -->
+<section class="slide" data-title="Plan wdrożenia" data-part="2" data-crumb="02 · Rozwiązanie i plan" data-cue="Brakujące dane oznaczamy jawnie jako [DO UZUPEŁNIENIA] — bez zgadywania" data-src="Harmonogram wdrożenia">
+  <h2 data-words>Plan wdrożenia w&nbsp;<em>trzech etapach</em></h2>
+  <div class="content">
+    <div class="timeline" style="grid-template-columns:4fr 6fr 4fr" data-a style="--d:0">
+      <div class="tseg">Tygodnie 1–4 · Pilotaż</div>
+      <div class="tseg v">Tygodnie 5–10 · Rozszerzenie</div>
+      <div class="tseg cont">Od tygodnia 11 → Utrzymanie</div>
+    </div>
+    <div class="row r3" style="flex:1">
+      <div class="box" data-a style="--d:1">
+        <span class="num">ETAP 01 · 4 TYGODNIE</span>
+        <h3>Pilotaż</h3>
+        <div class="big">4 tyg.</div>
+        <p>Uruchomienie na&nbsp;najczęstszej kategorii (<b>terminy i&nbsp;sesja</b>) i&nbsp;weryfikacja jakości odpowiedzi przez pracowników.</p>
+      </div>
+      <div class="box" data-a style="--d:2">
+        <span class="num">ETAP 02 · 6 TYGODNI</span>
+        <h3>Rozszerzenie</h3>
+        <div class="big">6 tyg.</div>
+        <p>Dodanie <b>wniosków i&nbsp;zaświadczeń</b> oraz ścieżki przekazania trudnych spraw indywidualnych do dziekanatu.</p>
+      </div>
+      <div class="box" data-a style="--d:3">
+        <span class="num">ETAP 03 · CIĄGŁE</span>
+        <h3>Utrzymanie</h3>
+        <div class="big">ciągłe</div>
+        <p>Aktualizacja bazy dokumentów przed każdym semestrem i&nbsp;stały pomiar czasu reakcji.</p>
+      </div>
+    </div>
+    <div class="notice" data-a style="--d:5">
+      <div>
+        <span class="notice-t">Budżet wdrożenia i&nbsp;utrzymania</span>
+        <span class="notice-sub">Do wyceny po wyborze modelu hostingu i&nbsp;zakresu integracji z&nbsp;systemami uczelni.</span>
+      </div>
+      <span class="badge">[DO UZUPEŁNIENIA]</span>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 40 s
+    <p>Wdrożenie dzielimy na trzy etapy: <b>4 tygodnie</b> pilotażu na terminach i sesji, <b>6 tygodni</b> rozszerzenia na wnioski oraz ciągłe utrzymanie od 11. tygodnia.</p>
+    <p>Budżetu celowo nie wymyślamy — w prezentacji oznaczamy go jawnie jako <b>[DO UZUPEŁNIENIA]</b> do momentu decyzji technicznych.</p>
+  </aside>
+</section>
+
+<!-- ===================== 5. PODSUMOWANIE ===================== -->
+<section class="slide" data-title="Podsumowanie" data-part="2" data-crumb="Podsumowanie · dziękujemy" data-cue="Naciśnij Cmd/Ctrl + P aby wyeksportować zapasowy PDF (6 stron 1600×900)" data-src="UEW-prezentacje-html-ai">
+  <h2 data-words>Podsumowanie w&nbsp;<em>czterech liczbach</em></h2>
+  <div class="content" style="gap:24px">
+    <div class="row r4">
+      <div class="stat" data-a style="--d:1"><span class="k">Wolumen</span><div class="v"><span data-cu="1240">1 240</span></div><p>spraw w&nbsp;semestrze w&nbsp;3 kategoriach</p></div>
+      <div class="stat hl" data-a style="--d:2"><span class="k">Cel reakcji</span><div class="v"><span data-cu="6">6</span><small>h</small></div><p>wobec <b>38 h</b> średnio przed zmianą</p></div>
+      <div class="stat" data-a style="--d:3"><span class="k">Szczyt T6</span><div class="v"><span data-cu="87.5" data-dec="1" data-suffix="%">87,5%</span></div><p>krótszy czas reakcji (48 h → 6 h)</p></div>
+      <div class="stat" data-a style="--d:4"><span class="k">Automatyzacja</span><div class="v"><span data-cu="64.5" data-dec="1" data-suffix="%">64,5%</span></div><p>ok. <b>800 spraw</b> (wyliczenie z&nbsp;tabeli)</p></div>
+    </div>
+    <div class="band" data-a style="--d:6;padding:28px 36px">
+      <span class="k">Dziękujemy za uwagę</span>
+      <p style="font-size:32px;margin-top:8px">Chętnie odpowiemy na&nbsp;<b>pytania</b> — a&nbsp;cały kod tej prezentacji ma ok.&nbsp;<b>180 linii</b> treści na&nbsp;gotowym silniku.</p>
+    </div>
+    <div class="thanks-row">
+      <div class="msg u" data-a style="--d:7">Czy mogę wrzucić własne logo UEW?</div>
+      <div class="msg b" data-a style="--d:8"><span class="body">Tak: pobierz <b>UEW.zip</b> z&nbsp;<b>uew.pl/materialy-do-pobrania</b> i&nbsp;włóż pliki do folderu <b>assets/</b> — silnik podepnie je automatycznie.<span class="meta">Plan B na salę: Cmd/Ctrl + P → PDF</span></span></div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 30 s
+    <p>Podsumowując: <b>1 240 spraw</b> w semestrze, cel <b>6 h</b> wobec 38 h średnio, w szczytowym tygodniu T6 spadek o <b>87,5%</b> oraz około <b>800 spraw</b> (64,5%) możliwych do obsługi automatycznej.</p>
+    <p>Dziękujemy za uwagę — zapraszamy do pytań.</p>
+  </aside>
+</section>
+
+</div></div>
+
+<script src="engine/uew-slides.js"></script>
+<script>
+/* ==================== JEDNO ŹRÓDŁO DANYCH (DATA) ==================== */
+const DATA = {
+  total: 1240,
+  weeks:  ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+  before: [32, 36, 40, 34, 38, 48],   // średnia dokładnie 38 h
+  after:  [14, 11, 9, 8, 7, 6],
+  categories: [
+    { name: 'Terminy i\u00A0sesja',          problem: 'Powtarzalne pytania o\u00A0terminy', count: 670, auto: 85, desc: 'Studenci wielokrotnie pytają o\u00A0te same daty sesji, wpisów i\u00A0rekrutacji.' },
+    { name: 'Wnioski i\u00A0zaświadczenia',  problem: 'Brak jednolitego źródła',          count: 347, auto: 60, desc: 'Wzory formularzy i\u00A0instrukcje są rozproszone w\u00A0kilku miejscach.' },
+    { name: 'Sprawy indywidualne',           problem: 'Kolejki przed sesją',              count: 223, auto: 10, desc: 'Złożone sprawy wymagają decyzji pracownika — kumulują się przed sesją.' }
+  ]
+};
+
+const F = UEWSlides.format;
+
+/* Slajd 2: karty problemu z DATA */
+document.getElementById('problem-cards').innerHTML = DATA.categories.map((c, i) => {
+  const share = Math.round((c.count / DATA.total) * 100);
+  return `<div class="box" data-a style="--d:${i + 1}">
+    <span class="num">0${i + 1} · ${c.name.toUpperCase()}</span>
+    <div class="big"><span data-cu="${share}" data-suffix="%">${share}%</span></div>
+    <h3>${c.problem}</h3>
+    <p>${c.desc}</p>
+    <div class="meta-foot">
+      <div class="meter"><i style="width:${share}%"></i></div>
+      <b>${F.int(c.count)}</b> z&nbsp;${F.int(DATA.total)} spraw w&nbsp;semestrze
+    </div>
+  </div>`;
+}).join('');
+
+/* Slajd 4: tabela kategorii z DATA */
+const autoTotal = DATA.categories.reduce((s, c) => s + (c.count * c.auto) / 100, 0);
+document.getElementById('cat-rows').innerHTML = DATA.categories.map((c, i) => {
+  const share = Math.round((c.count / DATA.total) * 100);
+  const pillCls = c.auto >= 80 ? 'high' : c.auto >= 50 ? 'mid' : '';
+  return `<tr data-a style="--d:${i + 1}">
+    <td>${c.name}</td>
+    <td class="n">${F.int(c.count)}</td>
+    <td class="n"><span class="spbar"><span class="track"><i style="width:${share}%"></i></span>${share}%</span></td>
+    <td class="n"><span class="pill ${pillCls}">${c.auto}%</span></td>
+    <td class="n">ok. ${F.int((c.count * c.auto) / 100)}</td>
+  </tr>`;
+}).join('') + `<tr class="tot" data-a style="--d:5">
+  <td>Razem</td>
+  <td class="n">${F.int(DATA.total)}</td>
+  <td class="n">100%</td>
+  <td class="n">${F.pct((autoTotal / DATA.total) * 100, 1)}*</td>
+  <td class="n">ok. ${F.int(autoTotal)}</td>
+</tr>`;
+
+/* Slajd 3: wykres liniowy SVG z DATA */
+UEWSlides.lineChart('response-chart', {
+  labels: DATA.weeks,
+  refSeries: DATA.before,
+  mainSeries: DATA.after,
+  yMax: 60,
+  yStep: 10,
+  unit: '\u00A0h',
+  mainStep: 1,
+  highlightIndex: 5,
+  highlightStep: 2,
+  highlightBadge: '−87,5%',
+  highlightBandLabel: 'szczyt T6',
+  ariaLabel: 'Czas odpowiedzi dziekanatu w tygodniach T1–T6 przed i po zmianie'
+});
+
+/* Start silnika prezentacji */
+UEWSlides.init({
+  brand: 'Analityka dziekanatu',
+  parts: {
+    '0': ['Start', 'Analityka czasu reakcji dziekanatu'],
+    '1': ['01', 'Problem i dane (T1–T6)'],
+    '2': ['02', 'Rozwiązanie i plan wdrożenia']
+  }
+});
+</script>
+</body>
+</html>

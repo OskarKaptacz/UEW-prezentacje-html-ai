@@ -315,7 +315,8 @@
     const slides = [...stage.querySelectorAll('.slide')];
     if (!slides.length) return;
 
-    const brandLabel = config.brand || document.title || 'Prezentacja';
+    const theme = config.theme || 'default'; // 'default' (uniwersalny akademicki) | 'chat' (dla projektów chatbot/AI)
+    const brandLabel = config.brand || '';
     const showTyping = config.typing !== false;
     const logoSrc = config.logoSrc !== undefined ? config.logoSrc : 'assets/uew-logo.svg';
     const patternSrc = config.patternSrc !== undefined ? config.patternSrc : 'assets/uew-pattern.svg';
@@ -330,19 +331,26 @@
     });
 
     /* Nagłówek, stopka i wskaźnik kliknięć dla każdego slajdu */
-    const pillHtml = `<div class="brand-pill"><span class="av"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="#192878"/></svg></span>${brandLabel}${showTyping ? '<span class="typing"><i></i><i></i><i></i></span>' : ''}</div>`;
+    const badgeHtml = theme === 'chat'
+      ? `<div class="brand-pill"><span class="av"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="#192878"/></svg></span>${brandLabel || document.title}${showTyping ? '<span class="typing"><i></i><i></i><i></i></span>' : ''}</div>`
+      : (brandLabel ? `<div class="brand-tag"><i class="dot"></i>${brandLabel}</div>` : '');
     const fallbackHtml = `<span class="brandmark-fallback"><i class="mark-sq"></i><span>${fallbackTitle}<small>${fallbackSub}</small></span></span>`;
 
-    slides.forEach(s => {
+    slides.forEach((s, idx) => {
       const d = s.dataset;
       s.insertAdjacentHTML('afterbegin',
-        `<div class="top">${pillHtml}<span class="crumb">${d.crumb || ''}</span><div class="brandmark">${fallbackHtml}</div></div>`);
+        `<div class="top">${badgeHtml}<span class="crumb">${d.crumb || ''}</span><div class="brandmark">${fallbackHtml}</div></div>`);
 
       if (!s.hasAttribute('data-no-footer')) {
-        const cue = d.cue || config.defaultCue || '→ dalej / kolejny krok · ← wstecz · N notatki · F pełny ekran';
-        const src = d.src || config.defaultSrc || 'UEW-prezentacje-html-ai';
-        s.insertAdjacentHTML('beforeend',
-          `<div class="input"><span class="cue">${cue}</span><span class="src">${src}</span><span class="send">↵</span></div>`);
+        const cue = d.cue || config.defaultCue || '';
+        const src = d.src || config.defaultSrc || '';
+        if (theme === 'chat') {
+          s.insertAdjacentHTML('beforeend',
+            `<div class="input"><span class="cue">${cue || '→ dalej / krok · ← wstecz · N notatki · F pełny ekran'}</span><span class="src">${src}</span><span class="send">↵</span></div>`);
+        } else {
+          s.insertAdjacentHTML('beforeend',
+            `<div class="slide-foot"><span class="cue">${cue}</span>${src ? `<span class="src">${src}</span>` : ''}<span class="pg">${idx + 1} / ${slides.length}</span></div>`);
+        }
       }
 
       /* Kreski kliknięć, jeśli slajd ma kroki data-step */

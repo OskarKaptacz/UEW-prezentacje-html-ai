@@ -169,9 +169,29 @@ html, body {
   top: 44px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   z-index: 2;
 }
+/* Domyślny, uniwersalny nagłówek akademicko-biznesowy (bez elementów czatu/AI) */
+.brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font: 600 13.5px/1 var(--f-body);
+  letter-spacing: .04em;
+}
+.brand-tag .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: none;
+}
+/* Opcjonalny motyw theme: 'chat' (dla projektów o chatbotach / asystentach AI) */
 .brand-pill {
   display: flex;
   align-items: center;
@@ -264,7 +284,42 @@ html, body {
   text-transform: uppercase;
 }
 
-/* Stopka jak kapsuła / pasek kontekstu */
+/* Domyślna, uniwersalna stopka redakcyjna */
+.slide-foot {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 28px;
+  height: 44px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  font: 400 13.5px/1 var(--f-body);
+  color: var(--muted);
+  z-index: 2;
+}
+.slide-foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 44px;
+  height: 2px;
+  background: var(--accent);
+}
+.slide-foot .cue { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide-foot .src { font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.slide-foot .pg {
+  font: 600 13px/1 var(--f-mono);
+  color: var(--brand);
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+/* Opcjonalna stopka w motywie theme: 'chat' (pole wiadomości) */
 .input {
   position: absolute;
   left: 72px;
@@ -614,6 +669,43 @@ svg .frag { transform: none; transition: opacity .55s var(--ease); }
 .cover-kpis .stat { padding: 20px 26px; }
 .cover-kpis .stat .v { font-size: 50px; }
 
+/* Uniwersalna karta kontekstu na okładce (zamiast dymków czatu) */
+.cover-card {
+  position: absolute;
+  right: 72px;
+  top: 192px;
+  width: 450px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 18px 44px rgba(25, 40, 120, .2);
+  overflow: hidden;
+  z-index: 2;
+}
+.cover-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-pattern) right bottom / auto 120% no-repeat;
+  opacity: .12;
+  pointer-events: none;
+}
+.cover-card > * { position: relative; }
+.cover-card .k { color: var(--accent); }
+.cover-card ul { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.cover-card li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font: 400 17px/1.38 var(--f-body);
+  color: #e7eaf8;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.cover-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cover-card li b { font: 700 15px/1 var(--f-mono); color: var(--accent); flex: none; }
+
 .bubbles {
   position: absolute;
   right: 72px;
@@ -910,9 +1002,13 @@ aside.speaker { display: none; }
     <h1 data-a style="--d:1">Analityka czasu<br>reakcji <em>dziekanatu</em></h1>
     <p data-a style="--d:2">Przykładowa prezentacja na gotowym silniku: od problemu, przez dane na wykresie SVG, po plan wdrożenia i eksport do PDF.</p>
   </div>
-  <div class="bubbles">
-    <div class="msg u" data-a style="--d:5">Kiedy mija termin złożenia wniosku o&nbsp;stypendium?</div>
-    <div class="msg b" data-stream><span class="dots"><i></i><i></i><i></i></span><span class="body">Przed zmianą średnio po <b>38 h</b>. Nasz cel po automatyzacji to odpowiedź w&nbsp;<b>6 h</b> z&nbsp;linkiem do źródła.<span class="meta">Dane fikcyjne · przykład wzorca HTML</span></span></div>
+  <div class="cover-card" data-a style="--d:4">
+    <span class="k">Plan wystąpienia</span>
+    <ul>
+      <li><b>01</b><span>Skąd biorą się opóźnienia (3 kategorie spraw)</span></li>
+      <li><b>02</b><span>Czas odpowiedzi T1–T6 na wykresie SVG</span></li>
+      <li><b>03</b><span>Potencjał automatyzacji i plan wdrożenia</span></li>
+    </ul>
   </div>
   <div class="cover-kpis">
     <div class="stat" data-a style="--d:3"><span class="k">Skala semestru</span><div class="v"><span data-cu="1240">1 240</span></div><p>spraw studenckich do obsługi</p></div>
@@ -1068,13 +1164,15 @@ aside.speaker { display: none; }
       <div class="stat" data-a style="--d:3"><span class="k">Szczyt T6</span><div class="v"><span data-cu="87.5" data-dec="1" data-suffix="%">87,5%</span></div><p>krótszy czas reakcji (48 h → 6 h)</p></div>
       <div class="stat" data-a style="--d:4"><span class="k">Automatyzacja</span><div class="v"><span data-cu="64.5" data-dec="1" data-suffix="%">64,5%</span></div><p>ok. <b>800 spraw</b> (wyliczenie z&nbsp;tabeli)</p></div>
     </div>
-    <div class="band" data-a style="--d:6;padding:28px 36px">
+    <div class="band" data-a style="--d:6;padding:30px 38px">
       <span class="k">Dziękujemy za uwagę</span>
-      <p style="font-size:32px;margin-top:8px">Chętnie odpowiemy na&nbsp;<b>pytania</b> — a&nbsp;cały kod tej prezentacji ma ok.&nbsp;<b>180 linii</b> treści na&nbsp;gotowym silniku.</p>
+      <p style="font-size:32px;margin-top:8px">Chętnie odpowiemy na&nbsp;<b>pytania</b> — cały kod tej prezentacji w&nbsp;<b>szablon.html</b> ma ok.&nbsp;230 linii treści.</p>
     </div>
-    <div class="thanks-row">
-      <div class="msg u" data-a style="--d:7">Czy mogę wrzucić własne logo UEW?</div>
-      <div class="msg b" data-a style="--d:8"><span class="body">Tak: pobierz <b>UEW.zip</b> z&nbsp;<b>uew.pl/materialy-do-pobrania</b> i&nbsp;włóż pliki do folderu <b>assets/</b> — silnik podepnie je automatycznie.<span class="meta">Plan B na salę: Cmd/Ctrl + P → PDF</span></span></div>
+    <div class="facts" data-a style="--d:7;margin-top:auto">
+      <div class="fact"><span class="k">Styl uniwersalny</span><b>Domyślny dla każdego przedmiotu</b></div>
+      <div class="fact"><span class="k">Wariant AI / czat</span><b>Opcja theme: 'chat' w silniku</b></div>
+      <div class="fact"><span class="k">Oficjalne logo UEW</span><b>Wrzuć UEW.zip do assets/</b></div>
+      <div class="fact"><span class="k">Plan B na salę</span><b>Cmd/Ctrl + P → PDF 1600×900</b></div>
     </div>
   </div>
   <aside class="speaker"><b>Prelegent</b> · ok. 30 s
@@ -1403,7 +1501,8 @@ aside.speaker { display: none; }
     const slides = [...stage.querySelectorAll('.slide')];
     if (!slides.length) return;
 
-    const brandLabel = config.brand || document.title || 'Prezentacja';
+    const theme = config.theme || 'default'; // 'default' (uniwersalny akademicki) | 'chat' (dla projektów chatbot/AI)
+    const brandLabel = config.brand || '';
     const showTyping = config.typing !== false;
     const logoSrc = config.logoSrc !== undefined ? config.logoSrc : 'assets/uew-logo.svg';
     const patternSrc = config.patternSrc !== undefined ? config.patternSrc : 'assets/uew-pattern.svg';
@@ -1418,19 +1517,26 @@ aside.speaker { display: none; }
     });
 
     /* Nagłówek, stopka i wskaźnik kliknięć dla każdego slajdu */
-    const pillHtml = `<div class="brand-pill"><span class="av"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="#192878"/></svg></span>${brandLabel}${showTyping ? '<span class="typing"><i></i><i></i><i></i></span>' : ''}</div>`;
+    const badgeHtml = theme === 'chat'
+      ? `<div class="brand-pill"><span class="av"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="#192878"/></svg></span>${brandLabel || document.title}${showTyping ? '<span class="typing"><i></i><i></i><i></i></span>' : ''}</div>`
+      : (brandLabel ? `<div class="brand-tag"><i class="dot"></i>${brandLabel}</div>` : '');
     const fallbackHtml = `<span class="brandmark-fallback"><i class="mark-sq"></i><span>${fallbackTitle}<small>${fallbackSub}</small></span></span>`;
 
-    slides.forEach(s => {
+    slides.forEach((s, idx) => {
       const d = s.dataset;
       s.insertAdjacentHTML('afterbegin',
-        `<div class="top">${pillHtml}<span class="crumb">${d.crumb || ''}</span><div class="brandmark">${fallbackHtml}</div></div>`);
+        `<div class="top">${badgeHtml}<span class="crumb">${d.crumb || ''}</span><div class="brandmark">${fallbackHtml}</div></div>`);
 
       if (!s.hasAttribute('data-no-footer')) {
-        const cue = d.cue || config.defaultCue || '→ dalej / kolejny krok · ← wstecz · N notatki · F pełny ekran';
-        const src = d.src || config.defaultSrc || 'UEW-prezentacje-html-ai';
-        s.insertAdjacentHTML('beforeend',
-          `<div class="input"><span class="cue">${cue}</span><span class="src">${src}</span><span class="send">↵</span></div>`);
+        const cue = d.cue || config.defaultCue || '';
+        const src = d.src || config.defaultSrc || '';
+        if (theme === 'chat') {
+          s.insertAdjacentHTML('beforeend',
+            `<div class="input"><span class="cue">${cue || '→ dalej / krok · ← wstecz · N notatki · F pełny ekran'}</span><span class="src">${src}</span><span class="send">↵</span></div>`);
+        } else {
+          s.insertAdjacentHTML('beforeend',
+            `<div class="slide-foot"><span class="cue">${cue}</span>${src ? `<span class="src">${src}</span>` : ''}<span class="pg">${idx + 1} / ${slides.length}</span></div>`);
+        }
       }
 
       /* Kreski kliknięć, jeśli slajd ma kroki data-step */
@@ -1776,9 +1882,9 @@ UEWSlides.lineChart('response-chart', {
   ariaLabel: 'Czas odpowiedzi dziekanatu w tygodniach T1–T6 przed i po zmianie'
 });
 
-/* Start silnika prezentacji */
+/* Start silnika prezentacji (domyślny styl uniwersalny; opcja theme: 'chat' dla projektów AI) */
 UEWSlides.init({
-  brand: 'Analityka dziekanatu',
+  brand: 'UEW · Wzorzec',
   parts: {
     '0': ['Start', 'Analityka czasu reakcji dziekanatu'],
     '1': ['01', 'Problem i dane (T1–T6)'],

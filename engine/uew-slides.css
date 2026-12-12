@@ -161,9 +161,29 @@ html, body {
   top: 44px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   z-index: 2;
 }
+/* Domyślny, uniwersalny nagłówek akademicko-biznesowy (bez elementów czatu/AI) */
+.brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font: 600 13.5px/1 var(--f-body);
+  letter-spacing: .04em;
+}
+.brand-tag .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: none;
+}
+/* Opcjonalny motyw theme: 'chat' (dla projektów o chatbotach / asystentach AI) */
 .brand-pill {
   display: flex;
   align-items: center;
@@ -256,7 +276,42 @@ html, body {
   text-transform: uppercase;
 }
 
-/* Stopka jak kapsuła / pasek kontekstu */
+/* Domyślna, uniwersalna stopka redakcyjna */
+.slide-foot {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 28px;
+  height: 44px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  font: 400 13.5px/1 var(--f-body);
+  color: var(--muted);
+  z-index: 2;
+}
+.slide-foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 44px;
+  height: 2px;
+  background: var(--accent);
+}
+.slide-foot .cue { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide-foot .src { font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.slide-foot .pg {
+  font: 600 13px/1 var(--f-mono);
+  color: var(--brand);
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+/* Opcjonalna stopka w motywie theme: 'chat' (pole wiadomości) */
 .input {
   position: absolute;
   left: 72px;
@@ -605,6 +660,43 @@ svg .frag { transform: none; transition: opacity .55s var(--ease); }
 }
 .cover-kpis .stat { padding: 20px 26px; }
 .cover-kpis .stat .v { font-size: 50px; }
+
+/* Uniwersalna karta kontekstu na okładce (zamiast dymków czatu) */
+.cover-card {
+  position: absolute;
+  right: 72px;
+  top: 192px;
+  width: 450px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 18px 44px rgba(25, 40, 120, .2);
+  overflow: hidden;
+  z-index: 2;
+}
+.cover-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-pattern) right bottom / auto 120% no-repeat;
+  opacity: .12;
+  pointer-events: none;
+}
+.cover-card > * { position: relative; }
+.cover-card .k { color: var(--accent); }
+.cover-card ul { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.cover-card li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font: 400 17px/1.38 var(--f-body);
+  color: #e7eaf8;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.cover-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cover-card li b { font: 700 15px/1 var(--f-mono); color: var(--accent); flex: none; }
 
 .bubbles {
   position: absolute;

@@ -35,16 +35,17 @@ Wytyczne, prompty i skille dla narzędzi AI (**GitHub Copilot, Microsoft Copilot
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Instrukcje automatycznie czytane przez **GitHub Copilot** (VS Code i github.com). |
 | [`.claude/skills/uew-prezentacja-html/SKILL.md`](.claude/skills/uew-prezentacja-html/SKILL.md) | Gotowy **skill dla Claude Code**. |
 | [`AGENTS.md`](AGENTS.md) i [`CLAUDE.md`](CLAUDE.md) | Punkty wejścia dla agentów AI (**Codex, Cursor, Gemini, Claude Code, Copilot**). |
-| [`TESTY-MODELI.md`](TESTY-MODELI.md) | Zestaw testowy (stały brief + rubryka ocen) do porównania modeli AI. |
+| [`RESEARCH.md`](RESEARCH.md) | **Raport z naszych eksperymentów (ze zrzutami ekranu)** — porównanie Claude Sonnet zero-shot, silnika UEW oraz uczelnianego Microsoft 365 Copilot (sam link vs załączony `index.html`). |
+| [`TESTY-MODELI.md`](TESTY-MODELI.md) | Zestaw testowy (stały brief + rubryka ocen + tabela wyników) do porównania modeli AI. |
 
 ---
 
 ## Jak zacząć (zależnie od tego, z czego korzystasz)
 
-### Opcja A: Przeglądarka (Microsoft Copilot / ChatGPT / Claude.ai / Gemini) — bez instalacji
-1. Otwórz [`PROMPT.md`](PROMPT.md) i skopiuj gotowy szablon promptu.
-2. Wklej go do czatu razem z treścią [`WYTYCZNE.md`](WYTYCZNE.md) (albo załącz plik `WYTYCZNE.md`) i swoimi notatkami/danymi.
-3. Zapisz wygenerowany kod jako `prezentacja.html` i otwórz dwuklikiem w przeglądarce.
+### Opcja A: Uczelniany Microsoft 365 Copilot / ChatGPT w przeglądarce — zero instalacji (zalecane dla wykładowców)
+1. Pobierz pojedynczy plik [`index.html`](index.html) na swój komputer (nie wklejaj samego linku do GitHuba — w Microsoft 365 Copilot zwraca on błąd `403`, zobacz [`RESEARCH.md`](RESEARCH.md)).
+2. Otwórz [`PROMPT.md`](PROMPT.md) (Wariant 0), załącz `index.html` przez spinacz i wklej prompt ze swoim tematem/notatkami.
+3. Pobierz wygenerowany plik `.html` (w Copilocie od razu zobaczysz też podgląd na żywo) i otwórz dwuklikiem w przeglądarce.
 4. Plan B na salę wykładową: naciśnij `Ctrl+P` / `Cmd+P` → **Zapisz jako PDF** (z zaznaczoną opcją *Grafika w tle*).
 
 ### Opcja B: VS Code + GitHub Copilot (darmowy dla studentów w GitHub Education Pack)

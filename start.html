@@ -68,7 +68,17 @@ main { padding: 36px 24px 64px; }
 .btn-outline { background: #fff; color: var(--brand); border-color: var(--rule); font-size: 13px; padding: 10px 15px; }
 .btn-outline:hover { border-color: var(--brand); background: #f8f9fe; }
 
-.section-title { font-size: 22px; color: var(--brand); margin: 40px 0 14px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 40px 0 14px; }
+.section-title { font-size: 22px; color: var(--brand); margin: 0; }
+.mode-switch {
+  display: inline-flex; background: #e8ecf7; padding: 4px; border-radius: 10px; gap: 4px;
+}
+.mode-switch button {
+  font: 600 12.5px/1 inherit; border: 0; background: transparent; color: var(--muted);
+  padding: 8px 13px; border-radius: 7px; cursor: pointer; transition: background .15s, color .15s;
+}
+.mode-switch button.on { background: var(--brand); color: #fff; }
+.ai-note { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
 .ai-card {
   display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
@@ -140,35 +150,42 @@ footer a { color: var(--brand); font-weight: 600; text-decoration: none; }
     </div>
   </div>
 
-  <h2 class="section-title">Otwórz w swoim narzędziu AI</h2>
+  <div class="section-head">
+    <h2 class="section-title">Otwórz w swoim narzędziu AI</h2>
+    <div class="mode-switch" role="tablist" aria-label="Tryb promptu">
+      <button type="button" class="on" data-mode="new">Nowa prezentacja</button>
+      <button type="button" data-mode="refresh">Odświeżacz PDF / PPTX</button>
+    </div>
+  </div>
+  <p class="ai-note">Kliknięcie kafelka <b>zawsze kopiuje wybrany prompt do schowka</b>. W <b>Claude</b> i <b>ChatGPT</b> prompt wkleja się od razu w polu wiadomości; w <b>Microsoft 365 Copilot</b> i <b>Gemini</b> wystarczy nacisnąć <code>Cmd/Ctrl + V</code> i załączyć pobrany <code>index.html</code>.</p>
   <div class="ai-grid">
-    <a class="ai-card" href="https://copilot.cloud.microsoft" target="_blank" rel="noopener">
+    <a class="ai-card" data-ai="copilot" href="https://copilot.cloud.microsoft" target="_blank" rel="noopener">
       <div class="ai-ico" style="background:linear-gradient(135deg,#0078D4,#6B47DC)">M365</div>
       <div>
         <b>Microsoft 365 Copilot</b>
-        <span>Konto uczelniane UEW · 0 zł</span>
-        <span class="tag-rec">Zalecane · 35 s w teście</span>
+        <span>Kopiuj prompt → wklej Cmd/Ctrl+V</span>
+        <span class="tag-rec">Zalecane · UEW 0 zł</span>
       </div>
     </a>
-    <a class="ai-card" href="https://claude.ai/new" target="_blank" rel="noopener">
+    <a class="ai-card" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener">
       <div class="ai-ico" style="background:#D97757">Cl</div>
       <div>
         <b>Claude (Anthropic)</b>
-        <span>claude.ai · załącz index.html</span>
+        <span>Wkleja prompt automatycznie (?q=)</span>
       </div>
     </a>
-    <a class="ai-card" href="https://chatgpt.com/" target="_blank" rel="noopener">
+    <a class="ai-card" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
       <div class="ai-ico" style="background:#10A37F">GPT</div>
       <div>
         <b>ChatGPT (OpenAI)</b>
-        <span>chatgpt.com · załącz index.html</span>
+        <span>Wkleja prompt automatycznie (?q=)</span>
       </div>
     </a>
-    <a class="ai-card" href="https://gemini.google.com/app" target="_blank" rel="noopener">
+    <a class="ai-card" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">
       <div class="ai-ico" style="background:linear-gradient(135deg,#1A73E8,#8E44AD)">Ge</div>
       <div>
         <b>Google Gemini</b>
-        <span>gemini.google.com · załącz plik</span>
+        <span>Kopiuj prompt → wklej Cmd/Ctrl+V</span>
       </div>
     </a>
   </div>
@@ -212,16 +229,49 @@ ZAKRES DO ODŚWIEŻENIA:
 
 const toast = document.getElementById('toast');
 let timer;
-function copyText(txt, label) {
-  navigator.clipboard.writeText(txt).then(() => {
-    toast.textContent = label;
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('show'), 2600);
-  });
+let activeMode = 'new';
+const getPrompt = () => (activeMode === 'refresh' ? PROMPT_REFRESH : PROMPT_NEW);
+
+function showToast(label) {
+  toast.textContent = label;
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('show'), 3600);
 }
+function copyText(txt, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(label)).catch(() => showToast(label));
+  } else {
+    showToast(label);
+  }
+}
+
 document.getElementById('copy-new').onclick = () => copyText(PROMPT_NEW, 'Skopiowano prompt: nowa prezentacja!');
 document.getElementById('copy-refresh').onclick = () => copyText(PROMPT_REFRESH, 'Skopiowano prompt: Odświeżacz PDF/PPTX!');
+
+document.querySelectorAll('.mode-switch button').forEach(btn => {
+  btn.onclick = () => {
+    activeMode = btn.dataset.mode;
+    document.querySelectorAll('.mode-switch button').forEach(b => b.classList.toggle('on', b === btn));
+  };
+});
+
+document.querySelectorAll('.ai-card[data-ai]').forEach(link => {
+  link.addEventListener('click', e => {
+    const ai = link.dataset.ai;
+    const prompt = getPrompt();
+    const enc = encodeURIComponent(prompt);
+    if (ai === 'claude') {
+      link.href = 'https://claude.ai/new?q=' + enc;
+      copyText(prompt, 'Otwieram Claude z gotowym promptem (też w schowku) — załącz index.html!');
+    } else if (ai === 'chatgpt') {
+      link.href = 'https://chatgpt.com/?q=' + enc;
+      copyText(prompt, 'Otwieram ChatGPT z gotowym promptem (też w schowku) — załącz index.html!');
+    } else {
+      copyText(prompt, 'Prompt skopiowany! W nowej karcie wklej Cmd/Ctrl+V i załącz index.html.');
+    }
+  });
+});
 </script>
 </body>
 </html>

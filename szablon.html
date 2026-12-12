@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="viewport"><div class="stage" id="stage">
+<!-- === UEW:SLIDES:START === -->
 
 <!-- ===================== 0. OKŁADKA ===================== -->
 <section class="slide cover" data-title="Okładka" data-part="0" data-crumb="Wzorzec prezentacji HTML · dane fikcyjne" data-cue="→ dalej / krok · ← wstecz · R powtórz · F pełny ekran · N notatki mówcy" data-src="UEW-prezentacje-html-ai">
@@ -129,7 +130,7 @@
 <section class="slide" data-title="Plan wdrożenia" data-part="2" data-crumb="02 · Rozwiązanie i plan" data-cue="Brakujące dane oznaczamy jawnie jako [DO UZUPEŁNIENIA] — bez zgadywania" data-src="Harmonogram wdrożenia">
   <h2 data-words>Plan wdrożenia w&nbsp;<em>trzech etapach</em></h2>
   <div class="content">
-    <div class="timeline" style="grid-template-columns:4fr 6fr 4fr" data-a style="--d:0">
+    <div class="timeline" data-a style="grid-template-columns:4fr 6fr 4fr;--d:0">
       <div class="tseg">Tygodnie 1–4 · Pilotaż</div>
       <div class="tseg v">Tygodnie 5–10 · Rozszerzenie</div>
       <div class="tseg cont">Od tygodnia 11 → Utrzymanie</div>
@@ -195,10 +196,12 @@
   </aside>
 </section>
 
+<!-- === UEW:SLIDES:END === -->
 </div></div>
 
 <script src="engine/uew-slides.js"></script>
 <script>
+/* === UEW:DATA:START === */
 /* ==================== JEDNO ŹRÓDŁO DANYCH (DATA) ==================== */
 const DATA = {
   total: 1240,
@@ -274,6 +277,7 @@ UEWSlides.init({
     '2': ['02', 'Rozwiązanie i plan wdrożenia']
   }
 });
+/* === UEW:DATA:END === */
 </script>
 </body>
 </html>

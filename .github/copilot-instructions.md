@@ -12,8 +12,8 @@ Przy tworzeniu lub edycji prezentacji HTML w tym repozytorium **zawsze stosuj pe
   - 2 rodzaje przejść: miękki najazd kamery w ramach tej samej części (`data-part`), skośna plansza przejścia (*wipe*, `skewX(-14deg)`) przy zmianie części.
   - Ożywione tytuły (`data-words` + animowana żółta kreska + zakreślacz `em`), kroki na kliknięcie (`.frag` + `data-krok`), czyszczenie timerów/RAF przy zmianie slajdu.
   - Przy cofaniu (`←`) cofaj o cały slajd i pokazuj stan końcowy.
-  - Skróty: `→`/`←`/`Spacja`/`PageDown`/`PageUp`/`Home`/`End`/`F`/`N`/`R` (bez blokowania `Cmd/Ctrl`) + `hashchange` (`#1`, `#2`, …).
+  - Skróty: `→`/`←`/`Spacja`/`PageDown`/`PageUp`/`Home`/`End`/`G` (spis slajdów)/`P` (okno prezentera na 2. ekran)/`F`/`N`/`R` (bez blokowania `Cmd/Ctrl`), gesty dotykowe swipe, pasek `.dock` + `hashchange` (`#1`, `#2`, …).
 - **Pułapki CSS:** nie używaj `.kpi span { display: block }` (użyj `.kpi > span`), uważaj na `display: flex` obok tekstu i `<span>` (zjada spacje).
 - **Notatki mówcy:** na każdym slajdzie dodaj `<aside class="speaker">` z szacowanym czasem (np. `ok. 40 s`) i oznaczeniami kroków `[klik 1]`, `[klik 2]`.
 - **Eksport do PDF:** obowiązkowy blok `@media print` (`@page { size: 1600px 900px; margin: 0 }`, `print-color-adjust: exact`, stan końcowy wszystkich animacji) oraz handler `beforeprint`.
-- **Język:** polski zapis liczb (przecinek dziesiętny), krótkie komunikaty na slajdach (bez ścian tekstu), bez błędów w konsoli.
+- **Język i audyt:** polski zapis liczb (przecinek dziesiętny), krótkie komunikaty na slajdach (bez ścian tekstu), zero błędów w konsoli. Przed oddaniem uruchom `python3 scripts/sprawdz-prezentacje.py <plik.html> --png-dir wyniki-testow/podglad`. Przy odświeżaniu wykładu PDF/PPTX zachowaj 100% faktów i nigdy nie commituj prywatnych materiałów wykładowcy do publicznego repo.

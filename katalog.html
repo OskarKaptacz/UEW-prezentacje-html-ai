@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog komponentów akademickich v3 — UEW HTML Slides</title>
+<link rel="stylesheet" href="engine/uew-slides.css">
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+<!-- === UEW:SLIDES:START === -->
+
+<!-- ===================== 1. CIEMNA OKŁADKA (.cover.dark) ===================== -->
+<section class="slide cover dark" data-title="Katalog komponentów v3" data-part="0" data-crumb="Pakiet akademicki v3 · podgląd na żywo" data-cue="→ dalej · G spis slajdów · P okno prezentera · N notatki · Cmd/Ctrl+P PDF" data-src="UEW-prezentacje-html-ai · v3.1">
+  <div class="title-wrap">
+    <div class="kicker" data-a style="--d:0">Katalog układów · silnik v3.1</div>
+    <h1 data-a style="--d:1">Komponenty<br>akademickie <em>UEW</em></h1>
+    <p data-a style="--d:2">Gotowe klocki CSS/JS dla wykładów, seminariów i obron: ciemna okładka, przekładnik, porównania, macierz 2×2, wzory, kod, wykres słupkowy i literatura.</p>
+  </div>
+  <div class="cover-card" data-a style="--d:4">
+    <span class="k">Co zobaczysz w tym katalogu</span>
+    <ul>
+      <li><b>01</b><span>Okładka .cover.dark, plan .agenda i kroki .steps</span></li>
+      <li><b>02</b><span>Przekładnik .section, .def-box, .quote i .vs</span></li>
+      <li><b>03</b><span>Macierz .matrix2x2, .formula, .code-box, barChart i .bib</span></li>
+    </ul>
+  </div>
+  <div class="cover-kpis">
+    <div class="stat" data-a style="--d:3"><span class="k">Gotowe układy</span><div class="v"><span data-cu="14">14</span></div><p>klas bez pisania własnego CSS</p></div>
+    <div class="stat" data-a style="--d:4"><span class="k">Wykresy SVG</span><div class="v"><span data-cu="2">2</span></div><p>lineChart oraz barChart z DATA</p></div>
+    <div class="stat hl" data-a style="--d:5"><span class="k">Tryb salowy</span><div class="v">G · P</div><p>spis slajdów, <b>okno prezentera</b> i swipe</p></div>
+  </div>
+  <aside class="speaker"><b>Przewodnik po katalogu</b> · ok. 20 s
+    <p>To interaktywny przegląd pakietu komponentów akademickich v3. Każdy slajd prezentuje inne klasy gotowe do użycia bez dopisywania własnego CSS. Naciśnij <b>G</b> dla spisu lub <b>P</b> dla okna prezentera na drugi ekran.</p>
+  </aside>
+</section>
+
+<!-- ===================== 2. PLAN WYKŁADU (.agenda) + KROKI (.steps) ===================== -->
+<section class="slide" data-title="Agenda i procedura (.agenda, .steps)" data-part="1" data-crumb="01 · Struktura wykładu · 1 kliknięcie" data-cue="Kliknij → aby odsłonić kroki procedury [klik 1]" data-src="Klasy: .agenda (.done/.now) · .steps">
+  <h2 data-words>Plan wykładu <em>.agenda</em> i&nbsp;kroki <em>.steps</em></h2>
+  <div class="content">
+    <div class="row r2" style="flex:1">
+      <div class="box" data-a style="--d:1">
+        <span class="num">KOMPONENT · .agenda</span>
+        <h3>Przebieg zajęć (ze stanami)</h3>
+        <ol class="agenda one" style="margin-top:8px">
+          <li class="done"><span class="idx">01</span>Wprowadzenie i&nbsp;cel spotkania (zrealizowane: <code>.done</code>)</li>
+          <li class="now"><span class="idx">02</span>Analiza przypadku — bieżący moduł (<code>.now</code>)</li>
+          <li><span class="idx">03</span>Warsztat na danych i&nbsp;wnioski końcowe</li>
+        </ol>
+      </div>
+      <div class="box" data-a style="--d:2">
+        <span class="num">KOMPONENT · .steps + .frag</span>
+        <h3>Procedura krok po kroku</h3>
+        <ol class="steps" style="margin-top:8px">
+          <li><b>Pobierz szablon</b><span>Jeden plik <code>index.html</code> bez instalacji</span></li>
+          <li><b>Załącz w&nbsp;AI</b><span>Dodaj <code>index.html</code> (i opcjonalnie PDF wykładu)</span></li>
+          <li class="frag" data-step="1"><b>Otwórz lub drukuj PDF</b><span>Dwuklik w&nbsp;przeglądarce albo <code>Cmd/Ctrl + P</code></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 25 s
+    <p>Po lewej znajduje się lista <b>.agenda</b> ze stanami <code>.done</code> i <code>.now</code>, idealna do powtarzania między rozdziałami długiego wykładu. Po prawej <b>.steps</b> z krokiem <b>[klik 1]</b> odsłanianym na kliknięcie.</p>
+  </aside>
+</section>
+
+<!-- ===================== 3. SLAJD ROZDZIAŁOWY (.slide.section) ===================== -->
+<section class="slide section" data-title="Przekładnik rozdziału (.section)" data-part="2" data-crumb="02 · Separacja tematów" data-cue="Klasa: section.slide.section — naturalny oddech między blokami wykładu" data-src="Klasa: .slide.section">
+  <div class="section-body">
+    <span class="sec-no" data-a style="--d:0">Część 02 · Klasa .slide.section</span>
+    <h2 data-words>Przekładnik <em>rozdziału</em> na ciemnym tle</h2>
+    <p data-a style="--d:2">Mocny granat UEW z&nbsp;żółtym zakreślaczem porządkuje 60–90-minutowy wykład i&nbsp;wyraźnie sygnalizuje zmianę tematu.</p>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 15 s
+    <p>Klasa <b>.slide.section</b> daje czysty przekładnik między częściami wykładu, a w połączeniu ze zmianą <code>data-part</code> uruchamia skośną planszę przejścia <i>wipe</i>.</p>
+  </aside>
+</section>
+
+<!-- ===================== 4. DEFINICJA (.def-box) I CYTAT (.quote) ===================== -->
+<section class="slide" data-title="Definicja i cytat (.def-box, .quote)" data-part="2" data-crumb="02 · Pojęcia i źródła" data-cue="Klasy: .def-box oraz .quote z podpisem .cite" data-src="Klasy: .def-box · .quote">
+  <h2 data-words>Definicje <em>.def-box</em> i&nbsp;cytaty <em>.quote</em></h2>
+  <div class="content">
+    <div class="def-box" data-a style="--d:1">
+      <span class="k">Definicja · .def-box</span>
+      <div class="term">Jedno źródło prawdy (Single Source of Truth)</div>
+      <p>Zasada projektowa, w&nbsp;której liczby zapisuje się <b>raz w&nbsp;obiekcie <code>DATA</code></b>, a&nbsp;wykresy, tabele i&nbsp;karty KPI generują się z&nbsp;niego automatycznie bez ryzyka rozjazdów.</p>
+    </div>
+    <blockquote class="quote" data-a style="--d:3">
+      <p>Dobry slajd nie zastępuje notatek z&nbsp;książki — ma utrzymać uwagę sali na jednej myśli, podczas gdy szczegóły czekają w&nbsp;notatkach prezentera.</p>
+      <div class="cite">Zasada higieny prezentacji akademickich · przykład użycia klasy <b>.quote</b></div>
+    </blockquote>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 25 s
+    <p>Na przedmiotach teoretycznych (socjologia, prawo, zarządzanie, ekonomia) świetnie sprawdzają się wyraźne ramki <b>.def-box</b> i bloki <b>.quote</b> zamiast długich akapitów.</p>
+  </aside>
+</section>
+
+<!-- ===================== 5. PORÓWNANIE (.vs) ===================== -->
+<section class="slide" data-title="Porównanie (.vs)" data-part="2" data-crumb="02 · Zestawienia A vs B" data-cue="Klasa: .vs z kolumnami .vs-col.brand oraz .vs-col.hl" data-src="Klasy: .vs · .vs-col">
+  <h2 data-words>Porównanie dwóch podejść <em>.vs</em></h2>
+  <div class="content">
+    <div class="vs">
+      <div class="vs-col brand" data-a style="--d:1">
+        <span class="k">Klasa · .vs-col.brand</span>
+        <h3>Tradycyjny szablon PPTX</h3>
+        <ul>
+          <li><b>Ręczne formatowanie</b> marginesów i&nbsp;fontów na każdym slajdzie</li>
+          <li><b>Statyczne wykresy</b> odklejone od tabel w&nbsp;tekście</li>
+          <li><b>Rozjeżdżanie się krojów</b> przy otwarciu na innym komputerze</li>
+        </ul>
+        <div class="vs-foot">Dobre do szybkich, jednorazowych notatek</div>
+      </div>
+      <div class="vs-col hl" data-a style="--d:2">
+        <span class="k">Klasa · .vs-col.hl</span>
+        <h3>Silnik HTML + AI (UEW)</h3>
+        <ul>
+          <li><b>Stała scena 1600×900</b> identyczna na każdym rzutniku</li>
+          <li><b>Animowane wykresy SVG</b> zasilane z&nbsp;jednej stałej <code>DATA</code></li>
+          <li><b>Gotowy eksport PDF</b> (<code>Cmd/Ctrl + P</code>) w&nbsp;stanie końcowym</li>
+        </ul>
+        <div class="vs-foot">Spójny styl w&nbsp;całym zespole i&nbsp;na całym kursie</div>
+      </div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 25 s
+    <p>Komponent <b>.vs</b> zastępuje nudne dwukolumnowe listy punktowane: lewa kolumna <code>.brand</code> ma białe tło z granatową krawędzią, a prawa <code>.hl</code> działa jako mocna granatowa kotwica wizualna.</p>
+  </aside>
+</section>
+
+<!-- ===================== 6. MACIERZ 2×2 (.matrix2x2) ===================== -->
+<section class="slide" data-title="Macierz 2×2 (.matrix2x2)" data-part="3" data-crumb="03 · Analizy i modele" data-cue="Klasa: .matrix2x2 z wariantami .c-brand, .c-accent, .c-green, .c-violet, .c-sky" data-src="Klasa: .matrix2x2">
+  <h2 data-words>Macierz 2×2 <em>.matrix2x2</em> (np. SWOT)</h2>
+  <div class="content">
+    <div class="matrix2x2">
+      <div class="mcell c-green" data-a style="--d:1">
+        <span class="k">S · .c-green</span>
+        <h3>Mocne strony</h3>
+        <ul>
+          <li>Jeden plik HTML bez instalacji oprogramowania</li>
+          <li>Działa w&nbsp;uczelnianym Microsoft 365 Copilot (0 zł)</li>
+        </ul>
+      </div>
+      <div class="mcell c-accent" data-a style="--d:2">
+        <span class="k">W · .c-accent</span>
+        <h3>Słabe strony</h3>
+        <ul>
+          <li>Pliki &gt; 15 slajdów lepiej odświeżać partiami</li>
+          <li>Wymaga szybkiego rzutu oka na zrzut przed salą</li>
+        </ul>
+      </div>
+      <div class="mcell c-brand" data-a style="--d:3">
+        <span class="k">O · .c-brand</span>
+        <h3>Szanse</h3>
+        <ul>
+          <li>Szybkie odświeżanie archiwalnych wykładów PDF/PPTX</li>
+          <li>Wspólna biblioteka wzorców dla kół naukowych i&nbsp;katedr</li>
+        </ul>
+      </div>
+      <div class="mcell c-violet" data-a style="--d:4">
+        <span class="k">T · .c-violet</span>
+        <h3>Zagrożenia</h3>
+        <ul>
+          <li>Brak dostępu do sieci na sali — stąd obowiązkowy Plan B (PDF)</li>
+          <li>Niezgodne z&nbsp;Księgą znaku użycie logo — pilnuje skrypt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 25 s
+    <p>Macierz <b>.matrix2x2</b> świetnie rozbija ściany tekstu z 4 powiązanymi pojęciami, analizę SWOT albo macierz ryzyk. Kolorowe akcenty korzystają z oficjalnej palety pomocniczej UEW.</p>
+  </aside>
+</section>
+
+<!-- ===================== 7. WZORY (.formula) I KOD (.code-box) ===================== -->
+<section class="slide" data-title="Wzory i kod (.formula, .code-box)" data-part="3" data-crumb="03 · Przedmioty ilościowe i IT" data-cue="Klasy: .formula (.frac, .vars) oraz .code-box (SQL / Python / reguły)" data-src="Klasy: .formula · .code-box">
+  <h2 data-words>Wzory <em>.formula</em> oraz kod <em>.code-box</em></h2>
+  <div class="content">
+    <div class="formula" data-a style="--d:1">
+      <span class="k">Przykład · Rachunkowość zarządcza / Statystyka</span>
+      <div class="eq">
+        ROI = <span class="frac"><span class="num">Zysk operacyjny (EBIT)</span><span class="den">Zainwestowany kapitał</span></span> × 100%
+      </div>
+      <div class="vars">
+        <span><b>EBIT</b> — wynik przed odsetkami i&nbsp;podatkiem</span>
+        <span><b>Kapitał</b> — aktywa operacyjne netto</span>
+      </div>
+    </div>
+    <div class="code-box" data-a style="--d:3">
+      <span class="k">Przykład · Bazy danych / SIDB (.code-box)</span>
+      <pre><span class="kw">SELECT</span> wydzial, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(czas_odpowiedzi_h), <span class="num">1</span>) <span class="kw">AS</span> sr_czas
+<span class="kw">FROM</span> zgloszenia_dziekanat
+<span class="kw">WHERE</span> semestr = <span class="str">'2026-27-zima'</span>   <span class="cm">-- jedno źródło danych</span>
+<span class="kw">GROUP BY</span> wydzial <span class="kw">ORDER BY</span> sr_czas <span class="kw">ASC</span>;</pre>
+    </div>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 25 s
+    <p>Dla przedmiotów finansowych, ekonometrycznych i informatycznych mamy gotowe komponenty: <b>.formula</b> z eleganckim ułamkiem i legendą zmiennych oraz ciemny blok <b>.code-box</b> z kolorowaniem składni.</p>
+  </aside>
+</section>
+
+<!-- ===================== 8. WYKRES SŁUPKOWY (barChart) + LITERATURA (.bib) ===================== -->
+<section class="slide" data-title="Wykres słupkowy i literatura" data-part="3" data-crumb="03 · Dane i bibliografia · 1 kliknięcie" data-cue="Kliknij → aby animować słupki [klik 1] · Wykres: UEWSlides.barChart()" data-src="UEWSlides.barChart · .bib">
+  <h2 data-words>Wykres <em>barChart</em> i&nbsp;literatura <em>.bib</em></h2>
+  <div class="content">
+    <div class="chart-grid">
+      <div class="chart-wrap">
+        <div class="chart-legend" data-a style="--d:0">
+          <span class="leg"><i></i>Wynik w&nbsp;rubryce (pkt / 22)</span>
+          <span class="leg accent"><i></i>Wyróżniony (0 zł)</span>
+          <span class="leg"><i style="border-top:3px dashed var(--violet)"></i>Próg jakości (20 pkt)</span>
+        </div>
+        <div class="chart-box" id="demo-bar-chart" data-a style="--d:1"></div>
+      </div>
+      <div class="kpis" style="gap:14px">
+        <div class="box" data-a style="--d:2;padding:18px 20px">
+          <span class="num">KLASA · .bib</span>
+          <h3 style="margin-bottom:8px">Przykładowa literatura</h3>
+          <ol class="bib">
+            <li>Księga identyfikacji wizualnej UEW, cz. I: Logo (01.2024), <i>uew.pl/materialy-do-pobrania</i>.</li>
+            <li>O. Kaptacz i&nbsp;zespół (2026), <i>UEW-prezentacje-html-ai: Research i&nbsp;benchmark modeli</i>, GitHub.</li>
+            <li>Indian Type Foundry, <i>Poppins Font Family</i>, SIL Open Font License 1.1.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Przewodnik</b> · ok. 25 s
+    <p><b>[klik 1]</b> Wykres <b>UEWSlides.barChart</b> rysuje animowane słupki z poziomą linią celu, a obok kompaktowy spis literatury <b>.bib</b> idealny na ostatni slajd seminarium lub pracy dyplomowej.</p>
+  </aside>
+</section>
+
+<!-- === UEW:SLIDES:END === -->
+</div></div>
+
+<script src="engine/uew-slides.js"></script>
+<script>
+/* === UEW:DATA:START === */
+const DATA = {
+  models: ['Haiku 5.5', 'Sonnet 5.5', 'Gemini 4', 'DeepSeek Free'],
+  scores: [21, 22, 22, 22]
+};
+
+UEWSlides.barChart('demo-bar-chart', {
+  labels: DATA.models,
+  values: DATA.scores,
+  yMax: 24,
+  yStep: 6,
+  unit: ' pkt',
+  step: 1,
+  highlightIndex: 3,
+  targetValue: 20,
+  targetLabel: 'próg 20 pkt',
+  ariaLabel: 'Porównanie wyników modeli AI w rubryce 22-punktowej'
+});
+
+UEWSlides.init({
+  brand: 'UEW · Katalog v3',
+  parts: {
+    '0': ['Start', 'Katalog komponentów akademickich v3'],
+    '1': ['01', 'Struktura i kroki wykładu'],
+    '2': ['02', 'Przekładnik, definicje i porównania'],
+    '3': ['03', 'Macierze, wzory, kod i wykresy']
+  }
+});
+/* === UEW:DATA:END === */
+</script>
+</body>
+</html>

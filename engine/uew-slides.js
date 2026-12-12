@@ -362,8 +362,9 @@
     });
 
     /* Opcjonalna pozioma linia celu / średniej */
-    if (opts.targetValue != null) {
-      const ty = y(opts.targetValue);
+    const tv = opts.targetValue != null ? opts.targetValue : opts.target;
+    if (tv != null) {
+      const ty = y(tv);
       svg += `<line class="svg-target" x1="${L}" x2="${W - R}" y1="${ty}" y2="${ty}"/>`;
       if (opts.targetLabel) {
         svg += `<rect x="${L + 8}" y="${ty - 28}" width="${Math.max(120, opts.targetLabel.length * 8.2 + 20)}" height="24" rx="6" fill="#fff" fill-opacity="0.92"/>`;
@@ -489,12 +490,13 @@
     document.body.insertAdjacentHTML('beforeend',
       `<div class="progress" id="uew-progress"></div>
        <div class="counter" id="uew-counter"></div>
-       <div class="hint" id="uew-hint">→ dalej / krok · ← wstecz · G spis · N notatki · F pełny ekran · R powtórz</div>
+       <div class="hint" id="uew-hint">→ dalej / krok · ← wstecz · G spis · N notatki · P prezenter · F pełny ekran · R powtórz</div>
        <div class="dock" id="uew-dock" aria-label="Sterowanie prezentacją">
          <button type="button" data-act="back" title="Poprzedni slajd (←)">←</button>
          <button type="button" data-act="next" title="Następny krok / slajd (→)">→</button>
          <button type="button" data-act="overview" title="Spis wszystkich slajdów (G)">Spis</button>
-         <button type="button" data-act="notes" title="Notatki mówcy (N)">Notatki</button>
+         <button type="button" data-act="notes" title="Notatki mówcy na ekranie (N)">Notatki</button>
+         <button type="button" data-act="presenter" title="Okno prezentera na drugi ekran (P)">Prezenter</button>
          <button type="button" data-act="print" title="Eksport do PDF (Cmd/Ctrl + P)">PDF</button>
          <button type="button" data-act="fs" title="Pełny ekran (F)">Pełny ekran</button>
        </div>
@@ -556,6 +558,7 @@
         ctrls.forEach(c => c.onStep && c.onStep(k));
         cuEnter(s, k);
       }
+      syncPresenter();
     };
 
     const activate = (n, dir, soft) => {
@@ -584,6 +587,7 @@
       cnt.textContent = `${n + 1} / ${slides.length}`;
       overview.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === n));
       try { history.replaceState(null, '', '#' + (n + 1)); } catch (_) {}
+      syncPresenter();
     };
 
     const go = (n, dir = 1) => {
@@ -681,6 +685,98 @@
       overview.classList.toggle('open', open);
     };
 
+    /* Okno prezentera na drugi ekran (P) — działa także z file:// bez serwera */
+    let presenterWin = null;
+    function syncPresenter() {
+      if (!presenterWin || presenterWin.closed || cur < 0) return;
+      try {
+        const d = presenterWin.document;
+        const s = slides[cur];
+        const nextS = slides[cur + 1];
+        const maxSt = getMaxStep(s);
+        const spk = s.querySelector('aside.speaker');
+        const el = id => d.getElementById(id);
+        if (!el('p-title')) return;
+        el('p-pos').textContent = `Slajd ${cur + 1} / ${slides.length}` + (maxSt ? ` · krok ${curStep}/${maxSt}` : '');
+        el('p-title').textContent = s.dataset.title || `Slajd ${cur + 1}`;
+        el('p-crumb').textContent = s.dataset.crumb || '';
+        el('p-notes').innerHTML = spk ? spk.innerHTML : '<p style="opacity:.6">Brak notatek mówcy na tym slajdzie.</p>';
+        el('p-next').innerHTML = nextS
+          ? `<b>${cur + 2}. ${nextS.dataset.title || 'Następny slajd'}</b><span>${nextS.dataset.crumb || ''}</span>`
+          : '<b>Koniec prezentacji</b><span>Ostatni slajd</span>';
+      } catch (_) {}
+    }
+
+    function openPresenter() {
+      try {
+        if (presenterWin && !presenterWin.closed) { presenterWin.focus(); syncPresenter(); return; }
+        const w = window.open('', 'uew-presenter', 'width=980,height=680');
+        if (!w) return;
+        presenterWin = w;
+        global.__uewPresenterCmd = cmd => {
+          if (cmd === 'next') next();
+          else if (cmd === 'back') back();
+          else if (cmd === 'reset') { clearAll(); activate(cur, 1, false); }
+        };
+        w.document.open();
+        w.document.write(`<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Prezenter · ${document.title}</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Poppins","Helvetica Neue",Arial,sans-serif;background:#0d1440;color:#fff;height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:20px 24px;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:14px}
+.pos{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FAAF0F}
+h1{font-size:24px;font-weight:700;margin-top:4px}
+.crumb{font-size:13px;color:rgba(255,255,255,.68);margin-top:2px}
+.timer{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:10px 14px;border-radius:12px}
+.clock{font-size:28px;font-weight:700;min-width:86px;text-align:center}
+.now{font-size:12px;color:rgba(255,255,255,.65);margin-right:6px}
+.mid{display:grid;grid-template-columns:1.55fr .85fr;gap:18px;min-height:0}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;overflow:auto}
+.card h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FAAF0F;margin-bottom:10px}
+#p-notes{font-size:18px;line-height:1.55;color:#f3f5fc}
+#p-notes p{margin-top:8px}
+#p-notes b{color:#FAAF0F}
+#p-next b{display:block;font-size:18px;margin-bottom:6px}
+#p-next span{font-size:13px;color:rgba(255,255,255,.7)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btns{display:flex;gap:8px}
+button{font:600 13px/1 inherit;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 14px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.22)}
+button.pri{background:#FAAF0F;color:#192878;border-color:#FAAF0F;font-weight:700}
+</style></head><body>
+<div class="top">
+  <div><div class="pos" id="p-pos"></div><h1 id="p-title"></h1><div class="crumb" id="p-crumb"></div></div>
+  <div class="timer"><span class="now" id="p-now"></span><span class="clock" id="p-clock">00:00</span><button id="t-toggle">Pauza</button><button id="t-reset">Reset</button></div>
+</div>
+<div class="mid">
+  <div class="card"><h2>Notatki mówcy</h2><div id="p-notes"></div></div>
+  <div class="card"><h2>Następny slajd</h2><div id="p-next"></div></div>
+</div>
+<div class="bar">
+  <div style="font-size:12px;color:rgba(255,255,255,.6)">Skróty działają też w tym oknie: → / Spacja dalej · ← wstecz · R powtórz</div>
+  <div class="btns"><button id="b-back">← Wstecz</button><button id="b-reset">Powtórz (R)</button><button class="pri" id="b-next">Dalej / krok →</button></div>
+</div>
+<script>
+let sec=0,run=true;
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{if(run)sec++;document.getElementById('p-clock').textContent=pad(Math.floor(sec/60))+':'+pad(sec%60);const d=new Date();document.getElementById('p-now').textContent=pad(d.getHours())+':'+pad(d.getMinutes());};
+tick();setInterval(tick,1000);
+document.getElementById('t-toggle').onclick=e=>{run=!run;e.target.textContent=run?'Pauza':'Start';};
+document.getElementById('t-reset').onclick=()=>{sec=0;document.getElementById('p-clock').textContent='00:00';};
+const cmd=c=>{try{window.opener&&window.opener.__uewPresenterCmd&&window.opener.__uewPresenterCmd(c);}catch(_){}};
+document.getElementById('b-next').onclick=()=>cmd('next');
+document.getElementById('b-back').onclick=()=>cmd('back');
+document.getElementById('b-reset').onclick=()=>cmd('reset');
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();cmd('next');}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();cmd('back');}
+  else if(e.key.toLowerCase()==='r'){e.preventDefault();cmd('reset');}
+});
+<\/script></body></html>`);
+        w.document.close();
+        syncPresenter();
+      } catch (_) {}
+    }
+
     dock.addEventListener('click', e => {
       const btn = e.target.closest('button[data-act]');
       if (!btn) return;
@@ -689,6 +785,7 @@
       else if (act === 'next') next();
       else if (act === 'overview') toggleOverview();
       else if (act === 'notes') notes.classList.toggle('show');
+      else if (act === 'presenter') openPresenter();
       else if (act === 'print') window.print();
       else if (act === 'fs') toggleFullscreen();
     });
@@ -721,13 +818,39 @@
       } else if (e.key.toLowerCase() === 'n') {
         e.preventDefault();
         notes.classList.toggle('show');
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        openPresenter();
       } else if (e.key.toLowerCase() === 'f') {
         e.preventDefault();
         toggleFullscreen();
       }
     });
 
+    /* Obsługa dotyku (swipe lewo/prawo na iPadzie i tabletach) */
+    let touchStart = null;
+    let lastTouchNav = 0;
+    addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest('.notes, .dock, .overview')) return;
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+    }, { passive: true });
+    addEventListener('touchend', e => {
+      if (!touchStart || !e.changedTouches.length) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      const dt = Date.now() - touchStart.time;
+      touchStart = null;
+      if (dt < 700 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        lastTouchNav = Date.now();
+        hideHint();
+        dx < 0 ? next() : back();
+      }
+    }, { passive: true });
+
     addEventListener('click', e => {
+      if (Date.now() - lastTouchNav < 350) return;
       if (e.target.closest('.notes, .dock, .overview, a, button')) return;
       e.clientX > innerWidth * 0.3 ? next() : back();
     });

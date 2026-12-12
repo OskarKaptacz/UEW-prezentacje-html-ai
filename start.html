@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start — UEW Prezentacje HTML z AI (dla każdego)</title>
+<style>
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --brand: #192878;
+  --brand-2: #24379a;
+  --accent: #FAAF0F;
+  --accent-ink: #b47a00;
+  --ink: #2b2d38;
+  --muted: #62666f;
+  --rule: #e2e5ef;
+  --bg: #f6f7fb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: linear-gradient(135deg, #121e5e 0%, var(--brand) 60%, var(--brand-2) 100%);
+  color: #fff;
+  padding: 48px 24px 56px;
+}
+.wrap { max-width: 1020px; margin: 0 auto; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.badge i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); display: inline-block; }
+h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; line-height: 1.15; margin-top: 16px; }
+h1 em { font-style: normal; background: var(--accent); color: var(--brand); padding: 0 8px; border-radius: 6px; }
+.sub { max-width: 680px; margin-top: 14px; font-size: 16px; color: rgba(255,255,255,.85); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14px;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s, box-shadow .15s, background .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-accent { background: var(--accent); color: var(--brand); box-shadow: 0 8px 20px rgba(250,175,15,.28); }
+.btn-ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+main { padding: 36px 24px 64px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card {
+  background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 24px;
+  box-shadow: 0 8px 24px rgba(25,40,120,.06); display: flex; flex-direction: column; gap: 12px;
+}
+.step-no { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+.card h2 { font-size: 19px; color: var(--brand); line-height: 1.25; }
+.card p { font-size: 14px; color: var(--muted); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.btn-brand { background: var(--brand); color: #fff; font-size: 13px; padding: 10px 15px; }
+.btn-outline { background: #fff; color: var(--brand); border-color: var(--rule); font-size: 13px; padding: 10px 15px; }
+.btn-outline:hover { border-color: var(--brand); background: #f8f9fe; }
+
+.section-title { font-size: 22px; color: var(--brand); margin: 40px 0 14px; }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+.ai-card {
+  display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
+  background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(25,40,120,.05); transition: transform .15s, border-color .15s;
+}
+.ai-card:hover { transform: translateY(-2px); border-color: var(--brand); }
+.ai-ico {
+  width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+  display: grid; place-items: center; font-weight: 700; font-size: 16px; color: #fff;
+}
+.ai-card b { display: block; font-size: 15px; color: var(--brand); }
+.ai-card span { display: block; font-size: 12px; color: var(--muted); }
+.tag-rec { display: inline-block; margin-top: 3px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: #e3f3e4; color: #1d4a22; padding: 2px 7px; border-radius: 99px; }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; background: var(--brand); color: #fff;
+  padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 10px 28px rgba(13,20,64,.3); opacity: 0; transform: translateY(10px);
+  pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: none; }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px; border-top: 1px solid var(--rule); }
+footer a { color: var(--brand); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><i></i>UEW-prezentacje-html-ai · Start w 3 minuty</span>
+    <h1>Nowoczesne prezentacje HTML<br>w stylu <em>UEW</em> — bez pisania kodu</h1>
+    <p class="sub">Pobierz jeden plik wzorca, skopiuj gotowy prompt i wrzuć go do uczelnianego Microsoft 365 Copilot, ChatGPT, Claude lub Gemini. Działa też jako „Odświeżacz” starych wykładów PDF/PPTX.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent" href="index.html" download="index.html">⬇ Pobierz szablon index.html (83 KB)</a>
+      <a class="btn btn-ghost" href="index.html">▶ Podgląd demo na żywo</a>
+      <a class="btn btn-ghost" href="katalog.html">❖ Katalog komponentów v3</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps">
+    <div class="card">
+      <span class="step-no">Krok 1 · 5 sekund</span>
+      <h2>Pobierz plik wzorca</h2>
+      <p>Zapisz na dysku jeden plik <code>index.html</code>. Zawiera gotowy silnik v3.1 (paleta UEW, wykresy SVG, spis <code>G</code>, okno prezentera <code>P</code> i eksport do PDF).</p>
+      <div class="btn-row">
+        <a class="btn btn-brand" href="index.html" download="index.html">⬇ Pobierz index.html</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step-no">Krok 2 · 1 kliknięcie</span>
+      <h2>Skopiuj gotowy prompt</h2>
+      <p>Wybierz, czy tworzysz prezentację od zera ze swoich notatek, czy chcesz odświeżyć gotowy wykład z pliku <code>.pdf</code> / <code>.pptx</code>.</p>
+      <div class="btn-row">
+        <button class="btn btn-brand" type="button" id="copy-new">📋 Prompt: nowa prezentacja</button>
+        <button class="btn btn-outline" type="button" id="copy-refresh">♻ Prompt: Odświeżacz PDF/PPTX</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step-no">Krok 3 · 35–60 sekund</span>
+      <h2>Załącz przez spinacz w AI</h2>
+      <p>Otwórz wybrane narzędzie poniżej, dodaj pobrany <code>index.html</code> (przy odświeżaniu też swój PDF/PPTX), wklej prompt i pobierz gotową prezentację.</p>
+      <div class="btn-row">
+        <a class="btn btn-outline" href="https://github.com/OskarKaptacz/UEW-prezentacje-html-ai/blob/main/RESEARCH.md" target="_blank" rel="noopener">📊 Zobacz testy modeli</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Otwórz w swoim narzędziu AI</h2>
+  <div class="ai-grid">
+    <a class="ai-card" href="https://copilot.cloud.microsoft" target="_blank" rel="noopener">
+      <div class="ai-ico" style="background:linear-gradient(135deg,#0078D4,#6B47DC)">M365</div>
+      <div>
+        <b>Microsoft 365 Copilot</b>
+        <span>Konto uczelniane UEW · 0 zł</span>
+        <span class="tag-rec">Zalecane · 35 s w teście</span>
+      </div>
+    </a>
+    <a class="ai-card" href="https://claude.ai/new" target="_blank" rel="noopener">
+      <div class="ai-ico" style="background:#D97757">Cl</div>
+      <div>
+        <b>Claude (Anthropic)</b>
+        <span>claude.ai · załącz index.html</span>
+      </div>
+    </a>
+    <a class="ai-card" href="https://chatgpt.com/" target="_blank" rel="noopener">
+      <div class="ai-ico" style="background:#10A37F">GPT</div>
+      <div>
+        <b>ChatGPT (OpenAI)</b>
+        <span>chatgpt.com · załącz index.html</span>
+      </div>
+    </a>
+    <a class="ai-card" href="https://gemini.google.com/app" target="_blank" rel="noopener">
+      <div class="ai-ico" style="background:linear-gradient(135deg,#1A73E8,#8E44AD)">Ge</div>
+      <div>
+        <b>Google Gemini</b>
+        <span>gemini.google.com · załącz plik</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  Nieoficjalny projekt studencki (MIT) · <a href="https://github.com/OskarKaptacz/UEW-prezentacje-html-ai">Repozytorium GitHub</a> · Oficjalne logo i wzór UEW: <a href="https://uew.pl/materialy-do-pobrania/" target="_blank" rel="noopener">uew.pl/materialy-do-pobrania</a>
+</footer>
+
+<div class="toast" id="toast">Skopiowano prompt do schowka!</div>
+
+<script>
+const PROMPT_NEW = `Użyj załączonego pliku index.html jako dokładnego szablonu.
+KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
+
+ZASADY:
+- Używaj gotowych klas v3 z index.html (.cover, .cover.dark, .section, .row.r2/.r3/.r4, .box, .band, .stat, .stat.hl, .vs, .vs-col, .ptbl, .ptbl.compact, .matrix2x2, .def-box, .quote, .formula, .code-box, .agenda, .steps, .media-split, .facts, .chart-grid) oraz UEWSlides.lineChart(...), UEWSlides.barChart(...) i UEWSlides.init(...).
+- Wszystkie liczby zapisz raz w stałej DATA i generuj z nich karty/tabele/wykres. Braki oznacz [DO UZUPEŁNIENIA].
+- Na każdym slajdzie dodaj krótkie notatki mówcy w <aside class="speaker"> z czasem i krokami [klik 1], [klik 2].
+- Zwróć gotowy, kompletny plik HTML do pobrania.
+
+MÓJ TEMAT I MATERIAŁY:
+- Temat: [WPISZ TEMAT]
+- Liczba slajdów i czas: [NP. 8 slajdów, ok. 6 minut]
+- Moje notatki i dane:
+[WKLEJ SWOJE NOTATKI, PUNKTY, LICZBY]`;
+
+const PROMPT_REFRESH = `Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając załączonego pliku index.html jako dokładnego szablonu.
+
+KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
+
+ZASADY ODŚWIEŻANIA:
+1. Zachowaj 100% wierności merytorycznej (definicje, liczby, nazwiska, wzory, kod). Braki oznacz [DO UZUPEŁNIENIA], a poprawione oczywiste literówki wypisz w podsumowaniu.
+2. Dobieraj gotowe komponenty v3: .cover.dark, .slide.section, .agenda, .def-box, .quote, .vs/.vs-col, .ptbl.compact, .matrix2x2, .formula, .code-box, .steps, .facts, .media-split oraz UEWSlides.lineChart/barChart.
+3. Proste diagramy blokowe/sieciowe przerysuj jako czyste inline SVG w .media-split (z krokiem .frag data-step="1"); dla zdjęć wstaw .media-placeholder z numerem slajdu do podmiany.
+4. Na każdym slajdzie dodaj notatki mówcy w <aside class="speaker">. Nie wpisuj meta-komentarzy o szablonie w stopkach (data-cue).
+5. Zwróć gotowy, kompletny plik HTML do pobrania i krótkie podsumowanie.
+
+ZAKRES DO ODŚWIEŻENIA:
+- Zakres stron/slajdów: [NP. wszystkie slajdy / tylko slajdy 1–12]`;
+
+const toast = document.getElementById('toast');
+let timer;
+function copyText(txt, label) {
+  navigator.clipboard.writeText(txt).then(() => {
+    toast.textContent = label;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2600);
+  });
+}
+document.getElementById('copy-new').onclick = () => copyText(PROMPT_NEW, 'Skopiowano prompt: nowa prezentacja!');
+document.getElementById('copy-refresh').onclick = () => copyText(PROMPT_REFRESH, 'Skopiowano prompt: Odświeżacz PDF/PPTX!');
+</script>
+</body>
+</html>

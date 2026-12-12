@@ -41,7 +41,7 @@ Stosuj rygorystycznie:
 - **Silnik nawigacji:**
   - `→`, `PageDown`, `Spacja`, `Enter` → następny krok (`.frag` / kontroler) lub następny slajd,
   - `←`, `PageUp`, `Backspace` → poprzedni slajd od razu w stanie końcowym,
-  - `G` (spis slajdów), `F` (fullscreen), `N` (notatki), `R` (powtórz animację), `Home`/`End`, kliknięcie (70% prawo / 30% lewo) oraz dyskretny pasek `.dock` w prawym dolnym rogu,
+  - `G` (spis slajdów), `P` (okno prezentera na drugi ekran ze stoperem), `F` (fullscreen), `N` (notatki), `R` (powtórz animację), `Home`/`End`, kliknięcie (70% prawo / 30% lewo), gesty dotykowe swipe oraz dyskretny pasek `.dock` w prawym dolnym rogu,
   - `hashchange` (`#1`, `#2`, …) bez przeładowania strony,
   - pełne czyszczenie `setTimeout` i `requestAnimationFrame` przy zmianie slajdu.
 - **Eksport do PDF:**
@@ -50,14 +50,16 @@ Stosuj rygorystycznie:
 - **Dostępność:** `@media (prefers-reduced-motion: reduce)`.
 
 ## Krok 4: Weryfikacja jakości (obowiązkowa przed oddaniem)
-Sprawdź kod (i — jeśli masz dostęp do przeglądarki/Chrome — zrzuty ekranu każdego slajdu) pod kątem najczęstszych błędów modeli AI:
-1. **Przepełnienie i pułapki CSS:** czy któryś slajd ma zbyt dużo treści wchodzącej na stopkę? Czy selektory typu `.kpi > span` nie łamią zagnieżdżonych `<span data-v="...">` do nowych linii? Czy `display: flex` nie zjadł spacji między tekstem a `<span>`?
-2. **Skalowanie w wąskim oknie:** czy `.viewport` ma `grid-template: minmax(0,1fr)/minmax(0,1fr)` albo pozycjonowanie absolutne z ujemnymi marginesami (samo `display: grid; place-items: center` psuje centrowanie poniżej 1600 px)?
-3. **Jakość wizualna i motion design:** czy slajdy mają głębię (delikatne cienie, karty-kotwice `--brand`, subtelny dryfujący wzór tła, skośny *wipe*, `data-words` + zakreślacz `em`, gradient pod wykresem SVG i pulsujący punkt kluczowy)?
-4. **Kontrast:** czy gdziekolwiek użyto żółtego `#FAAF0F` jako koloru tekstu na białym tle? Jeśli tak — zamień na `#b47a00` lub `#192878`.
-5. **Błędy JS / SVG:** sprawdź poprawność składni JS, unikalność `id` w SVG (`<linearGradient>`, `<mask>`, `<pattern>`) i czy `viewBox` wykresów mieści wszystkie etykiety.
-6. **Spójność danych:** sprawdź, czy sumy, średnie i liczby w tekście, na wykresach SVG i w notatkach mówcy są identyczne.
-7. **PDF i cofanie:** upewnij się, że `beforeprint` + `@media print` nie zostawiają niewidocznych elementów, a `Cmd/Ctrl + P` i `Cmd/Ctrl + R` nie są przechwytywane przez handler klawiatury.
+Zamiast pisać jednorazowe skrypty testowe od zera, uruchom wbudowany audyt jednym poleceniem:
+```bash
+python3 scripts/sprawdz-prezentacje.py <plik.html> --png-dir wyniki-testow/podglad
+```
+Skrypt automatycznie sprawdza strukturę HTML, duplikaty `style=`, składnię JS (`node --check`), brak błędów runtime i przepełnień w headless Chrome oraz eksportuje PDF (`1600×900`) i zrzuty PNG slajdów do szybkiego sprawdzenia wzrokowego. Następnie potwierdź:
+1. **Przepełnienie i pułapki CSS:** czy któryś slajd na PNG ma tekst wchodzący na stopkę lub sąsiedni element? Czy selektory typu `.kpi > span` nie łamią zagnieżdżonych `<span data-v="...">`?
+2. **Jakość wizualna i motion design:** czy slajdy mają głębię (karty-kotwice `--brand`, czytelne wykresy SVG i etykiety)?
+3. **Kontrast:** czy nigdzie nie użyto żółtego `#FAAF0F` jako koloru tekstu na białym tle (zamiast `#b47a00` lub `#192878`)?
+4. **Spójność danych:** czy sumy, średnie i liczby w tekście, na wykresach SVG i w notatkach mówcy są identyczne?
+5. **Eksport „na pendrive” (opcjonalnie):** jeśli użytkownik potrzebuje 100% offline fontu Poppins w pojedynczym pliku bez folderu `assets/fonts/`, sklej go z flagą `--embed-fonts`.
 
 Na koniec wypisz użytkownikowi:
 - liczbę slajdów i szacowany czas wystąpienia,

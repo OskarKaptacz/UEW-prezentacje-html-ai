@@ -1,15 +1,15 @@
 /* ============================================================================
-   UEW-prezentacje-html-ai — Silnik wizualny i animacji (v2)
+   UEW-prezentacje-html-ai — Silnik wizualny i animacji (v3.1)
    Licencja: MIT | Paleta i typografia zgodna z publiczną Księgą znaku UEW (01.2024).
    Font Poppins: SIL Open Font License (assets/fonts/OFL.txt).
    Logo uczelni NIE jest dołączane do repo i NIGDY nie jest animowane.
    ============================================================================ */
 
-@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   /* Barwy podstawowe UEW */
@@ -857,6 +857,7 @@ svg .frag { transform: none; transition: opacity .55s var(--ease); }
 .chart-legend .leg i { width: 26px; height: 0; border-top: 4px solid var(--brand); display: block; }
 .chart-legend .leg.ref i { border-top: 3px dashed var(--gray); }
 .chart-legend .leg.accent i { border-top: 4px solid var(--accent-ink); }
+.chart-legend .leg.green i { border-top: 3px dashed var(--green); }
 .chart-box { width: 1000px; height: 550px; }
 .chart-box svg { width: 100%; height: 100%; overflow: visible; display: block; }
 
@@ -1132,18 +1133,20 @@ svg .frag { transform: none; transition: opacity .55s var(--ease); }
   background: #101a4d;
   color: #e9edf9;
   border-radius: 16px;
-  padding: 22px 26px;
+  padding: 20px 26px;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 16.5px;
   line-height: 1.55;
-  white-space: pre-wrap;
   overflow: hidden;
   box-shadow: 0 14px 32px rgba(16, 26, 77, .22);
   border-left: 5px solid var(--accent);
 }
+.code-box .k { color: var(--accent); display: block; margin-bottom: 10px; font-family: var(--f-body); }
+.code-box pre { margin: 0; font: inherit; white-space: pre-wrap; }
 .code-box .kw { color: var(--accent); font-weight: 600; }
-.code-box .val { color: var(--sky); }
-.code-box .ok { color: var(--green); font-weight: 600; }
+.code-box .val, .code-box .fn { color: var(--sky); }
+.code-box .ok, .code-box .str { color: var(--green); font-weight: 600; }
+.code-box .num { color: #ffd479; }
 .code-box .cm { color: #8c96c7; }
 
 /* 6. Plan wykładu (.agenda) i literatura (.bib) */

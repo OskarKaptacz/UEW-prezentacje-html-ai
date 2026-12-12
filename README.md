@@ -12,17 +12,25 @@
 ![PDF](https://img.shields.io/badge/eksport%20PDF-1600%C3%97900-192878)
 
 <p>
-  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/"><strong>Podgląd na żywo (Demo) »</strong></a>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/start.html"><strong>🚀 Start w 3 min (pobierz + kopiuj prompt) »</strong></a>
   ·
-  <a href="#jak-zacząć-dla-osób-nietechnicznych">Jak zacząć (bez kodu)</a>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/">Podgląd na żywo (Demo)</a>
   ·
-  <a href="#jak-to-wygląda">Zrzuty ekranu</a>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/katalog.html">Katalog komponentów v3</a>
   ·
   <a href="#porównanie-modeli-ai-jakość-czas-koszt">Tabela modeli</a>
   ·
   <a href="RESEARCH.md">Pełny research</a>
-  ·
-  <a href="#oficjalne-logo-uew-i-nota-prawna">Logo UEW i licencja</a>
+</p>
+
+### Szybkie otwieranie (1 kliknięcie)
+
+<p>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/start.html"><img src="https://img.shields.io/badge/⬇_Pobierz_index.html_+_Kopiuj_prompt-192878?style=for-the-badge" alt="Pobierz index.html i skopiuj prompt"></a>
+  <a href="https://copilot.cloud.microsoft"><img src="https://img.shields.io/badge/Otwórz_w_Microsoft_365_Copilot_(UEW)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Otwórz w Microsoft 365 Copilot"></a>
+  <a href="https://claude.ai/new"><img src="https://img.shields.io/badge/Otwórz_w_Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Otwórz w Claude"></a>
+  <a href="https://chatgpt.com/"><img src="https://img.shields.io/badge/Otwórz_w_ChatGPT_(OpenAI)-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="Otwórz w ChatGPT"></a>
+  <a href="https://gemini.google.com/app"><img src="https://img.shields.io/badge/Otwórz_w_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Otwórz w Gemini"></a>
 </p>
 
 </div>
@@ -35,16 +43,16 @@ Nie potrzebujesz gita, terminala ani wiedzy programistycznej. Wystarczy przeglą
 
 ### 3 kroki do gotowej prezentacji (ok. 3 minuty)
 
-1. **Pobierz jeden plik wzorca [`index.html`](index.html)** na swój komputer *(otwórz link i kliknij ikonę pobierania Raw / `Download raw file`)*.
-2. **Otwórz [`copilot.cloud.microsoft`](https://copilot.cloud.microsoft)** (konto uczelniane UEW), kliknij spinacz **Dodaj załącznik**, wybierz pobrany plik `index.html` i wklej gotowy prompt z [**`PROMPT.md` (Wariant 0)**](PROMPT.md) ze swoim tematem i notatkami.
+1. **Otwórz stronę startową [Start w 3 min](https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/start.html)** (1 kliknięciem pobierzesz gotowy plik `index.html` i skopiujesz prompt — bez szukania przycisków na GitHubie; możesz też pobrać [`index.html`](https://raw.githubusercontent.com/OskarKaptacz/UEW-prezentacje-html-ai/main/index.html) bezpośrednio).
+2. **Otwórz [`copilot.cloud.microsoft`](https://copilot.cloud.microsoft)** (konto uczelniane UEW — lub Claude / ChatGPT / Gemini z przycisków wyżej), kliknij spinacz **Dodaj załącznik**, wybierz pobrany plik `index.html` i wklej gotowy prompt z [**`PROMPT.md` (Wariant 0)**](PROMPT.md) ze swoim tematem i notatkami.
    > **Ważne:** nie wklejaj w Microsoft 365 Copilot samego linku do GitHuba — jego środowisko dostaje wtedy błąd `403` i nie czyta szablonu. Po załączeniu pliku przez spinacz Copilot zachowuje **100% stylu UEW** i od razu pokazuje podgląd na żywo!
 3. **Pobierz wygenerowany plik `.html` i otwórz go dwuklikiem w przeglądarce:**
-   - `→` / `←` lub `Spacja` — następny krok animacji / poprzedni slajd,
+   - `→` / `←`, `Spacja` lub gest **swipe** na tablecie — następny krok animacji / poprzedni slajd,
    - `G` — spis wszystkich slajdów (szybki skok na długim wykładzie),
-   - `F` — pełny ekran na rzutniku,
-   - `N` — panel notatek mówcy (czas + tekst do powiedzenia),
+   - `P` — **okno prezentera na drugi ekran** (notatki mówcy + stoper + podgląd kolejnego slajdu, działa także lokalnie z `file://`),
+   - `F` — pełny ekran na rzutniku, `N` — notatki na dole bieżącego ekranu,
    - `Cmd + P` / `Ctrl + P` → **Zapisz jako PDF** — gotowy zapasowy PDF (`1600×900`, każdy slajd w stanie końcowym).
-   - *(Nie musisz pamiętać skrótów — po najechaniu myszką w prawy dolny róg pojawia się dyskretny pasek przycisków: `← → Spis Notatki PDF Pełny ekran`.)*
+   - *(Nie musisz pamiętać skrótów — po najechaniu myszką w prawy dolny róg pojawia się dyskretny pasek przycisków: `← → Spis Notatki Prezenter PDF Pełny ekran`.)*
 
 ### Masz już stary wykład w PDF lub PowerPoint? (Tryb „Odświeżacza”)
 
@@ -108,6 +116,10 @@ cd UEW-prezentacje-html-ai
 
 # Po wygenerowaniu lub edycji szablon.html sklej w 1 samowystarczalny plik:
 python3 scripts/zbuduj-jeden-plik.py szablon.html moja-prezentacja.html
+# Wersja „na pendrive” z wbudowanym fontem Poppins (100% offline, ~160 KB):
+python3 scripts/zbuduj-jeden-plik.py szablon.html moja-prezentacja.html --embed-fonts
+# Automatyczny audyt (składnia JS, przepełnienia w Chrome, PDF + podglądy PNG):
+python3 scripts/sprawdz-prezentacje.py moja-prezentacja.html --png-dir wyniki-testow/podglad
 ```
 
 Repozytorium ma gotowe instrukcje dla wszystkich popularnych narzędzi:
@@ -119,15 +131,18 @@ Repozytorium ma gotowe instrukcje dla wszystkich popularnych narzędzi:
 
 | Plik / folder | Rola |
 |---|---|
-| [`index.html`](index.html) | Gotowy, samowystarczalny wzorzec (CSS, JS i neutralny wzór w środku) — do załączenia w Microsoft 365 Copilot lub otwarcia solo. |
-| [`szablon.html`](szablon.html) | Lekki plik źródłowy (~230 linii) podpinający `engine/` — do edycji w VS Code / IDE. |
-| [`engine/`](engine/) | Silnik wizualny i animacji (`uew-slides.css`, `uew-slides.js`, otwarty `default-pattern.svg`). |
-| [`assets/fonts/`](assets/fonts/) | Krój pisma **Poppins** na otwartej licencji SIL OFL ([`OFL.txt`](assets/fonts/OFL.txt)) — pełna praca offline. |
-| [`scripts/zbuduj-jeden-plik.py`](scripts/zbuduj-jeden-plik.py) | Skleja lekki plik + `engine/` w pojedynczy samowystarczalny `.html`. |
+| [`start.html`](start.html) | Strona startowa dla osób nietechnicznych na GitHub Pages (1-klik pobranie `index.html`, kopiowanie promptów, skróty do Copilot / Claude / ChatGPT / Gemini). |
+| [`index.html`](index.html) | Gotowy, zminifikowany wzorzec z kotwicami `UEW:SLIDES` / `UEW:DATA` (83 KB) — do załączenia w Microsoft 365 Copilot lub otwarcia solo. |
+| [`katalog.html`](katalog.html) | Interaktywny podgląd wszystkich komponentów akademickich v3 na żywo (`.cover.dark`, `.section`, `.vs`, `.matrix2x2`, `.formula`, `.code-box`, `barChart`, `.bib`). |
+| [`szablon.html`](szablon.html) | Lekki plik źródłowy (~280 linii) podpinający `engine/` — do edycji w VS Code / IDE. |
+| [`engine/`](engine/) | Silnik wizualny i animacji v3.1 (`uew-slides.css`, `uew-slides.js`, otwarty `default-pattern.svg`) z oknem prezentera `P` i gestami swipe. |
+| [`assets/fonts/`](assets/fonts/) | Krój pisma **Poppins** w zoptymalizowanym formacie `.woff2` (57 KB łącznie, licencja SIL OFL [`OFL.txt`](assets/fonts/OFL.txt)). |
+| [`scripts/zbuduj-jeden-plik.py`](scripts/zbuduj-jeden-plik.py) | Skleja lekki plik + `engine/` w pojedynczy `.html` (minifikacja CSS/JS + opcja `--embed-fonts` na pendrive). |
+| [`scripts/sprawdz-prezentacje.py`](scripts/sprawdz-prezentacje.py) | Automatyczny audyt bez zależności: składnia JS, błędy i przepełnienia w Chrome, weryfikacja stron PDF i eksport PNG. |
 | [`scripts/podlacz-logo-uew.py`](scripts/podlacz-logo-uew.py) | Rozpakowuje pobraną w przeglądarce paczkę `UEW.zip` i podpina lokalnie logo oraz wzór UEW. |
-| [`PROMPT.md`](PROMPT.md) | Gotowe prompty „kopiuj–wklej” do przeglądarek (Wariant 0 z `index.html`, Wariant 1 i 2 bez silnika). |
+| [`PROMPT.md`](PROMPT.md) | Gotowe prompty „kopiuj–wklej” (Wariant 0 z `index.html`, Wariant 0B Odświeżacz PDF/PPTX, Warianty 1 i 2 bez silnika). |
 | [`WYTYCZNE.md`](WYTYCZNE.md) | Pełna specyfikacja kolorów, siatki `1600×900`, animacji, notatek i checklisty jakości. |
-| [`RESEARCH.md`](RESEARCH.md) & [`TESTY-MODELI.md`](TESTY-MODELI.md) | Raport z eksperymentów (ze zrzutami) oraz stały brief i rubryka benchmarkowa. |
+| [`RESEARCH.md`](RESEARCH.md) & [`TESTY-MODELI.md`](TESTY-MODELI.md) | Raport z 5 eksperymentów (ze zrzutami) oraz stały brief i rubryka benchmarkowa. |
 
 ---
 
@@ -159,6 +174,7 @@ Repozytorium ma gotowe instrukcje dla wszystkich popularnych narzędzi:
 - [x] Pakiet komponentów akademickich v3 w silniku: ciemna okładka UEW (`.cover.dark`), slajd rozdziałowy (`.section`), porównanie `.vs`, `.ptbl.compact`, macierz 2×2 (`.matrix2x2`), wzory (`.formula`), kod (`.code-box`), definicje/cytaty, plan wykładu (`.agenda`), grafiki (`.media-split`/`.media-full`), wykres słupkowy (`UEWSlides.barChart`), spis slajdów (`G`) i pasek przycisków w rogu
 - [x] Tryb „Odświeżacza prezentacji” (PDF/PPTX → styl UEW) w `PROMPT.md` i `SKILL.md` + testy na prawdziwym 10-slajdowym wykładzie (w tym w uczelnianym Microsoft 365 Copilot: 35 s, 0 zł)
 - [ ] Ręczne testy GitHub Copilot (VS Code) i ChatGPT
+- [x] Optymalizacje v3.1: okno prezentera (`P`) + swipe na tablecie, fonty Poppins `.woff2` (`766 KB → 57 KB`) + `--embed-fonts`, kotwice i minifikacja w `zbuduj-jeden-plik.py`, automatyczny audyt `scripts/sprawdz-prezentacje.py`, strona startowa `start.html` i interaktywny `katalog.html`
 - [x] Publikacja podglądu na żywo przez GitHub Pages: **https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/**
 
 ---

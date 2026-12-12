@@ -13,7 +13,7 @@ Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 
 ```text
 Użyj załączonego pliku index.html jako dokładnego szablonu.
-KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie treść slajdów <section class="slide"> oraz obiekt DATA i wywołania UEWSlides.lineChart / UEWSlides.init.
+KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
 
 ZASADY:
 - Używaj wyłącznie gotowych klas z index.html (.cover, .cover.dark, .section, .title-wrap, .cover-card, .cover-kpis, .row.r2/.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .vs, .vs-col, .ptbl, .ptbl.compact, .matrix2x2, .def-box, .quote, .formula, .code-box, .agenda, .steps, .media-split, .media-full, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...), UEWSlides.barChart(...) i UEWSlides.init(...).
@@ -49,7 +49,7 @@ Masz gotowy wykład albo prezentację w **PDF** lub **PowerPoint (PPTX)** na sta
 Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając załączonego pliku index.html jako dokładnego szablonu.
 
 KRYTYCZNA ZASADA TECHNICZNA:
-NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie <section class="slide"> oraz ewentualny blok DATA / wywołania UEWSlides.
+NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
 
 ZASADY ODŚWIEŻANIA TREŚCI (100% WIERNOŚCI MERYTORYCZNEJ):
 1. Zachowaj wszystkie definicje, fakty, liczby, nazwiska, wzory i kod ze źródła. Nie zmyślaj nowych danych — ewentualne braki oznacz [DO UZUPEŁNIENIA]. Jeśli poprawisz oczywistą literówkę ze źródła, wypisz ją na końcu w podsumowaniu.

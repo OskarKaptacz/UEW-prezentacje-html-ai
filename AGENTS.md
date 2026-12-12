@@ -7,7 +7,7 @@ Wszystkie szczegółowe zasady wizualne i techniczne tworzenia prezentacji HTML 
 2. **Stała scena `1600×900`** skalowana przez `transform: scale(var(--scale))` w `.viewport`. Zero ucinania treści i nachodzenia na nagłówek lub stopkę.
 3. **Paleta i typografia UEW** z `WYTYCZNE.md`: `#192878`, `#FAAF0F`, `#323232`, `#62666f`, `#e2e3e8`, dodatkowe `#73BE78`, `#643C82`, `#AFE1FA`, `#B4B4B4`; krój **Poppins** (`tabular-nums` dla liczb).
 4. **Ochrona znaku i brak zmyślania:**
-   - **Nigdy** nie animuj logo uczelni ani nie umieszczaj w publicznym repo plików graficznych logo/patternu UEW (używaj neutralnego placeholdera + komentarza dla lokalnych plików `assets/uew-*.svg`).
+   - **Nigdy** nie animuj logo uczelni ani nie umieszczaj w publicznym repo plików graficznych logo/patternu UEW. Jeśli użytkownik chce oficjalne logo lokalnie, sprawdź `assets/uew-logo.svg` — gdy go brak, uruchom `python3 scripts/podlacz-logo-uew.py` (rozpakuje `~/Downloads/UEW.zip` lub poda link do pobrania w przeglądarce; nigdy nie omijaj zabezpieczeń Cloudflare skryptami).
    - **Nigdy** nie wymyślaj liczb, statystyk ani źródeł. Brakujące dane oznacz jako `[DO UZUPEŁNIENIA]`.
 5. **Jedno źródło prawdy w JS:** liczby na wykresach SVG, tablicach i w tabelach generuj z jednego obiektu/tablicy danych.
 6. **Kompletna obsługa pokazu i PDF:**

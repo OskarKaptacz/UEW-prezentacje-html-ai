@@ -26,7 +26,7 @@ Stosuj rygorystycznie:
 - **Zero zewnętrznych bibliotek** (czysty HTML + CSS + Vanilla JS).
 - **Paleta UEW:** `#192878`, `#FAAF0F`, `#b47a00`, `#ffffff`, `#323232`, `#62666f`, `#e2e3e8`, `#73BE78`, `#643C82`, `#AFE1FA`, `#B4B4B4`.
 - **Typografia:** `Poppins` (`@font-face` lokalny lub Google Fonts jako fallback + `sans-serif`), `font-variant-numeric: tabular-nums`, polskie przecinki dziesiętne.
-- **Logo:** nie używaj animacji na logo i nie osadzaj w publicznym repo plików graficznych logo UEW — wstaw neutralny placeholder (np. prosty blok tekstowy/geometryczny) oraz zakomentowany tag `<img src="assets/uew-logo.svg">` gotowy do włączenia lokalnie.
+- **Logo:** nie używaj animacji na logo i nie osadzaj w publicznym repo plików graficznych logo UEW. Jeśli użytkownik pracuje lokalnie i chce oficjalny branding UEW, sprawdź czy istnieje `assets/uew-logo.svg` — jeśli nie, uruchom `python3 scripts/podlacz-logo-uew.py` (rozpakuje `~/Downloads/UEW.zip`, a jeśli brak paczki, poproś użytkownika o pobranie jej kliknięciem w przeglądarce z `https://uew.pl/wp-content/uploads/2024/03/UEW.zip`).
 - **Każdy slajd (`<section class="slide">`):**
   - atrybuty `data-title`, `data-part`, `data-crumb`,
   - wspólny nagłówek i stopka wstrzykiwane raz przez JS (albo spójne w HTML),

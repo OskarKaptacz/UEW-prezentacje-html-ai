@@ -185,8 +185,11 @@
       const rd = 'M' + refSeries.map((v, i) => `${x(i)},${y(v)}`).join(' L');
       svg += `<path class="svg-ref" d="${rd}"/>`;
       refSeries.forEach((v, i) => {
+        /* Na punkcie wyróżnionym, gdy refSeries leży poniżej mainSeries, przesuń etykietę pod punkt, by nie dotykała kapsuły różnicy */
+        const below = i === hiIdx && mainSeries[i] != null && v < mainSeries[i];
+        const dy = below ? 24 : -16;
         svg += `<circle class="svg-ref-pt" cx="${x(i)}" cy="${y(v)}" r="6"/>`;
-        svg += `<text class="svg-ref-lbl" x="${x(i)}" y="${y(v) - 16}" text-anchor="middle">${format.num(v, opts.dec || 0, false)}${unit}</text>`;
+        svg += `<text class="svg-ref-lbl" x="${x(i)}" y="${y(v) + dy}" text-anchor="middle">${format.num(v, opts.dec || 0, false)}${unit}</text>`;
       });
     }
 
@@ -485,7 +488,7 @@
       }
 
       const spk = s.querySelector('aside.speaker');
-      notes.innerHTML = `<b>${n + 1}. ${s.dataset.title || ''}</b>${spk ? spk.innerHTML : ''}`;
+      notes.innerHTML = `<b>${n + 1}. ${s.dataset.title || ''}</b>${spk ? '<br>' + spk.innerHTML : ''}`;
       notes.scrollTop = 0;
       prog.style.width = `${((n + 1) / slides.length) * 100}%`;
       cnt.textContent = `${n + 1} / ${slides.length}`;

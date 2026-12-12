@@ -16,7 +16,11 @@ Wytyczne, prompty i skille dla narzędzi AI (**GitHub Copilot, Microsoft Copilot
   - **Księga identyfikacji wizualnej — I. Logo (`PDF`):** https://uew.pl/wp-content/uploads/2024/03/UEW_SIW_I_Logo.pdf
   - **Oficjalny szablon PowerPoint UEW (`Prezentacja.pptx`):** https://uew.pl/wp-content/uploads/2024/03/Prezentacja.pptx
   - **Logo jubileuszowe 80-lecia UEW (`PNG`):** https://uew.pl/wp-content/uploads/2026/10/UEW_logo80_poziom_biale_rgb-2-scaled-768x384.png
-- **Automatyczne podpinanie w silniku:** wrzuć pobrane pliki lokalnie jako `assets/uew-logo.svg` i `assets/uew-pattern.svg` — silnik wykryje je sam i wyświetli oficjalny branding (bez animowania logo). Pliki `assets/uew-*` są w `.gitignore`, więc nie trafią przypadkiem do publicznego repo.
+- **Automatyczne podpinanie w silniku (1 kliknięcie + skrypt):** pobierz w przeglądarce `UEW.zip` z linku wyżej, a następnie uruchom:
+  ```bash
+  python3 scripts/podlacz-logo-uew.py
+  ```
+  Skrypt sam znajdzie `UEW.zip` w `~/Downloads`, rozpakuje właściwe SVG jako `assets/uew-logo.svg`, `assets/uew-logo-biale.svg` i `assets/uew-pattern.svg`, a silnik wyświetli oficjalny branding (bez animowania logo). Pliki `assets/uew-*` są w `.gitignore`, więc nie trafią przypadkiem do publicznego repo.
 - Krój pisma **Poppins** (dołączony w [`assets/fonts/`](assets/fonts/)) jest na otwartej licencji **SIL Open Font License (OFL)** ([`OFL.txt`](assets/fonts/OFL.txt)) — dzięki temu prezentacje działają w 100% offline.
 - Kod i dokumentacja w tym repo są na licencji [MIT](LICENSE).
 
@@ -29,6 +33,7 @@ Wytyczne, prompty i skille dla narzędzi AI (**GitHub Copilot, Microsoft Copilot
 | [`index.html`](index.html) | **Gotowy, samowystarczalny plik HTML** (CSS, JS i wzór wbudowane w środku) — otwiera się poprawnie wszędzie jako pojedynczy plik (w przeglądarce, w podglądzie plików, po wysłaniu mailem). |
 | [`szablon.html`](szablon.html) | **Lekki plik źródłowy (~230 linii)** samej treści i danych `DATA` podpinający `engine/` — najlepszy do edycji i podania Copilotowi/AI. |
 | [`scripts/zbuduj-jeden-plik.py`](scripts/zbuduj-jeden-plik.py) | Skleja `szablon.html` (lub Twój plik) + `engine/` w jeden samowystarczalny plik HTML (`python3 scripts/zbuduj-jeden-plik.py`). |
+| [`scripts/podlacz-logo-uew.py`](scripts/podlacz-logo-uew.py) | Automatycznie szuka pobranego w przeglądarce `UEW.zip` (`~/Downloads`) i rozpakowuje lokalnie `assets/uew-logo.svg` i `assets/uew-pattern.svg` (ignorowane przez `.gitignore`). |
 | [`engine/uew-slides.css`](engine/uew-slides.css) + [`engine/uew-slides.js`](engine/uew-slides.js) | **Silnik wizualny i animacji** — scena `1600×900`, najazd kamery, skośny *wipe*, `data-words`, zakreślacz `em`, karty-kotwice, generator wykresów SVG (`UEWSlides.lineChart`), notatki mówcy i eksport do PDF. |
 | [`WYTYCZNE.md`](WYTYCZNE.md) | **Pełne zasady wizualne i techniczne** — kolory UEW, typografia, układy, animacje, checklista jakości. |
 | [`PROMPT.md`](PROMPT.md) | Gotowe prompty **„kopiuj–wklej”** do przeglądarkowego **Microsoft 365 Copilot**, **ChatGPT**, **Claude.ai** lub **Gemini**. |

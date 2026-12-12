@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analityka czasu reakcji dziekanatu — wzorzec UEW HTML</title>
+<style>
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--brand:#192878;--brand-2:#24379a;--accent:#FAAF0F;--accent-soft:#fef0cf;--accent-ink:#b47a00;--paper:#ffffff;--card:#ffffff;--ink:#323232;--muted:#62666f;--rule:#e2e3e8;--sky:#AFE1FA;--green:#73BE78;--green-ink:#1d4a22;--green-soft:#e3f3e4;--violet:#643C82;--violet-soft:#ece4f3;--gray:#B4B4B4;--gray-soft:#f0f0f2;--f-display:"Poppins","Helvetica Neue",Arial,sans-serif;--f-body:"Poppins","Helvetica Neue",Arial,sans-serif;--f-mono:"Poppins","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--bg-pattern: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20860%20900%22%20fill%3D%22none%22%3E%0A%20%20%3C%21--%20Neutralny%2C%20otwarty%20wz%C3%B3r%20geometryczny%20%28MIT%29%20dla%20UEW-prezentacje-html-ai.%0A%20%20%20%20%20%20%20Nie%20jest%20oficjalnym%20wzorem%20UEW%20%E2%80%94%20oficjalny%20wz%C3%B3r%20mo%C5%BCna%20pod%C5%82o%C5%BCy%C4%87%20lokalnie%20jako%20assets%2Fuew-pattern.svg.%20--%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23192878%22%20stop-opacity%3D%220.06%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23192878%22%20stop-opacity%3D%220.01%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g2%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FAAF0F%22%20stop-opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FAAF0F%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cg%20stroke%3D%22%23192878%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221.5%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M220%20-40%20L860%20600%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M310%20-40%20L860%20510%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M400%20-40%20L860%20420%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M490%20-40%20L860%20330%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M580%20-40%20L860%20240%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M130%20-40%20L860%20690%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M40%20-40%20L860%20780%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M-20%2080%20L820%20920%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M860%20120%20L180%20800%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M860%20240%20L260%20840%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M860%20360%20L340%20880%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpolygon%20points%3D%22520%2C60%20820%2C360%20620%2C560%20320%2C260%22%20fill%3D%22url%28%23g1%29%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%22640%2C480%20840%2C680%20700%2C820%20500%2C620%22%20fill%3D%22url%28%23g2%29%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23192878%22%20fill-opacity%3D%220.09%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22520%22%20cy%3D%2260%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22640%22%20cy%3D%22180%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22760%22%20cy%3D%22300%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22380%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22560%22%20cy%3D%22500%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22680%22%20cy%3D%22620%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22380%22%20cy%3D%22680%22%20r%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%22612%22%20y%3D%22212%22%20width%3D%2212%22%20height%3D%2212%22%20transform%3D%22rotate%2845%20618%20218%29%22%20fill%3D%22%23FAAF0F%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3Crect%20x%3D%22716%22%20y%3D%22544%22%20width%3D%2210%22%20height%3D%2210%22%20transform%3D%22rotate%2845%20721%20549%29%22%20fill%3D%22%23192878%22%20fill-opacity%3D%220.14%22%2F%3E%0A%3C%2Fsvg%3E%0A")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d1440;color:var(--ink);font-family:var(--f-body);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:hidden;background:#0d1440}
+.stage{width:1600px;height:900px;position:relative;transform:scale(var(--scale,1));transform-origin:center;flex:none;overflow:hidden;background:var(--paper)}
+.slide{position:absolute;inset:0;background:var(--paper);overflow:hidden;visibility:hidden}
+.slide.active{visibility:visible}
+.slide.active.enter{animation:uew-settle 1.35s var(--ease) both}
+.slide.active.enter.soft{animation:uew-settle-soft .78s var(--ease) both}
+@keyframes uew-settle{from{transform:scale(1.06);filter:blur(10px)}to{transform:none;filter:none}}
+@keyframes uew-settle-soft{from{transform:scale(1.024);filter:blur(4px);opacity:.45}to{transform:none;filter:none;opacity:1}}
+.slide::before{content:"";position:absolute;top:-20px;right:-60px;bottom:-20px;width:860px;pointer-events:none;background:var(--bg-pattern) right center / auto 100% no-repeat;opacity:.7}
+.slide.cover::before{opacity:1}
+.slide.active::before{animation:uew-drift 26s ease-in-out infinite alternate}
+@keyframes uew-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-44px,10px,0)}}
+.wipe{position:absolute;top:-12%;left:0;width:2400px;height:124%;z-index:50;pointer-events:none;background:var(--brand);border-left:14px solid var(--accent);border-right:14px solid var(--accent);transform:translateX(-2800px) skewX(-14deg);will-change:transform;overflow:hidden}
+.wipe::before{content:"";position:absolute;inset:0;background:var(--bg-pattern) center / auto 100% repeat-x;opacity:.12}
+.wipe-label{position:absolute;left:1200px;top:50%;transform:translate(-50%,-50%) skewX(14deg);color:#fff;text-align:center;white-space:nowrap;opacity:0}
+.wipe-label .no{display:block;font:600 18px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.wipe-label .tt{display:block;font:600 54px/1.1 var(--f-display)}
+.top{position:absolute;left:72px;right:72px;top:44px;display:flex;align-items:center;gap:16px;z-index:2}
+.brand-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:8px;background:var(--brand);color:#fff;font:600 13.5px/1 var(--f-body);letter-spacing:.04em}
+.brand-tag .dot{width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none}
+.brand-pill{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--brand);color:#fff;font:500 15px/1 var(--f-body);letter-spacing:.02em;box-shadow:0 6px 18px rgba(25,40,120,.2)}
+.brand-pill .av{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.brand-pill .av svg{width:16px;height:16px}
+.slide.active .brand-pill .av svg{animation:uew-spin 1.15s var(--ease) .85s both}
+@keyframes uew-spin{from{transform:rotate(-180deg) scale(.4)}to{transform:none}}
+.typing{display:inline-flex;gap:4px;margin-left:2px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.35}
+.slide.active .typing i{animation:uew-dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s !important}
+.typing i:nth-child(3){animation-delay:.3s !important}
+@keyframes uew-dot{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.slide.active .top .typing{animation:uew-hide-typing .01s 1.35s forwards}
+@keyframes uew-hide-typing{to{opacity:0;width:0;margin:0;overflow:hidden}}
+.crumb{font:500 13px/1 var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.brandmark{margin-left:auto;display:flex;align-items:center;min-height:46px}
+.brandmark img{height:54px;width:auto;display:block}
+.cover .brandmark img{height:76px}
+.brandmark-fallback{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;border:1px solid var(--rule);background:rgba(255,255,255,.92);color:var(--brand);font:600 13px/1.15 var(--f-body);letter-spacing:.04em}
+.brandmark-fallback .mark-sq{width:24px;height:24px;border-radius:6px;background:var(--brand);position:relative;flex:none}
+.brandmark-fallback .mark-sq::after{content:"";position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.brandmark-fallback small{display:block;font:500 10.5px/1.2 var(--f-body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.slide-foot{position:absolute;left:72px;right:72px;bottom:28px;height:44px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:16px;padding-top:8px;font:400 13.5px/1 var(--f-body);color:var(--muted);z-index:2}
+.slide-foot::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:2px;background:var(--accent)}
+.slide-foot .cue{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-foot .src{font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.slide-foot .pg{font:600 13px/1 var(--f-mono);color:var(--brand);padding-left:14px;border-left:1px solid var(--rule);white-space:nowrap}
+.input{position:absolute;left:72px;right:72px;bottom:28px;height:50px;border:1px solid var(--rule);border-radius:16px;background:rgba(255,255,255,.88);display:flex;align-items:center;gap:14px;padding:0 10px 0 20px;font:400 14.5px/1 var(--f-body);color:var(--muted);z-index:2}
+.input .cue{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.input .src{font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.input .send{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font:600 13px/1 var(--f-mono);flex:none}
+h1,h2{font-family:var(--f-display);font-weight:600;color:var(--brand);letter-spacing:-.012em}
+h2{position:absolute;left:72px;top:102px;font-size:42px;line-height:1.12;font-weight:600;z-index:2}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--accent);margin-top:10px;transform-origin:left;transform:scaleX(0)}
+.slide.active h2::after{animation:uew-grow .7s var(--ease) calc(var(--base,1.05s) + .35s) forwards}
+@keyframes uew-grow{to{transform:none}}
+h2 .w{display:inline-block;opacity:0;transform:translateY(12px);filter:blur(6px)}
+.slide.active h2 .w{animation:uew-word .55s var(--ease) forwards;animation-delay:calc(var(--base,1.05s) - .35s + var(--wi,0) * 75ms)}
+@keyframes uew-word{to{opacity:1;transform:none;filter:none}}
+h2 em,.title-wrap h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%) no-repeat 0 0 / 100% 100%;padding:0 3px}
+.slide.active h2 em{animation:uew-marker .8s var(--ease) calc(var(--base,1.05s) + .45s) both}
+.slide.active .title-wrap h1 em{animation:uew-marker .9s var(--ease) 1.25s both}
+@keyframes uew-marker{from{background-size:0 100%}to{background-size:100% 100%}}
+.slide.soft{--base:.42s}
+[data-a]{opacity:0;transform:translateY(16px)}
+.slide.active [data-a]{animation:uew-rise .7s var(--ease) forwards;animation-delay:calc(var(--base,1.05s) + var(--d,0) * 70ms)}
+@keyframes uew-rise{to{opacity:1;transform:none}}
+.frag{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.frag.on{opacity:1;transform:none}
+svg .frag{transform:none;transition:opacity .55s var(--ease)}
+.clicks{position:absolute;right:72px;top:120px;display:flex;gap:6px;z-index:3}
+.clicks i{width:28px;height:6px;border-radius:3px;background:var(--rule);transition:background .35s var(--ease)}
+.clicks i.on{background:var(--accent)}
+.content{position:absolute;left:72px;right:72px;top:186px;bottom:98px;display:flex;flex-direction:column;gap:18px;z-index:2}
+.k{display:block;font:600 12.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:20px;line-height:1.42;color:var(--muted)}
+.row{display:grid;gap:18px}
+.r2{grid-template-columns:repeat(2,1fr)}
+.r3{grid-template-columns:repeat(3,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r5{grid-template-columns:repeat(5,1fr)}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;box-shadow:0 8px 24px rgba(25,40,120,.06);display:flex;flex-direction:column}
+.box .num{font:600 13.5px/1 var(--f-mono);color:var(--accent-ink);letter-spacing:.1em}
+.box h3{font:600 22px/1.25 var(--f-display);color:var(--brand);margin-top:10px}
+.box p{font-size:16.5px;line-height:1.5;color:var(--muted);margin-top:8px}
+.box p b{color:var(--ink);font-weight:600}
+.box .big{font:700 54px/1.05 var(--f-display);color:var(--brand);margin-top:10px}
+.box .meta-foot{margin-top:auto;padding-top:16px;font-size:14.5px;color:var(--muted)}
+.box .meter{height:8px;border-radius:4px;background:var(--gray-soft);overflow:hidden;margin-bottom:10px}
+.box .meter i{display:block;height:100%;border-radius:4px;background:var(--accent);transform-origin:left}
+.slide.active .box .meter i{animation:uew-bar-x .9s var(--ease) both;animation-delay:calc(var(--base,1.05s) + .35s + var(--d,0) * 70ms)}
+@keyframes uew-bar-x{from{transform:scaleX(0)}}
+.band{background:var(--brand);color:#fff;border-radius:18px;padding:24px 30px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(25,40,120,.18)}
+.band::before{content:"";position:absolute;inset:0;background:var(--bg-pattern) right center / auto 100% no-repeat;opacity:.12;pointer-events:none}
+.band > *{position:relative}
+.band .k{color:var(--accent)}
+.band p{font:500 24px/1.4 var(--f-body);margin-top:10px}
+.band p b{color:var(--accent);font-weight:600}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 24px;box-shadow:0 8px 24px rgba(25,40,120,.06);display:flex;flex-direction:column}
+.stat .v{font:700 44px/1.08 var(--f-display);color:var(--brand);margin-top:10px;white-space:nowrap}
+.stat .v small{font:400 17px var(--f-body);color:var(--muted);margin-left:6px}
+.stat p{font-size:15.5px;line-height:1.42;color:var(--muted);margin-top:8px}
+.stat p b{color:var(--ink);font-weight:600}
+.stat.hl{background:var(--brand);border-color:var(--brand);box-shadow:0 14px 34px rgba(25,40,120,.2)}
+.stat.hl .k{color:var(--accent)}
+.stat.hl .v{color:#fff}
+.stat.hl .v small{color:#c9cfee}
+.stat.hl p{color:#d5d9f1}
+.stat.hl p b{color:var(--accent)}
+.stat.warm{background:var(--accent-soft);border-color:#f6cf74}
+.stat.warm .k{color:var(--accent-ink)}
+.stat.warm p{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{border-left:4px solid var(--accent);padding:4px 0 4px 16px}
+.fact b{display:block;font:600 18px/1.3 var(--f-body);color:var(--ink);margin-top:8px}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--accent-soft);border:2px dashed var(--accent);border-radius:16px;padding:20px 26px}
+.notice .notice-t{font:600 19px/1.35 var(--f-body);color:var(--brand)}
+.notice .notice-sub{display:block;font:400 15px/1.4 var(--f-body);color:var(--ink);margin-top:4px}
+.notice .badge{background:var(--brand);color:var(--accent);font:700 18px/1 var(--f-mono);letter-spacing:.06em;padding:12px 20px;border-radius:10px;white-space:nowrap}
+.goal{background:#fff;border:1px solid var(--rule);border-left:8px solid var(--accent);border-radius:18px;padding:36px 44px;box-shadow:0 16px 40px rgba(25,40,120,.08)}
+.goal p{font:500 32px/1.42 var(--f-display);color:var(--brand)}
+.title-wrap{position:absolute;left:72px;top:196px;width:920px;z-index:2}
+.kicker{font:600 14.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:22px}
+.title-wrap h1{font-size:76px;line-height:1.06;font-weight:700}
+.title-wrap h1::after{content:"";display:block;width:72px;height:5px;background:var(--accent);margin-top:24px}
+.title-wrap p{margin-top:26px;font-size:23px;line-height:1.45;color:var(--muted);max-width:780px}
+.cover-kpis{position:absolute;left:72px;right:72px;bottom:106px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;z-index:2}
+.cover-kpis .stat{padding:20px 26px}
+.cover-kpis .stat .v{font-size:50px}
+.cover-card{position:absolute;right:72px;top:192px;width:450px;background:var(--brand);color:#fff;border-radius:20px;padding:28px 32px;box-shadow:0 18px 44px rgba(25,40,120,.2);overflow:hidden;z-index:2}
+.cover-card::before{content:"";position:absolute;inset:0;background:var(--bg-pattern) right bottom / auto 120% no-repeat;opacity:.12;pointer-events:none}
+.cover-card > *{position:relative}
+.cover-card .k{color:var(--accent)}
+.cover-card ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.cover-card li{display:flex;align-items:baseline;gap:14px;font:400 17px/1.38 var(--f-body);color:#e7eaf8;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
+.cover-card li:last-child{border-bottom:0;padding-bottom:0}
+.cover-card li b{font:700 15px/1 var(--f-mono);color:var(--accent);flex:none}
+.bubbles{position:absolute;right:72px;top:186px;width:470px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.msg{padding:18px 22px;border-radius:20px;font-size:18px;line-height:1.42;box-shadow:0 10px 30px rgba(25,40,120,.1);position:relative}
+.msg.u{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px;max-width:390px}
+.msg.b{background:var(--card);border:1px solid var(--rule);border-bottom-left-radius:6px;transform-origin:left bottom;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.msg.b b{color:var(--brand)}
+.msg .meta{display:block;margin-top:10px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;transition:opacity .45s}
+.msg.b .dots{position:absolute;left:22px;top:24px;display:none;gap:6px}
+.msg.b .dots i{width:9px;height:9px;border-radius:50%;background:var(--brand);animation:uew-dot 1s infinite}
+.msg.b .dots i:nth-child(2){animation-delay:.15s}
+.msg.b .dots i:nth-child(3){animation-delay:.3s}
+.msg.b.hidden{opacity:0;transform:scale(.9) translateY(10px)}
+.msg.b.typingb .dots{display:flex}
+.msg.b.typingb .body{visibility:hidden}
+.sw{opacity:0;transition:opacity .22s}
+.sw.on{opacity:1}
+.ptbl{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:18.5px}
+.ptbl th{font:600 12.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 18px 6px}
+.ptbl td{background:var(--card);padding:18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);box-shadow:0 4px 12px rgba(25,40,120,.035)}
+.ptbl td:first-child{border-left:1px solid var(--rule);border-radius:12px 0 0 12px;font-weight:600;color:var(--brand)}
+.ptbl td:last-child{border-right:1px solid var(--rule);border-radius:0 12px 12px 0}
+.ptbl th.n,.ptbl td.n{text-align:right;white-space:nowrap}
+.ptbl tr.tot td{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+.ptbl tr.tot td:first-child{color:var(--accent)}
+.ptbl .spbar{display:inline-flex;align-items:center;gap:12px;justify-content:flex-end}
+.ptbl .spbar .track{width:140px;height:10px;border-radius:5px;background:var(--gray-soft);overflow:hidden;display:block}
+.ptbl .spbar .track i{display:block;height:100%;border-radius:5px;background:var(--accent);transform-origin:left}
+.slide.active .ptbl .spbar .track i{animation:uew-bar-x .9s var(--ease) both;animation-delay:calc(var(--base,1.05s) + .35s + var(--d,0) * 70ms)}
+.pill{display:inline-block;min-width:82px;padding:6px 14px;border-radius:999px;font:600 15.5px/1 var(--f-body);text-align:center;background:var(--gray-soft);color:var(--ink)}
+.pill.high{background:var(--green-soft);color:var(--green-ink)}
+.pill.mid{background:var(--accent-soft);color:var(--brand)}
+.pill.violet{background:var(--violet-soft);color:var(--violet)}
+.timeline{display:grid;gap:8px}
+.timeline .tseg{height:54px;border-radius:12px;padding:0 22px;line-height:54px;font:600 16.5px/54px var(--f-body);color:#fff;background:var(--brand);white-space:nowrap;overflow:hidden}
+.timeline .tseg.v{background:var(--violet)}
+.timeline .tseg.cont{color:var(--brand);background:repeating-linear-gradient(90deg,var(--sky) 0 24px,#dcf2fd 24px 32px)}
+.chart-grid{display:grid;grid-template-columns:1000px 1fr;gap:28px;flex:1;min-height:0;align-items:start}
+.chart-wrap{display:flex;flex-direction:column;gap:8px}
+.chart-legend{display:flex;gap:24px;font:500 14.5px/1 var(--f-body);color:var(--muted);padding-left:72px;height:28px;align-items:center}
+.chart-legend .leg{display:inline-flex;align-items:center;gap:9px}
+.chart-legend .leg i{width:26px;height:0;border-top:4px solid var(--brand);display:block}
+.chart-legend .leg.ref i{border-top:3px dashed var(--gray)}
+.chart-legend .leg.accent i{border-top:4px solid var(--accent-ink)}
+.chart-legend .leg.green i{border-top:3px dashed var(--green)}
+.chart-box{width:1000px;height:550px}
+.chart-box svg{width:100%;height:100%;overflow:visible;display:block}
+.chart-side{display:flex;flex-direction:column;gap:14px;padding-top:28px}
+.svg-grid line{stroke:var(--rule);stroke-width:1}
+.svg-ax text{font:500 13.5px var(--f-mono);fill:var(--muted)}
+.svg-ax text.hi{fill:var(--brand);font-weight:700}
+.svg-ref{fill:none;stroke:var(--gray);stroke-width:3;stroke-dasharray:7 7;stroke-linejoin:round;stroke-linecap:round}
+.svg-ref-pt{fill:#fff;stroke:var(--gray);stroke-width:3}
+.svg-ref-lbl{font:600 14px var(--f-body);fill:var(--muted)}
+.svg-actual{fill:none;stroke:var(--brand);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+.svg-pt{fill:#fff;stroke:var(--brand);stroke-width:3;opacity:0;transition:opacity .25s}
+.svg-pt.on{opacity:1}
+.svg-pt-lbl{font:600 14.5px var(--f-body);fill:var(--brand);opacity:0;transition:opacity .25s}
+.svg-pt-lbl.on{opacity:1}
+.svg-head{fill:var(--brand)}
+.svg-hi-band{fill:rgba(250,175,15,.18)}
+.svg-hi-line{stroke:var(--accent-ink);stroke-width:2.5;stroke-dasharray:6 6}
+.svg-now{fill:var(--accent);stroke:#fff;stroke-width:3}
+.svg-pulse{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.frag.on .svg-pulse{animation:uew-pulse 1.8s ease-out .3s infinite}
+@keyframes uew-pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.1)}}
+.svg-note-l{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.svg-note-t{font:500 13.5px var(--f-body);fill:var(--ink)}
+.thanks-row{display:flex;gap:24px;align-items:flex-end;margin-top:auto}
+.thanks-row .msg{font-size:20px}
+.ptbl.compact{border-spacing:0 5px;font-size:15.5px}
+.ptbl.compact th{padding:0 14px 4px;font-size:11.5px}
+.ptbl.compact td{padding:10px 14px;line-height:1.35}
+.ptbl.compact .pill{min-width:68px;padding:4px 10px;font-size:13.5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0;position:relative}
+.vs-col{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--gray);border-radius:18px;padding:24px 28px;box-shadow:0 10px 26px rgba(25,40,120,.06);display:flex;flex-direction:column;gap:12px}
+.vs-col.brand{border-top-color:var(--brand)}
+.vs-col.hl{background:var(--brand);border-color:var(--brand);border-top-color:var(--accent);color:#fff;box-shadow:0 16px 38px rgba(25,40,120,.2)}
+.vs-col h3{font:600 26px/1.2 var(--f-display);color:var(--brand)}
+.vs-col.hl h3{color:#fff}
+.vs-col.hl .k{color:var(--accent)}
+.vs-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.vs-col li{position:relative;padding-left:26px;font-size:17px;line-height:1.42;color:var(--ink)}
+.vs-col li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.vs-col.hl li{color:#e7eaf8}
+.vs-col li b{color:var(--brand);font-weight:600}
+.vs-col.hl li b{color:var(--accent)}
+.vs-col .vs-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--muted)}
+.vs-col.hl .vs-foot{border-top-color:rgba(255,255,255,.18);color:#c9cfee}
+.media-split{display:grid;grid-template-columns:1.45fr 1fr;gap:26px;flex:1;min-height:0}
+.media-split.rev{grid-template-columns:1fr 1.45fr}
+.media-frame{background:#f8f9fc;border:1px solid var(--rule);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0;overflow:hidden;box-shadow:0 8px 24px rgba(25,40,120,.05)}
+.media-frame img,.media-frame svg{max-width:100%;max-height:100%;min-height:0;flex:1 1 auto;object-fit:contain;border-radius:10px}
+.media-cap{font:500 13px/1.3 var(--f-mono);color:var(--muted);text-align:center;flex:none}
+.media-full{flex:1;min-height:0;display:flex;flex-direction:column}
+.media-full .media-frame{flex:1}
+.media-notes{display:flex;flex-direction:column;gap:14px;min-height:0}
+.media-placeholder{width:100%;height:100%;min-height:280px;border:2px dashed var(--gray);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:var(--muted);background:rgba(255,255,255,.65)}
+.media-placeholder b{color:var(--brand);font-size:18px}
+.def-box{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--brand);border-radius:16px;padding:22px 26px;box-shadow:0 8px 24px rgba(25,40,120,.06)}
+.def-box .term{font:700 22px/1.25 var(--f-display);color:var(--brand);margin-top:6px}
+.def-box p{font-size:18px;line-height:1.48;color:var(--ink);margin-top:8px}
+.def-box .src-note{display:block;margin-top:10px;font:500 13px/1 var(--f-mono);color:var(--muted)}
+.quote{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:26px 32px 24px 66px;box-shadow:0 10px 26px rgba(25,40,120,.06)}
+.quote::before{content:"„";position:absolute;left:20px;top:6px;font:700 68px/1 var(--f-display);color:var(--accent)}
+.quote p{font:500 21px/1.44 var(--f-body);color:var(--brand)}
+.quote .cite{display:block;margin-top:12px;font:600 14px/1.2 var(--f-mono);color:var(--muted)}
+.formula{background:var(--card);border:1px solid var(--rule);border-top:5px solid var(--accent);border-radius:18px;padding:24px 32px;box-shadow:0 12px 30px rgba(25,40,120,.08);display:flex;flex-direction:column;gap:16px}
+.formula .eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font:600 32px/1.3 var(--f-display);color:var(--brand);padding:14px 20px;background:#f5f6fb;border-radius:12px}
+.formula .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.15;margin:0 4px}
+.formula .frac .num{border-bottom:2.5px solid var(--brand);padding:0 10px 4px}
+.formula .frac .den{padding:4px 10px 0}
+.formula .vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 20px;font-size:15.5px;line-height:1.4;color:var(--muted)}
+.formula .vars b{color:var(--brand);font-weight:600}
+.code-box{background:#101a4d;color:#e9edf9;border-radius:16px;padding:20px 26px;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:16.5px;line-height:1.55;overflow:hidden;box-shadow:0 14px 32px rgba(16,26,77,.22);border-left:5px solid var(--accent)}
+.code-box .k{color:var(--accent);display:block;margin-bottom:10px;font-family:var(--f-body)}
+.code-box pre{margin:0;font:inherit;white-space:pre-wrap}
+.code-box .kw{color:var(--accent);font-weight:600}
+.code-box .val,.code-box .fn{color:var(--sky)}
+.code-box .ok,.code-box .str{color:var(--green);font-weight:600}
+.code-box .num{color:#ffd479}
+.code-box .cm{color:#8c96c7}
+.agenda{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px}
+.agenda.one{grid-template-columns:1fr}
+.agenda li{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 20px;font:500 18px/1.3 var(--f-body);color:var(--ink);box-shadow:0 4px 14px rgba(25,40,120,.04)}
+.agenda li .idx{width:34px;height:34px;border-radius:10px;background:var(--gray-soft);color:var(--brand);font:700 14px/34px var(--f-mono);text-align:center;flex:none}
+.agenda li.done{opacity:.62}
+.agenda li.done .idx{background:var(--green-soft);color:var(--green-ink)}
+.agenda li.now{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 28px rgba(25,40,120,.2)}
+.agenda li.now .idx{background:var(--accent);color:var(--brand)}
+.bib{list-style:none;display:flex;flex-direction:column;gap:12px}
+.bib li{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;padding:14px 20px;font-size:17px;line-height:1.45;color:var(--ink)}
+.bib li b{color:var(--brand)}
+.matrix2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;flex:1;min-height:0}
+.mcell{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--brand);border-radius:16px;padding:18px 22px;box-shadow:0 8px 22px rgba(25,40,120,.05);display:flex;flex-direction:column;gap:8px}
+.mcell.c-green{border-top-color:var(--green)}
+.mcell.c-accent{border-top-color:var(--accent)}
+.mcell.c-violet{border-top-color:var(--violet)}
+.mcell.c-sky{border-top-color:var(--sky)}
+.mcell h3{font:600 20px/1.2 var(--f-display);color:var(--brand)}
+.mcell ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.mcell li{position:relative;padding-left:18px;font-size:16px;line-height:1.38;color:var(--ink)}
+.mcell li::before{content:"•";position:absolute;left:2px;color:var(--accent-ink);font-weight:700}
+.steps{list-style:none;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;align-items:flex-start;gap:18px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 22px;box-shadow:0 6px 18px rgba(25,40,120,.05)}
+.steps li .sn{width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--accent);font:700 16px/38px var(--f-mono);text-align:center;flex:none}
+.steps li .st{font:600 19px/1.3 var(--f-display);color:var(--brand)}
+.steps li p{font-size:16px;line-height:1.44;color:var(--muted);margin-top:4px}
+.slide.dark,.slide.section{background:var(--brand);color:#fff}
+.slide.dark::before,.slide.section::before{opacity:.14}
+.slide.dark .brand-tag,.slide.section .brand-tag{background:rgba(255,255,255,.14);color:#fff}
+.slide.dark .crumb,.slide.section .crumb{color:#c9cfee}
+.slide.dark .brandmark-fallback,.slide.section .brandmark-fallback{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff}
+.slide.dark .brandmark-fallback .mark-sq,.slide.section .brandmark-fallback .mark-sq{background:rgba(255,255,255,.2)}
+.slide.dark .brandmark-fallback small,.slide.section .brandmark-fallback small{color:#c9cfee}
+.slide.dark .slide-foot,.slide.section .slide-foot{border-top-color:rgba(255,255,255,.2);color:#c9cfee}
+.slide.dark .slide-foot .pg,.slide.section .slide-foot .pg{color:var(--accent);border-left-color:rgba(255,255,255,.2)}
+.slide.cover.dark h1{color:#fff}
+.slide.cover.dark h1 em,.slide.dark h2 em,.slide.section h2 em{color:var(--brand);background:linear-gradient(transparent 14%,var(--accent) 14%,var(--accent) 94%,transparent 94%) no-repeat 0 0 / 100% 100%;padding:0 8px}
+.slide.cover.dark .kicker{color:var(--accent)}
+.slide.cover.dark .title-wrap p{color:#d7dcf3}
+.slide.cover.dark .cover-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2)}
+.section-body{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%);z-index:2;max-width:1120px}
+.section-body .sec-no{display:inline-block;font:700 18px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brand);background:var(--accent);padding:10px 18px;border-radius:999px;margin-bottom:24px}
+.section-body h2{position:static;color:#fff;font-size:64px;line-height:1.08}
+.section-body h2::after{width:84px;height:5px;margin-top:22px}
+.section-body p{margin-top:24px;font-size:24px;line-height:1.45;color:#d5d9f1;max-width:880px}
+.svg-bar{fill:var(--brand);transform-box:fill-box;transform-origin:center bottom}
+.svg-bar.hi{fill:var(--accent)}
+.svg-bar.green{fill:var(--green)}
+.svg-bar.violet{fill:var(--violet)}
+.slide.active .svg-bar{animation:uew-bar-y .75s var(--ease) both;animation-delay:calc(var(--base,1.05s) + .25s + var(--bi,0) * 85ms)}
+@keyframes uew-bar-y{from{transform:scaleY(0)}}
+.svg-bar-val{font:700 16px var(--f-body);fill:var(--brand)}
+.svg-target{stroke:var(--violet);stroke-width:2.5;stroke-dasharray:8 6}
+.svg-target-lbl{font:600 13.5px var(--f-body);fill:var(--violet)}
+.dock{position:fixed;right:16px;bottom:34px;display:flex;gap:6px;padding:6px;border-radius:12px;background:rgba(13,20,64,.88);border:1px solid rgba(255,255,255,.16);opacity:.22;transition:opacity .25s var(--ease);z-index:65}
+.dock:hover,.dock:focus-within{opacity:1}
+.dock button{appearance:none;border:0;background:rgba(255,255,255,.08);color:#e7edf6;font:500 12.5px/1 var(--f-body);padding:8px 11px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s}
+.dock button:hover{background:var(--accent);color:var(--brand)}
+.overview{position:fixed;inset:0;background:rgba(13,20,64,.94);z-index:80;display:none;flex-direction:column;padding:32px 44px;color:#fff;overflow:auto}
+.overview.open{display:flex}
+.ov-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.16)}
+.ov-head h3{font:600 22px/1.2 var(--f-display);color:#fff}
+.ov-head button{appearance:none;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:10px;padding:8px 16px;font:500 14px/1 var(--f-body);cursor:pointer}
+.ov-head button:hover{background:var(--accent);color:var(--brand);border-color:var(--accent)}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ov-item{text-align:left;appearance:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .18s var(--ease),border-color .18s,background .18s}
+.ov-item:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(255,255,255,.12)}
+.ov-item.cur{border-color:var(--accent);background:rgba(250,175,15,.18)}
+.ov-item .ov-n{font:700 12px/1 var(--f-mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.ov-item .ov-t{font:600 16px/1.3 var(--f-body);color:#fff}
+.ov-item .ov-c{font:400 12.5px/1.3 var(--f-body);color:#b9c2ea}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);width:0;transition:width .45s var(--ease);z-index:60}
+.counter{position:fixed;right:16px;bottom:10px;font:500 12px var(--f-mono);color:#8f97c8;z-index:60}
+.hint{position:fixed;left:16px;bottom:10px;font:500 12px var(--f-mono);color:#8f97c8;z-index:60;transition:opacity .6s}
+.hint.off{opacity:0}
+.notes{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);width:min(980px,92vw);max-height:42vh;overflow:auto;background:#121d5c;color:#e7edf6;border:1px solid #2b3a8f;border-radius:14px;padding:16px 22px;font:400 16px/1.55 var(--f-body);transition:transform .35s var(--ease);z-index:70}
+.notes.show{transform:translateX(-50%)}
+.notes b{color:var(--accent)}
+.notes p{margin-top:8px}
+aside.speaker{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important;transition-delay:0s !important}
+.slide.active::before,.frag.on .svg-pulse{animation:none !important}
+}
+@media print{@page{size:1600px 900px;margin:0}
+html,body{overflow:visible;height:auto;background:#fff}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.viewport{position:static;display:block;overflow:visible;background:#fff}
+.stage{transform:none !important;width:1600px;height:auto;overflow:visible}
+.slide{position:relative;width:1600px;height:900px;visibility:visible !important;transform:none !important;filter:none !important;break-after:page;page-break-after:always}
+.slide:last-of-type{break-after:auto;page-break-after:auto}
+*,*::before,*::after{animation:none !important;transition:none !important}
+h2 .w,[data-a],.frag,.sw,.msg.b,.svg-pt,.svg-pt-lbl,.svg-bar{opacity:1 !important;transform:none !important;filter:none !important}
+h2::after{transform:none !important}
+.msg.b .dots,.typing,.svg-pulse,.wipe,.clicks,.progress,.counter,.notes,.hint,.svg-head,.dock,.overview{display:none !important}
+.msg.b .body{visibility:visible !important}
+.msg .meta{opacity:1 !important}
+}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+<!-- === UEW:SLIDES:START === -->
+
+<!-- ===================== 0. OKŁADKA ===================== -->
+<section class="slide cover" data-title="Okładka" data-part="0" data-crumb="Wzorzec prezentacji HTML · dane fikcyjne" data-cue="→ dalej / krok · ← wstecz · R powtórz · F pełny ekran · N notatki mówcy" data-src="UEW-prezentacje-html-ai">
+  <div class="title-wrap">
+    <div class="kicker" data-a style="--d:0">Wzorzec prezentacji HTML · styl UEW</div>
+    <h1 data-a style="--d:1">Analityka czasu<br>reakcji <em>dziekanatu</em></h1>
+    <p data-a style="--d:2">Przykładowa prezentacja na gotowym silniku: od problemu, przez dane na wykresie SVG, po plan wdrożenia i eksport do PDF.</p>
+  </div>
+  <div class="cover-card" data-a style="--d:4">
+    <span class="k">Plan wystąpienia</span>
+    <ul>
+      <li><b>01</b><span>Skąd biorą się opóźnienia (3 kategorie spraw)</span></li>
+      <li><b>02</b><span>Czas odpowiedzi T1–T6 na wykresie SVG</span></li>
+      <li><b>03</b><span>Potencjał automatyzacji i plan wdrożenia</span></li>
+    </ul>
+  </div>
+  <div class="cover-kpis">
+    <div class="stat" data-a style="--d:3"><span class="k">Skala semestru</span><div class="v"><span data-cu="1240">1 240</span></div><p>spraw studenckich do obsługi</p></div>
+    <div class="stat" data-a style="--d:4"><span class="k">Przed zmianą</span><div class="v"><span data-cu="38">38</span><small>h średnio</small></div><p>średni czas odpowiedzi w&nbsp;T1–T6</p></div>
+    <div class="stat hl" data-a style="--d:5"><span class="k">Cel po automatyzacji</span><div class="v"><span data-cu="6">6</span><small>h</small></div><p>szybka odpowiedź z&nbsp;<b>oficjalnym źródłem</b></p></div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 25 s
+    <p>Dzień dobry. Pokażę przykład prezentacji HTML opartej o nasz gotowy silnik. Wszystkie liczby są fikcyjne: <b>1 240 spraw</b> w semestrze, średni czas odpowiedzi <b>38 h</b> przed zmianą i cel <b>6 h</b> po automatyzacji.</p>
+  </aside>
+</section>
+
+<!-- ===================== 1. PROBLEM ===================== -->
+<section class="slide" data-title="Problem" data-part="1" data-crumb="01 · Problem i dane" data-cue="Kategorie z jednego źródła danych (zgodne z tabelą na slajdzie 4)" data-src="Dane testowe · 1 240 spraw">
+  <h2 data-words>Skąd biorą się <em>opóźnienia</em> w&nbsp;odpowiedziach?</h2>
+  <div class="content">
+    <p class="lead" data-a style="--d:0">Większość czasu pracy pochłaniają powtarzalne pytania o&nbsp;terminy i&nbsp;regulaminy.</p>
+    <div class="row r3" id="problem-cards" style="flex:1"></div>
+    <div class="band" data-a style="--d:5">
+      <span class="k">Kluczowy wniosek</span>
+      <p><b>82% spraw</b> (1 017 z&nbsp;1 240) dotyczy powtarzalnych terminów i&nbsp;wniosków — dokładnie tego, co można obsłużyć automatycznie ze źródłem.</p>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 40 s
+    <p>Opóźnienia biorą się z trzech grup spraw: powtarzalne pytania o terminy i sesję to <b>54%</b> (670 spraw), wnioski i zaświadczenia <b>28%</b> (347 spraw), a sprawy indywidualne i kolejki przed sesją <b>18%</b> (223 sprawy).</p>
+    <p>Wniosek jest prosty: największa część obciążenia jest najbardziej powtarzalna.</p>
+  </aside>
+</section>
+
+<!-- ===================== 2. WYKRES SVG (2 KLIKNIĘCIA) ===================== -->
+<section class="slide" data-title="Czas odpowiedzi T1–T6" data-part="1" data-crumb="01 · Problem i dane · 2 kliknięcia" data-cue="Kliknij → aby narysować serię „Po zmianie” [klik 1] i wyróżnić tydzień T6 [klik 2]" data-src="Wykres SVG generowany z DATA">
+  <h2 data-words>Czas odpowiedzi <em>przed i&nbsp;po</em> zmianie</h2>
+  <div class="content">
+    <div class="chart-grid">
+      <div class="chart-wrap">
+        <div class="chart-legend" data-a style="--d:0">
+          <span class="leg ref"><i></i>Przed zmianą (śr. 38 h)</span>
+          <span class="leg frag" data-step="1"><i></i>Po zmianie (T1–T6)</span>
+        </div>
+        <div class="chart-box" id="response-chart"></div>
+      </div>
+      <div class="chart-side">
+        <div class="stat hl" data-a style="--d:2">
+          <span class="k">Tydzień T6 · szczyt przed sesją</span>
+          <div class="v"><span data-cu="48">48</span><small>h przed zmianą</small></div>
+          <p>Bez automatyzacji czas reakcji rośnie wraz z&nbsp;falą pytań przed sesją.</p>
+        </div>
+        <div class="duo">
+          <div class="stat frag" data-step="2">
+            <span class="k">T6 po zmianie</span>
+            <div class="v"><span data-cu="6" data-suffix=" h">6 h</span></div>
+            <p>osiągnięty cel</p>
+          </div>
+          <div class="stat warm frag" data-step="2">
+            <span class="k">Spadek w&nbsp;T6</span>
+            <div class="v" style="color:var(--accent-ink)"><span data-cu="87.5" data-dec="1" data-suffix="%">87,5%</span></div>
+            <p>o&nbsp;<b>42 h</b> krócej</p>
+          </div>
+        </div>
+        <div class="stat frag" data-step="2">
+          <span class="k">Wniosek</span>
+          <p>Największy zysk pojawia się w&nbsp;tygodniu szczytowym (<b>T6</b>), gdy kolejka wcześniej rosła najszybciej.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 55 s · <b>2 kliknięcia</b>
+    <p>Szara linia przerywana pokazuje czas odpowiedzi przed zmianą w sześciu tygodniach semestru — średnio dokładnie <b>38 h</b>, ze szczytem <b>48 h</b> w T6.</p>
+    <p>[klik 1: seria „po zmianie”] Granatowa linia spada konsekwentnie z <b>14 h</b> w T1 do <b>6 h</b> w T6.</p>
+    <p>[klik 2: wyróżnienie T6] W szczytowym tygodniu T6 skracamy czas z 48 h do 6 h — to spadek o <b>87,5%</b> (o 42 godziny krócej).</p>
+  </aside>
+</section>
+
+<!-- ===================== 3. TABELA KATEGORII ===================== -->
+<section class="slide" data-title="Kategorie spraw" data-part="2" data-crumb="02 · Rozwiązanie i plan" data-cue="Wszystkie wartości wyliczone automatycznie z tej samej tablicy DATA" data-src="Jedno źródło prawdy w JS">
+  <h2 data-words>Co możemy <em>zautomatyzować</em>?</h2>
+  <div class="content">
+    <table class="ptbl" style="margin-top:8px">
+      <thead>
+        <tr>
+          <th>Kategoria sprawy</th>
+          <th class="n">Liczba spraw</th>
+          <th class="n">Udział</th>
+          <th class="n">Automatycznie</th>
+          <th class="n">Szacunek spraw*</th>
+        </tr>
+      </thead>
+      <tbody id="cat-rows"></tbody>
+    </table>
+    <p class="lead" data-a style="--d:5;font-size:15px">* Wyliczenie: liczba spraw × odsetek obsługi automatycznej, zaokrąglone do pełnych spraw.</p>
+    <div class="facts" data-a style="--d:6;margin-top:auto">
+      <div class="fact"><span class="k">Obsługa automatyczna</span><b>ok. 800 spraw (64,5%)*</b></div>
+      <div class="fact"><span class="k">Priorytet 1</span><b>Terminy i&nbsp;sesja (85%)</b></div>
+      <div class="fact"><span class="k">Z udziałem pracownika</span><b>Sprawy indywidualne (90%)</b></div>
+      <div class="fact"><span class="k">Zasada bezpieczeństwa</span><b>Źródło albo przekazanie</b></div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 45 s
+    <p>Tabela korzysta dokładnie z tej samej tablicy danych co slajd 2. Terminy i sesja pozwalają zautomatyzować <b>85%</b> spraw, wnioski i zaświadczenia <b>60%</b>, a sprawy indywidualne tylko <b>10%</b> — tam nadal decyduje człowiek.</p>
+    <p>Łącznie daje to około <b>800 spraw</b> w semestrze, czyli <b>64,5%</b> całego wolumenu.</p>
+  </aside>
+</section>
+
+<!-- ===================== 4. PLAN WDROŻENIA ===================== -->
+<section class="slide" data-title="Plan wdrożenia" data-part="2" data-crumb="02 · Rozwiązanie i plan" data-cue="Brakujące dane oznaczamy jawnie jako [DO UZUPEŁNIENIA] — bez zgadywania" data-src="Harmonogram wdrożenia">
+  <h2 data-words>Plan wdrożenia w&nbsp;<em>trzech etapach</em></h2>
+  <div class="content">
+    <div class="timeline" data-a style="grid-template-columns:4fr 6fr 4fr;--d:0">
+      <div class="tseg">Tygodnie 1–4 · Pilotaż</div>
+      <div class="tseg v">Tygodnie 5–10 · Rozszerzenie</div>
+      <div class="tseg cont">Od tygodnia 11 → Utrzymanie</div>
+    </div>
+    <div class="row r3" style="flex:1">
+      <div class="box" data-a style="--d:1">
+        <span class="num">ETAP 01 · 4 TYGODNIE</span>
+        <h3>Pilotaż</h3>
+        <div class="big">4 tyg.</div>
+        <p>Uruchomienie na&nbsp;najczęstszej kategorii (<b>terminy i&nbsp;sesja</b>) i&nbsp;weryfikacja jakości odpowiedzi przez pracowników.</p>
+      </div>
+      <div class="box" data-a style="--d:2">
+        <span class="num">ETAP 02 · 6 TYGODNI</span>
+        <h3>Rozszerzenie</h3>
+        <div class="big">6 tyg.</div>
+        <p>Dodanie <b>wniosków i&nbsp;zaświadczeń</b> oraz ścieżki przekazania trudnych spraw indywidualnych do dziekanatu.</p>
+      </div>
+      <div class="box" data-a style="--d:3">
+        <span class="num">ETAP 03 · CIĄGŁE</span>
+        <h3>Utrzymanie</h3>
+        <div class="big">ciągłe</div>
+        <p>Aktualizacja bazy dokumentów przed każdym semestrem i&nbsp;stały pomiar czasu reakcji.</p>
+      </div>
+    </div>
+    <div class="notice" data-a style="--d:5">
+      <div>
+        <span class="notice-t">Budżet wdrożenia i&nbsp;utrzymania</span>
+        <span class="notice-sub">Do wyceny po wyborze modelu hostingu i&nbsp;zakresu integracji z&nbsp;systemami uczelni.</span>
+      </div>
+      <span class="badge">[DO UZUPEŁNIENIA]</span>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 40 s
+    <p>Wdrożenie dzielimy na trzy etapy: <b>4 tygodnie</b> pilotażu na terminach i sesji, <b>6 tygodni</b> rozszerzenia na wnioski oraz ciągłe utrzymanie od 11. tygodnia.</p>
+    <p>Budżetu celowo nie wymyślamy — w prezentacji oznaczamy go jawnie jako <b>[DO UZUPEŁNIENIA]</b> do momentu decyzji technicznych.</p>
+  </aside>
+</section>
+
+<!-- ===================== 5. PODSUMOWANIE ===================== -->
+<section class="slide" data-title="Podsumowanie" data-part="2" data-crumb="Podsumowanie · dziękujemy" data-cue="Naciśnij Cmd/Ctrl + P aby wyeksportować zapasowy PDF (6 stron 1600×900)" data-src="UEW-prezentacje-html-ai">
+  <h2 data-words>Podsumowanie w&nbsp;<em>czterech liczbach</em></h2>
+  <div class="content" style="gap:24px">
+    <div class="row r4">
+      <div class="stat" data-a style="--d:1"><span class="k">Wolumen</span><div class="v"><span data-cu="1240">1 240</span></div><p>spraw w&nbsp;semestrze w&nbsp;3 kategoriach</p></div>
+      <div class="stat hl" data-a style="--d:2"><span class="k">Cel reakcji</span><div class="v"><span data-cu="6">6</span><small>h</small></div><p>wobec <b>38 h</b> średnio przed zmianą</p></div>
+      <div class="stat" data-a style="--d:3"><span class="k">Szczyt T6</span><div class="v"><span data-cu="87.5" data-dec="1" data-suffix="%">87,5%</span></div><p>krótszy czas reakcji (48 h → 6 h)</p></div>
+      <div class="stat" data-a style="--d:4"><span class="k">Automatyzacja</span><div class="v"><span data-cu="64.5" data-dec="1" data-suffix="%">64,5%</span></div><p>ok. <b>800 spraw</b> (wyliczenie z&nbsp;tabeli)</p></div>
+    </div>
+    <div class="band" data-a style="--d:6;padding:30px 38px">
+      <span class="k">Dziękujemy za uwagę</span>
+      <p style="font-size:32px;margin-top:8px">Chętnie odpowiemy na&nbsp;<b>pytania</b> — cały kod tej prezentacji w&nbsp;<b>szablon.html</b> ma ok.&nbsp;230 linii treści.</p>
+    </div>
+    <div class="facts" data-a style="--d:7;margin-top:auto">
+      <div class="fact"><span class="k">Styl uniwersalny</span><b>Domyślny dla każdego przedmiotu</b></div>
+      <div class="fact"><span class="k">Wariant AI / czat</span><b>Opcja theme: 'chat' w silniku</b></div>
+      <div class="fact"><span class="k">Oficjalne logo UEW</span><b>Wrzuć UEW.zip do assets/</b></div>
+      <div class="fact"><span class="k">Plan B na salę</span><b>Cmd/Ctrl + P → PDF 1600×900</b></div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 30 s
+    <p>Podsumowując: <b>1 240 spraw</b> w semestrze, cel <b>6 h</b> wobec 38 h średnio, w szczytowym tygodniu T6 spadek o <b>87,5%</b> oraz około <b>800 spraw</b> (64,5%) możliwych do obsługi automatycznej.</p>
+    <p>Dziękujemy za uwagę — zapraszamy do pytań.</p>
+  </aside>
+</section>
+
+<!-- === UEW:SLIDES:END === -->
+</div></div>
+
+<script>
+(function (global) {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const easeIO = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+const format = {
+num(v, dec = 0, thousands = true) {
+const s = Number(v).toFixed(dec).replace('.', ',');
+if (!thousands) return s;
+const [a, b] = s.split(',');
+const aSpaced = a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+return b !== undefined ? `${aSpaced},${b}` : aSpaced;
+},
+int: v => format.num(Math.round(v), 0, true),
+hrs: v => `${format.int(v)}\u00A0h`,
+pct: (v, dec = 0) => `${format.num(v, dec, false)}%`
+};
+let timers = [];
+let rafs = [];
+const later = (fn, ms) => {
+const id = setTimeout(fn, RM ? 0 : ms);
+timers.push(id);
+return id;
+};
+const clearAll = () => {
+timers.forEach(clearTimeout);
+timers = [];
+rafs.forEach(cancelAnimationFrame);
+rafs = [];
+};
+const tween = (ms, fn, done) => {
+if (RM) { fn(1); if (done) done(); return; }
+const t0 = performance.now();
+const step = now => {
+const k = Math.min(1, (now - t0) / ms);
+fn(k);
+if (k < 1) rafs.push(requestAnimationFrame(step));
+else if (done) done();
+};
+rafs.push(requestAnimationFrame(step));
+};
+const countUp = (el, to, dec = 0, ms = 950, from = 0, suffix = '') => {
+const useSep = el.dataset.sep !== 'false';
+tween(ms, k => {
+const v = from + (to - from) * easeIO(k);
+el.textContent = format.num(v, dec, useSep) + suffix;
+});
+};
+const slideControllers = new WeakMap();
+let uidCounter = 0;
+function probeImage(src, onOk) {
+if (!src) return;
+if (location.protocol === 'about:' || location.protocol === 'data:' || location.protocol === 'blob:') return;
+const img = new Image();
+img.onload = () => onOk(src);
+img.onerror = () => {};
+img.src = src;
+}
+function setupStreamBubble(msgEl) {
+const body = msgEl.querySelector('.body');
+if (!body) return null;
+const meta = body.querySelector('.meta');
+const wrap = node => {
+[...node.childNodes].forEach(c => {
+if (c === meta) return;
+if (c.nodeType === 3) {
+const frag = document.createDocumentFragment();
+c.textContent.split(/(\s+)/).forEach(w => {
+if (!w) return;
+if (/^\s+$/.test(w)) { frag.append(w); return; }
+const span = document.createElement('span');
+span.className = 'sw';
+span.textContent = w;
+frag.append(span);
+});
+c.replaceWith(frag);
+} else {
+wrap(c);
+}
+});
+};
+wrap(body);
+const words = [...body.querySelectorAll('.sw')];
+const final = () => {
+msgEl.classList.remove('hidden', 'typingb');
+words.forEach(w => w.classList.add('on'));
+if (meta) meta.style.opacity = 1;
+};
+const enter = () => {
+msgEl.classList.add('hidden');
+msgEl.classList.remove('typingb');
+words.forEach(w => w.classList.remove('on'));
+if (meta) meta.style.opacity = 0;
+later(() => { msgEl.classList.remove('hidden'); msgEl.classList.add('typingb'); }, 1500);
+later(() => {
+msgEl.classList.remove('typingb');
+words.forEach((w, i) => later(() => w.classList.add('on'), i * 50));
+if (meta) later(() => { meta.style.opacity = 1; }, words.length * 50 + 180);
+}, 2400);
+};
+return { enter, final };
+}
+function lineChart(containerOrId, opts) {
+const root = typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+if (!root) return null;
+const slide = root.closest('.slide');
+const uid = ++uidCounter;
+const W = opts.width || 1000;
+const H = opts.height || 550;
+const L = 74, R = 44, T = 44, B = 54;
+const iw = W - L - R;
+const ih = H - T - B;
+const labels = opts.labels || [];
+const n = labels.length;
+const yMax = opts.yMax || 60;
+const yStep = opts.yStep || 10;
+const unit = opts.unit !== undefined ? opts.unit : ' h';
+const refSeries = opts.refSeries || null;
+const mainSeries = opts.mainSeries || [];
+const mainStep = opts.mainStep || 1;
+const hiIdx = opts.highlightIndex != null ? opts.highlightIndex : null;
+const hiStep = opts.highlightStep || 2;
+const hiBadge = opts.highlightBadge || '';
+const hiBandLabel = opts.highlightBandLabel || '';
+const x = i => L + (n > 1 ? (iw * i) / (n - 1) : iw / 2);
+const y = v => T + ih * (1 - v / yMax);
+let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.ariaLabel || 'Wykres liniowy'}">`;
+svg += `<defs>
+<linearGradient id="uew-grad-${uid}" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#192878" stop-opacity="0.16"/>
+<stop offset="100%" stop-color="#192878" stop-opacity="0"/>
+</linearGradient>
+<pattern id="uew-hatch-${uid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="10" stroke="#ececf0" stroke-width="4"/>
+</pattern>
+</defs>`;
+svg += `<g class="svg-grid">`;
+for (let v = 0; v <= yMax; v += yStep) {
+svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"${v === 0 ? ' style="stroke:#62666f;stroke-width:1.6"' : ''}/>`;
+}
+svg += `</g><g class="svg-ax">`;
+for (let v = 0; v <= yMax; v += yStep) {
+svg += `<text x="${L - 14}" y="${y(v) + 5}" text-anchor="end">${v}${unit}</text>`;
+}
+labels.forEach((lab, i) => {
+svg += `<text x="${x(i)}" y="${H - B + 30}" text-anchor="middle" class="${i === hiIdx ? 'hi' : ''}">${lab}</text>`;
+});
+svg += `</g>`;
+if (hiIdx != null) {
+const bandW = n > 1 ? Math.min(116, (iw / (n - 1)) * 0.72) : 100;
+svg += `<g class="frag" data-step="${hiStep}">
+<rect class="svg-hi-band" x="${x(hiIdx) - bandW / 2}" y="${T}" width="${bandW}" height="${ih}" rx="6"/>
+${hiBandLabel ? `<text x="${x(hiIdx)}" y="${T + 22}" text-anchor="middle" class="svg-note-t" style="fill:#b47a00;font-weight:600">${hiBandLabel}</text>` : ''}
+</g>`;
+}
+if (refSeries && refSeries.length) {
+const rd = 'M' + refSeries.map((v, i) => `${x(i)},${y(v)}`).join(' L');
+svg += `<path class="svg-ref" d="${rd}"/>`;
+refSeries.forEach((v, i) => {
+const below = i === hiIdx && mainSeries[i] != null && v < mainSeries[i];
+const dy = below ? 24 : -16;
+svg += `<circle class="svg-ref-pt" cx="${x(i)}" cy="${y(v)}" r="6"/>`;
+svg += `<text class="svg-ref-lbl" x="${x(i)}" y="${y(v) + dy}" text-anchor="middle">${format.num(v, opts.dec || 0, false)}${unit}</text>`;
+});
+}
+svg += `<path id="uew-area-${uid}" fill="url(#uew-grad-${uid})" d=""/>`;
+svg += `<path id="uew-line-${uid}" class="svg-actual" d=""/>`;
+mainSeries.forEach((v, i) => {
+svg += `<circle class="svg-pt" id="uew-pt-${uid}-${i}" cx="${x(i)}" cy="${y(v)}" r="6"/>`;
+svg += `<text class="svg-pt-lbl" id="uew-lbl-${uid}-${i}" x="${x(i)}" y="${y(v) - 16}" text-anchor="middle">${format.num(v, opts.dec || 0, false)}${unit}</text>`;
+});
+svg += `<circle class="svg-head" id="uew-head-${uid}" r="6.5" style="opacity:0"/>`;
+if (hiIdx != null && mainSeries[hiIdx] != null) {
+const yMain = y(mainSeries[hiIdx]);
+const yRef = refSeries && refSeries[hiIdx] != null ? y(refSeries[hiIdx]) : null;
+svg += `<g class="frag" data-step="${hiStep}">`;
+if (yRef != null) {
+const yTop = Math.min(yRef, yMain);
+const yBot = Math.max(yRef, yMain);
+const yMid = (yTop + yBot) / 2;
+svg += `<line class="svg-hi-line" x1="${x(hiIdx)}" x2="${x(hiIdx)}" y1="${yTop + 14}" y2="${yBot - 28}"/>`;
+svg += `<circle cx="${x(hiIdx)}" cy="${yRef}" r="11" fill="none" stroke="#FAAF0F" stroke-width="3.5"/>`;
+if (hiBadge) {
+svg += `<rect x="${x(hiIdx) - 66}" y="${yMid - 22}" width="132" height="44" rx="22" fill="#FAAF0F"/>`;
+svg += `<text x="${x(hiIdx)}" y="${yMid + 7}" text-anchor="middle" style="font:700 20px var(--f-display);fill:#192878">${hiBadge}</text>`;
+}
+}
+svg += `<circle class="svg-pulse" cx="${x(hiIdx)}" cy="${yMain}" r="9"/>`;
+svg += `<circle class="svg-now" cx="${x(hiIdx)}" cy="${yMain}" r="9.5"/>`;
+svg += `</g>`;
+}
+(opts.annotations || []).forEach(a => {
+const ax = x(a.index), ay = y(a.value);
+const tx = ax + (a.dx || 30), ty = ay + (a.dy || -50);
+const anchor = (a.dx || 30) < 0 ? 'end' : 'start';
+const lines = Array.isArray(a.lines) ? a.lines : [a.lines];
+svg += `<g class="frag" data-step="${a.step || hiStep}">
+<line class="svg-note-l" x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}"/>
+${lines.map((t, k) => `<text class="svg-note-t" x="${tx + (anchor === 'end' ? -6 : 6)}" y="${ty + 4 + k * 18}" text-anchor="${anchor}" ${k === 0 ? 'style="font-weight:600"' : ''}>${t}</text>`).join('')}
+</g>`;
+});
+svg += `</svg>`;
+root.innerHTML = svg;
+const lineEl = document.getElementById(`uew-line-${uid}`);
+const areaEl = document.getElementById(`uew-area-${uid}`);
+const headEl = document.getElementById(`uew-head-${uid}`);
+const maxI = mainSeries.length - 1;
+const valAt = t => {
+const i = Math.floor(t);
+const f = t - i;
+if (i >= maxI) return mainSeries[maxI];
+return mainSeries[i] + (mainSeries[i + 1] - mainSeries[i]) * f;
+};
+const setT = t => {
+if (t < 0) {
+lineEl.setAttribute('d', '');
+areaEl.setAttribute('d', '');
+headEl.style.opacity = 0;
+for (let i = 0; i <= maxI; i++) {
+document.getElementById(`uew-pt-${uid}-${i}`).classList.remove('on');
+document.getElementById(`uew-lbl-${uid}-${i}`).classList.remove('on');
+}
+return;
+}
+const pts = [];
+for (let i = 0; i <= Math.min(maxI, Math.floor(t)); i++) pts.push([x(i), y(mainSeries[i])]);
+if (t < maxI && t % 1 !== 0) pts.push([x(t), y(valAt(t))]);
+const d = 'M' + pts.map(p => p.join(',')).join(' L');
+lineEl.setAttribute('d', d);
+const lastPt = pts[pts.length - 1];
+areaEl.setAttribute('d', `${d} L${lastPt[0]},${y(0)} L${x(0)},${y(0)} Z`);
+headEl.setAttribute('cx', lastPt[0]);
+headEl.setAttribute('cy', lastPt[1]);
+headEl.style.opacity = t >= maxI ? 0 : 1;
+for (let i = 0; i <= maxI; i++) {
+const show = t >= i - 0.01;
+document.getElementById(`uew-pt-${uid}-${i}`).classList.toggle('on', show);
+document.getElementById(`uew-lbl-${uid}-${i}`).classList.toggle('on', show);
+}
+if (opts.onProgress) opts.onProgress(t, valAt(Math.max(0, t)));
+};
+let busy = false;
+const ctrl = {
+enter() { busy = false; setT(-1); },
+final() { busy = false; setT(maxI); },
+onStep(k) {
+if (k === mainStep) {
+busy = true;
+tween(opts.duration || 1800, p => setT(maxI * easeIO(p)), () => { busy = false; setT(maxI); });
+} else if (k > mainStep) {
+busy = false;
+setT(maxI);
+}
+},
+finishBusy() {
+if (!busy) return false;
+clearAll();
+busy = false;
+setT(maxI);
+return true;
+},
+get busy() { return busy; }
+};
+setT(maxI);
+if (slide) {
+const list = slideControllers.get(slide) || [];
+list.push(ctrl);
+slideControllers.set(slide, list);
+}
+return ctrl;
+}
+function barChart(containerOrId, opts) {
+const root = typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+if (!root) return null;
+const W = opts.width || 1000;
+const H = opts.height || 550;
+const L = 74, R = 36, T = 44, B = 58;
+const iw = W - L - R;
+const ih = H - T - B;
+const labels = opts.labels || [];
+const values = opts.values || [];
+const n = labels.length;
+const maxData = values.length ? Math.max(...values) : 100;
+const yMax = opts.yMax || Math.ceil((maxData * 1.15) / 10) * 10 || 100;
+const yStep = opts.yStep || Math.max(1, Math.round(yMax / 5));
+const unit = opts.unit !== undefined ? opts.unit : '';
+const dec = opts.dec || 0;
+const hiIdx = opts.highlightIndex != null ? opts.highlightIndex : null;
+const barClasses = opts.barClasses || [];
+const slot = n > 0 ? iw / n : iw;
+const barW = Math.min(82, slot * 0.56);
+const cx = i => L + slot * (i + 0.5);
+const y = v => T + ih * (1 - v / yMax);
+let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.ariaLabel || 'Wykres słupkowy'}">`;
+svg += `<g class="svg-grid">`;
+for (let v = 0; v <= yMax; v += yStep) {
+svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"${v === 0 ? ' style="stroke:#62666f;stroke-width:1.6"' : ''}/>`;
+}
+svg += `</g><g class="svg-ax">`;
+for (let v = 0; v <= yMax; v += yStep) {
+svg += `<text x="${L - 14}" y="${y(v) + 5}" text-anchor="end">${v}${unit}</text>`;
+}
+labels.forEach((lab, i) => {
+svg += `<text x="${cx(i)}" y="${H - B + 28}" text-anchor="middle" class="${i === hiIdx ? 'hi' : ''}">${lab}</text>`;
+});
+svg += `</g>`;
+values.forEach((v, i) => {
+const h = Math.max(2, y(0) - y(v));
+const cls = barClasses[i] || (i === hiIdx ? 'hi' : '');
+svg += `<rect class="svg-bar${cls ? ' ' + cls : ''}" style="--bi:${i}" x="${cx(i) - barW / 2}" y="${y(v)}" width="${barW}" height="${h}" rx="8"/>`;
+svg += `<text class="svg-bar-val" x="${cx(i)}" y="${y(v) - 10}" text-anchor="middle">${format.num(v, dec, false)}${unit}</text>`;
+});
+const tv = opts.targetValue != null ? opts.targetValue : opts.target;
+if (tv != null) {
+const ty = y(tv);
+svg += `<line class="svg-target" x1="${L}" x2="${W - R}" y1="${ty}" y2="${ty}"/>`;
+if (opts.targetLabel) {
+svg += `<rect x="${L + 8}" y="${ty - 28}" width="${Math.max(120, opts.targetLabel.length * 8.2 + 20)}" height="24" rx="6" fill="#fff" fill-opacity="0.92"/>`;
+svg += `<text class="svg-target-lbl" x="${L + 16}" y="${ty - 11}">${opts.targetLabel}</text>`;
+}
+}
+svg += `</svg>`;
+root.innerHTML = svg;
+return { enter() {}, final() {} };
+}
+function init(config = {}) {
+const stage = document.getElementById('stage') || document.querySelector('.stage');
+if (!stage) return;
+const slides = [...stage.querySelectorAll('.slide')];
+if (!slides.length) return;
+const theme = config.theme || 'default';
+const brandLabel = config.brand || '';
+const showTyping = config.typing !== false;
+const logoSrc = config.logoSrc !== undefined ? config.logoSrc : 'assets/uew-logo.svg';
+const logoWhiteSrc = config.logoWhiteSrc !== undefined ? config.logoWhiteSrc : 'assets/uew-logo-biale.svg';
+const patternSrc = config.patternSrc !== undefined ? config.patternSrc : 'assets/uew-pattern.svg';
+const logoAlt = config.logoAlt || 'Uniwersytet Ekonomiczny we Wrocławiu';
+const fallbackTitle = config.logoFallbackTitle || 'UEW · Styl';
+const fallbackSub = config.logoFallbackSub || 'szablon HTML';
+const parts = config.parts || {};
+probeImage(patternSrc, src => {
+document.documentElement.style.setProperty('--bg-pattern', `url("${src}")`);
+});
+const badgeHtml = theme === 'chat'
+? `<div class="brand-pill"><span class="av"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="#192878"/></svg></span>${brandLabel || document.title}${showTyping ? '<span class="typing"><i></i><i></i><i></i></span>' : ''}</div>`
+: (brandLabel ? `<div class="brand-tag"><i class="dot"></i>${brandLabel}</div>` : '');
+const fallbackHtml = `<span class="brandmark-fallback"><i class="mark-sq"></i><span>${fallbackTitle}<small>${fallbackSub}</small></span></span>`;
+slides.forEach((s, idx) => {
+const d = s.dataset;
+s.insertAdjacentHTML('afterbegin',
+`<div class="top">${badgeHtml}<span class="crumb">${d.crumb || ''}</span><div class="brandmark">${fallbackHtml}</div></div>`);
+if (!s.hasAttribute('data-no-footer')) {
+const cue = d.cue || config.defaultCue || '';
+const src = d.src || config.defaultSrc || '';
+if (theme === 'chat') {
+s.insertAdjacentHTML('beforeend',
+`<div class="input"><span class="cue">${cue || '→ dalej / krok · ← wstecz · N notatki · F pełny ekran'}</span><span class="src">${src}</span><span class="send">↵</span></div>`);
+} else {
+s.insertAdjacentHTML('beforeend',
+`<div class="slide-foot"><span class="cue">${cue}</span>${src ? `<span class="src">${src}</span>` : ''}<span class="pg">${idx + 1} / ${slides.length}</span></div>`);
+}
+}
+const maxSt = getMaxStep(s);
+if (maxSt > 0) {
+s.insertAdjacentHTML('beforeend', `<div class="clicks">${'<i></i>'.repeat(maxSt)}</div>`);
+}
+s.querySelectorAll('.msg.b[data-stream]').forEach(msgEl => {
+const sc = setupStreamBubble(msgEl);
+if (sc) {
+const list = slideControllers.get(s) || [];
+list.push(sc);
+slideControllers.set(s, list);
+}
+});
+});
+probeImage(logoSrc, src => {
+stage.querySelectorAll('.slide:not(.dark):not(.section) .brandmark').forEach(el => {
+el.innerHTML = `<img src="${src}" alt="${logoAlt}">`;
+});
+});
+probeImage(logoWhiteSrc, src => {
+stage.querySelectorAll('.slide.dark .brandmark, .slide.section .brandmark').forEach(el => {
+el.innerHTML = `<img src="${src}" alt="${logoAlt}">`;
+});
+});
+stage.querySelectorAll('h2[data-words]').forEach(h => {
+let i = 0;
+const walk = node => {
+[...node.childNodes].forEach(c => {
+if (c.nodeType === 3) {
+const frag = document.createDocumentFragment();
+c.textContent.split(/(\s+)/).forEach(w => {
+if (!w) return;
+if (/^\s+$/.test(w)) { frag.append(w); return; }
+const span = document.createElement('span');
+span.className = 'w';
+span.style.setProperty('--wi', i++);
+span.textContent = w;
+frag.append(span);
+});
+c.replaceWith(frag);
+} else {
+walk(c);
+}
+});
+};
+walk(h);
+});
+stage.insertAdjacentHTML('beforeend',
+`<div class="wipe" id="uew-wipe"><div class="wipe-label" id="uew-wipe-label"><span class="no"></span><span class="tt"></span></div></div>`);
+const ovItems = slides.map((s, i) => {
+const t = s.dataset.title || `Slajd ${i + 1}`;
+const c = s.dataset.crumb || '';
+return `<button class="ov-item" type="button" data-go="${i}"><span class="ov-n">Slajd ${i + 1} / ${slides.length}</span><span class="ov-t">${t}</span>${c ? `<span class="ov-c">${c}</span>` : ''}</button>`;
+}).join('');
+document.body.insertAdjacentHTML('beforeend',
+`<div class="progress" id="uew-progress"></div>
+<div class="counter" id="uew-counter"></div>
+<div class="hint" id="uew-hint">→ dalej / krok · ← wstecz · G spis · N notatki · P prezenter · F pełny ekran · R powtórz</div>
+<div class="dock" id="uew-dock" aria-label="Sterowanie prezentacją">
+<button type="button" data-act="back" title="Poprzedni slajd (←)">←</button>
+<button type="button" data-act="next" title="Następny krok / slajd (→)">→</button>
+<button type="button" data-act="overview" title="Spis wszystkich slajdów (G)">Spis</button>
+<button type="button" data-act="notes" title="Notatki mówcy na ekranie (N)">Notatki</button>
+<button type="button" data-act="presenter" title="Okno prezentera na drugi ekran (P)">Prezenter</button>
+<button type="button" data-act="print" title="Eksport do PDF (Cmd/Ctrl + P)">PDF</button>
+<button type="button" data-act="fs" title="Pełny ekran (F)">Pełny ekran</button>
+</div>
+<div class="overview" id="uew-overview" role="dialog" aria-label="Spis slajdów">
+<div class="ov-head"><h3>Spis slajdów (${slides.length})</h3><button type="button" id="uew-ov-close">Zamknij (Esc)</button></div>
+<div class="ov-grid">${ovItems}</div>
+</div>
+<div class="notes" id="uew-notes"></div>`);
+const wipe = document.getElementById('uew-wipe');
+const wl = document.getElementById('uew-wipe-label');
+const prog = document.getElementById('uew-progress');
+const cnt = document.getElementById('uew-counter');
+const hint = document.getElementById('uew-hint');
+const notes = document.getElementById('uew-notes');
+const overview = document.getElementById('uew-overview');
+const dock = document.getElementById('uew-dock');
+const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / 1600, innerHeight / 900));
+addEventListener('resize', fit);
+fit();
+const cuFinal = s => s.querySelectorAll('[data-cu]').forEach(e => {
+const dec = +(e.dataset.dec || 0);
+const sep = e.dataset.sep !== 'false';
+e.textContent = format.num(+e.dataset.cu, dec, sep) + (e.dataset.suffix || '');
+});
+const cuEnter = (s, onlyStep = null) => s.querySelectorAll('[data-cu]').forEach(e => {
+const frag = e.closest('.frag[data-step]');
+if (onlyStep === null && frag) return;
+if (onlyStep !== null && (!frag || +frag.dataset.step !== onlyStep)) return;
+const to = +e.dataset.cu;
+const dec = +(e.dataset.dec || 0);
+const suf = e.dataset.suffix || '';
+const sep = e.dataset.sep !== 'false';
+e.textContent = format.num(0, dec, sep) + suf;
+const delay = onlyStep !== null ? 120 : (s.classList.contains('soft') ? 650 : 1250);
+later(() => countUp(e, to, dec, 1000, 0, suf), delay);
+});
+function getMaxStep(s) {
+const steps = [...s.querySelectorAll('.frag[data-step]')].map(e => +e.dataset.step || 0);
+return steps.length ? Math.max(...steps) : 0;
+}
+let cur = -1;
+let curStep = 0;
+let moving = false;
+const applyStep = (s, k, animate = true) => {
+curStep = k;
+s.dataset.krok = k;
+s.querySelectorAll('.frag[data-step]').forEach(f => f.classList.toggle('on', +f.dataset.step <= k));
+s.querySelectorAll('.clicks i').forEach((c, i) => c.classList.toggle('on', i < k));
+const ctrls = slideControllers.get(s) || [];
+if (animate && k > 0) {
+ctrls.forEach(c => c.onStep && c.onStep(k));
+cuEnter(s, k);
+}
+syncPresenter();
+};
+const activate = (n, dir, soft) => {
+const s = slides[n];
+s.classList.remove('enter');
+s.classList.toggle('soft', !!soft);
+void s.offsetWidth;
+s.classList.add('active', 'enter');
+const ctrls = slideControllers.get(s) || [];
+const maxSt = getMaxStep(s);
+if (dir < 0) {
+ctrls.forEach(c => c.final && c.final());
+applyStep(s, maxSt, false);
+cuFinal(s);
+} else {
+ctrls.forEach(c => c.enter && c.enter());
+applyStep(s, 0, false);
+cuEnter(s, null);
+}
+const spk = s.querySelector('aside.speaker');
+notes.innerHTML = `<b>${n + 1}. ${s.dataset.title || ''}</b>${spk ? '<br>' + spk.innerHTML : ''}`;
+notes.scrollTop = 0;
+prog.style.width = `${((n + 1) / slides.length) * 100}%`;
+cnt.textContent = `${n + 1} / ${slides.length}`;
+overview.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === n));
+try { history.replaceState(null, '', '#' + (n + 1)); } catch (_) {}
+syncPresenter();
+};
+const go = (n, dir = 1) => {
+n = Math.max(0, Math.min(slides.length - 1, n));
+if (n === cur || moving) return;
+clearAll();
+const prev = slides[cur];
+const first = cur < 0;
+cur = n;
+if (first || RM) {
+if (prev) prev.classList.remove('active', 'enter');
+activate(n, dir, false);
+return;
+}
+moving = true;
+const samePart = prev.dataset.part === slides[n].dataset.part;
+if (samePart) {
+prev.animate(
+[{ opacity: 1, transform: 'none', filter: 'none' }, { opacity: 0, transform: `translateX(${-dir * 28}px) scale(1.015)`, filter: 'blur(3px)' }],
+{ duration: 280, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+);
+setTimeout(() => {
+prev.getAnimations().forEach(a => a.cancel());
+prev.classList.remove('active', 'enter');
+activate(n, dir, true);
+}, 280);
+setTimeout(() => { moving = false; }, 380);
+return;
+}
+const P = parts[slides[n].dataset.part] || ['', slides[n].dataset.title || ''];
+wl.querySelector('.no').textContent = P[0];
+wl.querySelector('.tt').textContent = P[1];
+const X0 = dir > 0 ? -2800 : 1900;
+const X2 = dir > 0 ? 1900 : -2800;
+const XC = -400;
+const sk = ' skewX(-14deg)';
+wipe.animate(
+[
+{ transform: `translateX(${X0}px)${sk}`, offset: 0 },
+{ transform: `translateX(${XC}px)${sk}`, offset: 0.42, easing: 'linear' },
+{ transform: `translateX(${XC + dir * 60}px)${sk}`, offset: 0.6 },
+{ transform: `translateX(${X2}px)${sk}`, offset: 1 }
+],
+{ duration: 1200, easing: 'cubic-bezier(.7,0,.3,1)' }
+);
+wl.animate(
+[
+{ opacity: 0, transform: 'translate(-50%,-40%) skewX(14deg)' },
+{ opacity: 0, offset: 0.3 },
+{ opacity: 1, transform: 'translate(-50%,-50%) skewX(14deg)', offset: 0.45 },
+{ opacity: 1, offset: 0.58 },
+{ opacity: 0, transform: 'translate(-50%,-60%) skewX(14deg)', offset: 0.72 },
+{ opacity: 0 }
+],
+{ duration: 1200 }
+);
+prev.animate(
+[{ transform: 'none', filter: 'none' }, { transform: 'scale(1.05)', filter: 'blur(5px)' }],
+{ duration: 500, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+);
+setTimeout(() => {
+prev.getAnimations().forEach(a => a.cancel());
+prev.classList.remove('active', 'enter');
+activate(n, dir, false);
+}, 520);
+setTimeout(() => { moving = false; }, 1200);
+};
+const next = () => {
+if (moving) return;
+const s = slides[cur];
+const ctrls = slideControllers.get(s) || [];
+if (ctrls.some(c => c.busy && c.finishBusy && c.finishBusy())) return;
+const maxSt = getMaxStep(s);
+if (curStep < maxSt) {
+applyStep(s, curStep + 1, true);
+return;
+}
+go(cur + 1, 1);
+};
+const back = () => { if (!moving) go(cur - 1, -1); };
+const hideHint = () => hint.classList.add('off');
+setTimeout(hideHint, 6000);
+const toggleFullscreen = () => {
+const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+if (p && p.catch) p.catch(() => {});
+};
+const toggleOverview = force => {
+const open = force !== undefined ? force : !overview.classList.contains('open');
+overview.classList.toggle('open', open);
+};
+let presenterWin = null;
+function syncPresenter() {
+if (!presenterWin || presenterWin.closed || cur < 0) return;
+try {
+const d = presenterWin.document;
+const s = slides[cur];
+const nextS = slides[cur + 1];
+const maxSt = getMaxStep(s);
+const spk = s.querySelector('aside.speaker');
+const el = id => d.getElementById(id);
+if (!el('p-title')) return;
+el('p-pos').textContent = `Slajd ${cur + 1} / ${slides.length}` + (maxSt ? ` · krok ${curStep}/${maxSt}` : '');
+el('p-title').textContent = s.dataset.title || `Slajd ${cur + 1}`;
+el('p-crumb').textContent = s.dataset.crumb || '';
+el('p-notes').innerHTML = spk ? spk.innerHTML : '<p style="opacity:.6">Brak notatek mówcy na tym slajdzie.</p>';
+el('p-next').innerHTML = nextS
+? `<b>${cur + 2}. ${nextS.dataset.title || 'Następny slajd'}</b><span>${nextS.dataset.crumb || ''}</span>`
+: '<b>Koniec prezentacji</b><span>Ostatni slajd</span>';
+} catch (_) {}
+}
+function openPresenter() {
+try {
+if (presenterWin && !presenterWin.closed) { presenterWin.focus(); syncPresenter(); return; }
+const w = window.open('', 'uew-presenter', 'width=980,height=680');
+if (!w) return;
+presenterWin = w;
+global.__uewPresenterCmd = cmd => {
+if (cmd === 'next') next();
+else if (cmd === 'back') back();
+else if (cmd === 'reset') { clearAll(); activate(cur, 1, false); }
+};
+w.document.open();
+w.document.write(`<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Prezenter · ${document.title}</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Poppins","Helvetica Neue",Arial,sans-serif;background:#0d1440;color:#fff;height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:20px 24px;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:14px}
+.pos{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FAAF0F}
+h1{font-size:24px;font-weight:700;margin-top:4px}
+.crumb{font-size:13px;color:rgba(255,255,255,.68);margin-top:2px}
+.timer{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:10px 14px;border-radius:12px}
+.clock{font-size:28px;font-weight:700;min-width:86px;text-align:center}
+.now{font-size:12px;color:rgba(255,255,255,.65);margin-right:6px}
+.mid{display:grid;grid-template-columns:1.55fr .85fr;gap:18px;min-height:0}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;overflow:auto}
+.card h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FAAF0F;margin-bottom:10px}
+#p-notes{font-size:18px;line-height:1.55;color:#f3f5fc}
+#p-notes p{margin-top:8px}
+#p-notes b{color:#FAAF0F}
+#p-next b{display:block;font-size:18px;margin-bottom:6px}
+#p-next span{font-size:13px;color:rgba(255,255,255,.7)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btns{display:flex;gap:8px}
+button{font:600 13px/1 inherit;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 14px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.22)}
+button.pri{background:#FAAF0F;color:#192878;border-color:#FAAF0F;font-weight:700}
+</style></head><body>
+<div class="top">
+<div><div class="pos" id="p-pos"></div><h1 id="p-title"></h1><div class="crumb" id="p-crumb"></div></div>
+<div class="timer"><span class="now" id="p-now"></span><span class="clock" id="p-clock">00:00</span><button id="t-toggle">Pauza</button><button id="t-reset">Reset</button></div>
+</div>
+<div class="mid">
+<div class="card"><h2>Notatki mówcy</h2><div id="p-notes"></div></div>
+<div class="card"><h2>Następny slajd</h2><div id="p-next"></div></div>
+</div>
+<div class="bar">
+<div style="font-size:12px;color:rgba(255,255,255,.6)">Skróty działają też w tym oknie: → / Spacja dalej · ← wstecz · R powtórz</div>
+<div class="btns"><button id="b-back">← Wstecz</button><button id="b-reset">Powtórz (R)</button><button class="pri" id="b-next">Dalej / krok →</button></div>
+</div>
+<script>
+let sec=0,run=true;
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{if(run)sec++;document.getElementById('p-clock').textContent=pad(Math.floor(sec/60))+':'+pad(sec%60);const d=new Date();document.getElementById('p-now').textContent=pad(d.getHours())+':'+pad(d.getMinutes());};
+tick();setInterval(tick,1000);
+document.getElementById('t-toggle').onclick=e=>{run=!run;e.target.textContent=run?'Pauza':'Start';};
+document.getElementById('t-reset').onclick=()=>{sec=0;document.getElementById('p-clock').textContent='00:00';};
+const cmd=c=>{try{window.opener&&window.opener.__uewPresenterCmd&&window.opener.__uewPresenterCmd(c);}catch(_){}};
+document.getElementById('b-next').onclick=()=>cmd('next');
+document.getElementById('b-back').onclick=()=>cmd('back');
+document.getElementById('b-reset').onclick=()=>cmd('reset');
+addEventListener('keydown',e=>{
+if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();cmd('next');}
+else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();cmd('back');}
+else if(e.key.toLowerCase()==='r'){e.preventDefault();cmd('reset');}
+});
+<\/script></body></html>`);
+w.document.close();
+syncPresenter();
+} catch (_) {}
+}
+dock.addEventListener('click', e => {
+const btn = e.target.closest('button[data-act]');
+if (!btn) return;
+const act = btn.dataset.act;
+if (act === 'back') back();
+else if (act === 'next') next();
+else if (act === 'overview') toggleOverview();
+else if (act === 'notes') notes.classList.toggle('show');
+else if (act === 'presenter') openPresenter();
+else if (act === 'print') window.print();
+else if (act === 'fs') toggleFullscreen();
+});
+document.getElementById('uew-ov-close').addEventListener('click', () => toggleOverview(false));
+overview.addEventListener('click', e => {
+const btn = e.target.closest('.ov-item[data-go]');
+if (btn) {
+const target = +btn.dataset.go;
+toggleOverview(false);
+go(target, target >= cur ? 1 : -1);
+} else if (e.target === overview) {
+toggleOverview(false);
+}
+});
+addEventListener('keydown', e => {
+if (e.metaKey || e.ctrlKey || e.altKey) return;
+hideHint();
+if (e.key === 'Escape' && overview.classList.contains('open')) { e.preventDefault(); toggleOverview(false); return; }
+if (e.key.toLowerCase() === 'g') { e.preventDefault(); toggleOverview(); return; }
+if (overview.classList.contains('open')) return;
+if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back(); }
+else if (e.key === 'Home') { e.preventDefault(); go(0, -1); }
+else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1, 1); }
+else if (e.key.toLowerCase() === 'r') {
+e.preventDefault();
+clearAll();
+activate(cur, 1, false);
+} else if (e.key.toLowerCase() === 'n') {
+e.preventDefault();
+notes.classList.toggle('show');
+} else if (e.key.toLowerCase() === 'p') {
+e.preventDefault();
+openPresenter();
+} else if (e.key.toLowerCase() === 'f') {
+e.preventDefault();
+toggleFullscreen();
+}
+});
+let touchStart = null;
+let lastTouchNav = 0;
+addEventListener('touchstart', e => {
+if (e.touches.length !== 1 || e.target.closest('.notes, .dock, .overview')) return;
+const t = e.touches[0];
+touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+}, { passive: true });
+addEventListener('touchend', e => {
+if (!touchStart || !e.changedTouches.length) return;
+const t = e.changedTouches[0];
+const dx = t.clientX - touchStart.x;
+const dy = t.clientY - touchStart.y;
+const dt = Date.now() - touchStart.time;
+touchStart = null;
+if (dt < 700 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+lastTouchNav = Date.now();
+hideHint();
+dx < 0 ? next() : back();
+}
+}, { passive: true });
+addEventListener('click', e => {
+if (Date.now() - lastTouchNav < 350) return;
+if (e.target.closest('.notes, .dock, .overview, a, button')) return;
+e.clientX > innerWidth * 0.3 ? next() : back();
+});
+addEventListener('hashchange', () => {
+const n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+if (n !== cur) go(n, n > cur ? 1 : -1);
+});
+addEventListener('beforeprint', () => {
+clearAll();
+slides.forEach(s => {
+(slideControllers.get(s) || []).forEach(c => c.final && c.final());
+applyStep(s, getMaxStep(s), false);
+cuFinal(s);
+});
+});
+addEventListener('afterprint', () => {
+if (cur >= 0) applyStep(slides[cur], curStep, false);
+fit();
+});
+const startIdx = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+go(startIdx, 1);
+}
+global.UEWSlides = { init, lineChart, barChart, format, countUp, tween, later };
+})(window);
+</script>
+<script>
+/* === UEW:DATA:START === */
+/* ==================== JEDNO ŹRÓDŁO DANYCH (DATA) ==================== */
+const DATA = {
+  total: 1240,
+  weeks:  ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+  before: [32, 36, 40, 34, 38, 48],   // średnia dokładnie 38 h
+  after:  [14, 11, 9, 8, 7, 6],
+  categories: [
+    { name: 'Terminy i\u00A0sesja',          problem: 'Powtarzalne pytania o\u00A0terminy', count: 670, auto: 85, desc: 'Studenci wielokrotnie pytają o\u00A0te same daty sesji, wpisów i\u00A0rekrutacji.' },
+    { name: 'Wnioski i\u00A0zaświadczenia',  problem: 'Brak jednolitego źródła',          count: 347, auto: 60, desc: 'Wzory formularzy i\u00A0instrukcje są rozproszone w\u00A0kilku miejscach.' },
+    { name: 'Sprawy indywidualne',           problem: 'Kolejki przed sesją',              count: 223, auto: 10, desc: 'Złożone sprawy wymagają decyzji pracownika — kumulują się przed sesją.' }
+  ]
+};
+
+const F = UEWSlides.format;
+
+/* Slajd 2: karty problemu z DATA */
+document.getElementById('problem-cards').innerHTML = DATA.categories.map((c, i) => {
+  const share = Math.round((c.count / DATA.total) * 100);
+  return `<div class="box" data-a style="--d:${i + 1}">
+    <span class="num">0${i + 1} · ${c.name.toUpperCase()}</span>
+    <div class="big"><span data-cu="${share}" data-suffix="%">${share}%</span></div>
+    <h3>${c.problem}</h3>
+    <p>${c.desc}</p>
+    <div class="meta-foot">
+      <div class="meter"><i style="width:${share}%"></i></div>
+      <b>${F.int(c.count)}</b> z&nbsp;${F.int(DATA.total)} spraw w&nbsp;semestrze
+    </div>
+  </div>`;
+}).join('');
+
+/* Slajd 4: tabela kategorii z DATA */
+const autoTotal = DATA.categories.reduce((s, c) => s + (c.count * c.auto) / 100, 0);
+document.getElementById('cat-rows').innerHTML = DATA.categories.map((c, i) => {
+  const share = Math.round((c.count / DATA.total) * 100);
+  const pillCls = c.auto >= 80 ? 'high' : c.auto >= 50 ? 'mid' : '';
+  return `<tr data-a style="--d:${i + 1}">
+    <td>${c.name}</td>
+    <td class="n">${F.int(c.count)}</td>
+    <td class="n"><span class="spbar"><span class="track"><i style="width:${share}%"></i></span>${share}%</span></td>
+    <td class="n"><span class="pill ${pillCls}">${c.auto}%</span></td>
+    <td class="n">ok. ${F.int((c.count * c.auto) / 100)}</td>
+  </tr>`;
+}).join('') + `<tr class="tot" data-a style="--d:5">
+  <td>Razem</td>
+  <td class="n">${F.int(DATA.total)}</td>
+  <td class="n">100%</td>
+  <td class="n">${F.pct((autoTotal / DATA.total) * 100, 1)}*</td>
+  <td class="n">ok. ${F.int(autoTotal)}</td>
+</tr>`;
+
+/* Slajd 3: wykres liniowy SVG z DATA */
+UEWSlides.lineChart('response-chart', {
+  labels: DATA.weeks,
+  refSeries: DATA.before,
+  mainSeries: DATA.after,
+  yMax: 60,
+  yStep: 10,
+  unit: '\u00A0h',
+  mainStep: 1,
+  highlightIndex: 5,
+  highlightStep: 2,
+  highlightBadge: '−87,5%',
+  highlightBandLabel: 'szczyt T6',
+  ariaLabel: 'Czas odpowiedzi dziekanatu w tygodniach T1–T6 przed i po zmianie'
+});
+
+/* Start silnika prezentacji (domyślny styl uniwersalny; opcja theme: 'chat' dla projektów AI) */
+UEWSlides.init({
+  brand: 'UEW · Wzorzec',
+  parts: {
+    '0': ['Start', 'Analityka czasu reakcji dziekanatu'],
+    '1': ['01', 'Problem i dane (T1–T6)'],
+    '2': ['02', 'Rozwiązanie i plan wdrożenia']
+  }
+});
+/* === UEW:DATA:END === */
+</script>
+</body>
+</html>

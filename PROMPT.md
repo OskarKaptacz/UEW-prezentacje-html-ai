@@ -4,15 +4,15 @@ Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 
 ---
 
-## Wariant 0 (NAJLEPSZY dla uczelnianego Microsoft 365 Copilot / ChatGPT): załącz jeden plik `index.html`
+## Wariant 0 (NAJLEPSZY dla uczelnianego Microsoft 365 Copilot / ChatGPT / Claude): załącz jeden plik `szablon-uew-ai.html`
 
-> **Ważne (sprawdzone w teście):** uczelniany **Microsoft 365 Copilot** (`copilot.cloud.microsoft`) nie potrafi pobrać plików z linku na GitHubie (dostaje błąd `403`). **Zamiast wklejać link, pobierz plik [`index.html`](index.html) na dysk i załącz go przez spinacz!** Copilot użyje Code Interpretera i pokaże gotowe slajdy w podglądzie na żywo.
+> **Ważne (sprawdzone w teście):** uczelniany **Microsoft 365 Copilot** (`copilot.cloud.microsoft`) nie potrafi pobrać plików z linku na GitHubie (dostaje błąd `403`). **Zamiast wklejać link, pobierz neutralny plik [`szablon-uew-ai.html`](szablon-uew-ai.html) na dysk (ze [strony startowej](https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/)) i załącz go przez spinacz!** Ma on już w komentarzu na górze pełną dokumentację i snippety 14 komponentów v3 oraz zero mylącej treści przykładowej.
 
-1. Pobierz plik [`index.html`](index.html) (albo całe repo przez **Code → Download ZIP**).
-2. Załącz `index.html` przez spinacz w Microsoft 365 Copilot / ChatGPT / Claude i wklej ten prompt:
+1. Pobierz plik [`szablon-uew-ai.html`](szablon-uew-ai.html) (albo całe repo przez **Code → Download ZIP**).
+2. Załącz `szablon-uew-ai.html` przez spinacz w Microsoft 365 Copilot / ChatGPT / Claude i wklej ten prompt:
 
 ```text
-Użyj załączonego pliku index.html jako dokładnego szablonu.
+Użyj załączonego pliku szablon-uew-ai.html jako dokładnego szablonu (przeczytaj dokumentację i ściągawkę 14 komponentów v3 w komentarzu na górze pliku).
 KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
 
 ZASADY:
@@ -41,12 +41,12 @@ Masz gotowy wykład albo prezentację w **PDF** lub **PowerPoint (PPTX)** na sta
 > **Uczciwa wskazówka o limicie stron:** w przeglądarkowym **Microsoft 365 Copilot** najlepiej wrzucać prezentacje po **5–12 slajdów naraz** (jeden wykład lub rozdział). Jeśli masz cały semestr w jednym pliku (np. 80–170 slajdów), poproś w prompcie o konkretny zakres stron (np. *„przerób tylko slajdy 1–12”*) albo podziel PDF na wykłady.
 
 1. Załącz w Microsoft 365 Copilot / ChatGPT / Claude **dwa pliki przez spinacz**:
-   - nasz wzorzec [`index.html`](index.html),
+   - nasz neutralny szablon [`szablon-uew-ai.html`](szablon-uew-ai.html),
    - swoją starą prezentację (`.pdf` lub `.pptx`).
 2. Wklej ten prompt:
 
 ```text
-Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając załączonego pliku index.html jako dokładnego szablonu.
+Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając załączonego pliku szablon-uew-ai.html jako dokładnego szablonu (przeczytaj dokumentację i snippety 14 komponentów v3 w komentarzu na górze pliku).
 
 KRYTYCZNA ZASADA TECHNICZNA:
 NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.

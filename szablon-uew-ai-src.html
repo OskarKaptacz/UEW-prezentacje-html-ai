@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pl">
+<!--
+================================================================================
+DOKUMENTACJA SZABLONU UEW-SLIDES v3.1 (dla edytora i asystentów AI)
+================================================================================
+Ten plik to neutralny, samowystarczalny szablon prezentacji HTML w stylu UEW.
+Stała scena: 1600x900 px (skalowana automatycznie), notatki mówcy (N), spis
+slajdów (G), okno prezentera na drugi ekran (P), obsługa swipe oraz eksport PDF
+(Cmd/Ctrl + P -> 1600x900 w stanie końcowym).
+
+1. JAK MODYFIKOWAĆ TEN PLIK (KRYTYCZNA ZASADA):
+   - NIE zmieniaj, NIE skracaj i NIE przepisuj sekcji <style> ani pierwszego
+     bloku <script> (silnik UEWSlides). Skopiuj je w 100% bez zmian (np. w
+     Pythonie przez podział po znacznikach poniżej).
+   - Podmień WYŁĄCZNIE:
+     a) <title>...</title>
+     b) zawartość między znacznikami:
+        UEW:SLIDES:START  ...  UEW:SLIDES:END
+     c) zawartość między znacznikami:
+        UEW:DATA:START    ...  UEW:DATA:END
+
+2. ZASADY MERYTORYCZNE I WIZUALNE:
+   - Jedna główna myśl na slajd (max ok. 60% zapełnienia, bez ścian tekstu).
+   - Wszystkie liczby zapisz raz w obiekcie DATA w JS i generuj z nich wykresy
+     oraz tabele. Nie wymyślaj brakujących liczb — oznacz je [DO UZUPEŁNIENIA].
+   - Polskie przecinki dziesiętne (np. 3,6 h), spacje niełamliwe (&nbsp;).
+   - Na każdym slajdzie dodaj <aside class="speaker"> z czasem (np. ok. 35 s)
+     i znacznikami kroków [klik 1], [klik 2].
+   - Atrybuty <section class="slide">: data-title, data-part (zmiana numeru
+     odpala przejście wipe), data-crumb, data-cue (naturalny podpis dla sali —
+     bez meta-komentarzy o szablonie), data-src.
+   - Nie duplikuj atrybutu style="..." na tym samym elemencie HTML.
+   - Nie używaj koloru #FAAF0F jako tekstu na białym tle (używaj var(--accent-ink)
+     lub var(--brand)).
+
+3. TRYB ODŚWIEŻACZA (GDY ZAŁĄCZONO STARY PDF / PPTX):
+   - Zachowaj 100% faktów, definicji, liczb, nazwisk, wzorów i kodu ze źródła.
+   - Poprawione oczywiste literówki ze źródła wypisz w podsumowaniu odpowiedzi.
+   - Proste diagramy blokowe/sieciowe przerysuj jako czyste inline SVG wewnątrz
+     .media-split (opcjonalnie z krokami .frag data-step="1").
+   - Dla zdjęć i złożonych zrzutów wstaw .media-placeholder z numerem slajdu.
+
+4. ŚCIĄGAWKA GOTOWYCH KOMPONENTÓW v3 (ZERO WŁASNEGO CSS):
+   - Okładka jasna / ciemna:
+     <section class="slide cover dark" data-title="..." data-part="0" ...>
+       <div class="title-wrap"><div class="kicker" data-a style="--d:0">...</div><h1 data-a style="--d:1">Tytuł <em>akcent</em></h1><p data-a style="--d:2">Opis</p></div>
+       <div class="cover-card" data-a style="--d:4"><span class="k">Plan</span><ul><li><b>01</b><span>Punkt</span></li></ul></div>
+       <div class="cover-kpis"><div class="stat" data-a style="--d:3"><span class="k">Etykieta</span><div class="v">12</div><p>opis</p></div><div class="stat hl" data-a style="--d:4">...</div></div>
+     </section>
+   - Przekładnik rozdziału (ciemny granat):
+     <section class="slide section" data-title="..." data-part="2" ...><div class="section-body"><span class="sec-no" data-a style="--d:0">Część 02</span><h2 data-words>Tytuł <em>akcent</em></h2><p data-a style="--d:2">Opis</p></div></section>
+   - Plan wykładu (.agenda):
+     <ol class="agenda one"><li class="done"><span class="idx">01</span>Zrobione</li><li class="now"><span class="idx">02</span>Teraz</li><li><span class="idx">03</span>Dalej</li></ol>
+   - Procedura krok po kroku (.steps):
+     <ol class="steps"><li><b>Krok</b><span>Opis</span></li><li class="frag" data-step="1"><b>Kolejny</b><span>Na klik</span></li></ol>
+   - Karty 2/3/4 kolumny + pasek wniosku:
+     <div class="row r3"><div class="box" data-a style="--d:1"><span class="num">01</span><div class="big">42%</div><h3>Nagłówek</h3><p>Opis</p></div></div>
+     <div class="band" data-a style="--d:4"><span class="k">Wniosek</span><p>Kluczowa <b>teza</b></p></div>
+   - Definicja i cytat:
+     <div class="def-box" data-a style="--d:1"><span class="k">Definicja</span><div class="term">Pojęcie</div><p>Treść</p></div>
+     <blockquote class="quote" data-a style="--d:2"><p>Cytat</p><div class="cite">Autor, rok</div></blockquote>
+   - Porównanie A vs B (.vs):
+     <div class="vs"><div class="vs-col brand" data-a style="--d:1"><span class="k">A</span><h3>Podejście A</h3><ul><li><b>Cecha</b> — opis</li></ul><div class="vs-foot">Stopka</div></div><div class="vs-col hl" data-a style="--d:2">...</div></div>
+   - Macierz 2x2 / SWOT (.matrix2x2):
+     <div class="matrix2x2"><div class="mcell c-green" data-a style="--d:1"><span class="k">S</span><h3>Mocne</h3><ul><li>...</li></ul></div><div class="mcell c-accent">...</div><div class="mcell c-brand">...</div><div class="mcell c-violet">...</div></div>
+   - Wzór i blok kodu (.formula, .code-box):
+     <div class="formula" data-a style="--d:1"><span class="k">Wzór</span><div class="eq">ROI = <span class="frac"><span class="num">EBIT</span><span class="den">Kapitał</span></span> × 100%</div><div class="vars"><span><b>EBIT</b> — opis</span></div></div>
+     <div class="code-box" data-a style="--d:2"><span class="k">SQL</span><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> tabela;</pre></div>
+   - Tabela (zwykła lub gęsta .compact):
+     <table class="ptbl compact"><thead><tr><th>Kryterium</th><th class="n">Wartość</th></tr></thead><tbody><tr><td>Wiersz</td><td class="n">100</td></tr><tr class="tot"><td>Razem</td><td class="n">100</td></tr></tbody></table>
+   - Media / schemat SVG + opis (.media-split, .media-full, .media-placeholder):
+     <div class="media-split"><div class="media-frame"><svg viewBox="0 0 820 520">...</svg></div><div class="kpis"><div class="box">...</div></div></div>
+     <div class="media-placeholder"><b>Miejsce na grafikę ze slajdu X</b><span>Podmień na plik PNG/SVG</span></div>
+   - Fakty, oś czasu, uwaga, bibliografia:
+     <div class="facts"><div class="fact"><span class="k">01</span><b>Fakt</b></div></div>
+     <div class="timeline" data-a style="grid-template-columns:1fr 1fr;--d:0"><div class="ph a">Etap 1 <span>T1–T2</span></div><div class="ph b">Etap 2 <span>T3–T4</span></div></div>
+     <div class="notice"><b>Uwaga:</b> treść</div>
+     <ol class="bib"><li>Autor (rok), <i>Tytuł</i>.</li></ol>
+   - Wykres liniowy SVG:
+     UEWSlides.lineChart('id', { labels:[], refSeries:[], mainSeries:[], yMax:100, yStep:20, unit:'\u00A0h', mainStep:1, highlightIndex:0, highlightStep:2, highlightBadge:'+20%', highlightBandLabel:'szczyt', ariaLabel:'...' });
+   - Wykres słupkowy SVG:
+     UEWSlides.barChart('id', { labels:[], values:[], yMax:100, yStep:20, unit:'%', highlightIndex:0, targetValue:80, targetLabel:'cel 80%', ariaLabel:'...' });
+================================================================================
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Tytuł prezentacji] — UEW HTML</title>
+<link rel="stylesheet" href="engine/uew-slides.css">
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+<!-- === UEW:SLIDES:START === -->
+
+<!-- ===================== 1. OKŁADKA ===================== -->
+<section class="slide cover dark" data-title="Okładka" data-part="0" data-crumb="[Przedmiot / kontekst]" data-cue="→ dalej / krok · ← wstecz · G spis · P prezenter · N notatki · Cmd/Ctrl+P PDF" data-src="[Autor · Data]">
+  <div class="title-wrap">
+    <div class="kicker" data-a style="--d:0">[Przedmiot · Semestr / Wydarzenie]</div>
+    <h1 data-a style="--d:1">[Tytuł główny<br><em>prezentacji</em>]</h1>
+    <p data-a style="--d:2">[Jednozdaniowe wprowadzenie określające cel wystąpienia lub wykładu.]</p>
+  </div>
+  <div class="cover-card" data-a style="--d:4">
+    <span class="k">Plan wystąpienia</span>
+    <ul>
+      <li><b>01</b><span>[Część pierwsza — kontekst i definicje]</span></li>
+      <li><b>02</b><span>[Część druga — analiza, dane lub przykład]</span></li>
+      <li><b>03</b><span>[Część trzecia — wnioski i rekomendacje]</span></li>
+    </ul>
+  </div>
+  <div class="cover-kpis">
+    <div class="stat" data-a style="--d:3"><span class="k">[Metryka 1]</span><div class="v">[DO UZUPEŁNIENIA]</div><p>[krótki opis liczby]</p></div>
+    <div class="stat" data-a style="--d:4"><span class="k">[Metryka 2]</span><div class="v">[DO UZUPEŁNIENIA]</div><p>[krótki opis liczby]</p></div>
+    <div class="stat hl" data-a style="--d:5"><span class="k">[Kluczowy cel]</span><div class="v">[DO UZUPEŁNIENIA]</div><p>[najważniejszy rezultat]</p></div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 25 s
+    <p>Neutralny szkielet okładki. Po załączeniu tego pliku w AI podmień wszystkie placeholdery w nawiasach kwadratowych treścią z notatek lub źródłowego PDF/PPTX.</p>
+  </aside>
+</section>
+
+<!-- ===================== 2. PRZEKŁADNIK ROZDZIAŁU ===================== -->
+<section class="slide section" data-title="Część 01" data-part="1" data-crumb="Część 01 · Wprowadzenie" data-cue="[Krótki podpis rozdziału]" data-src="[Przedmiot]">
+  <div class="section-body">
+    <span class="sec-no" data-a style="--d:0">Część 01</span>
+    <h2 data-words>[Tytuł pierwszego <em>rozdziału</em>]</h2>
+    <p data-a style="--d:2">[Jedno zdanie wprowadzające do omawianego bloku tematycznego.]</p>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 15 s
+    <p>Przekładnik oddzielający rozdziały — zmiana atrybutu <code>data-part</code> automatycznie uruchamia przejście <i>wipe</i>.</p>
+  </aside>
+</section>
+
+<!-- ===================== 3. SLAJD TREŚCIOWY (KARTY + WNIOSEK) ===================== -->
+<section class="slide" data-title="Kluczowe zagadnienia" data-part="1" data-crumb="01 · Zagadnienia główne" data-cue="[Naturalny podpis pod slajdem]" data-src="[Źródło danych]">
+  <h2 data-words>[Główna teza slajdu z&nbsp;<em>wyróżnieniem</em>]</h2>
+  <div class="content">
+    <div class="row r3" style="flex:1">
+      <div class="box" data-a style="--d:1">
+        <span class="num">01 · [KATEGORIA]</span>
+        <h3>[Punkt pierwszy]</h3>
+        <p>[Krótki, zwięzły opis — 1 do 2 zdań bez ściany tekstu.]</p>
+      </div>
+      <div class="box" data-a style="--d:2">
+        <span class="num">02 · [KATEGORIA]</span>
+        <h3>[Punkt drugi]</h3>
+        <p>[Krótki, zwięzły opis — 1 do 2 zdań bez ściany tekstu.]</p>
+      </div>
+      <div class="box" data-a style="--d:3">
+        <span class="num">03 · [KATEGORIA]</span>
+        <h3>[Punkt trzeci]</h3>
+        <p>[Krótki, zwięzły opis — 1 do 2 zdań bez ściany tekstu.]</p>
+      </div>
+    </div>
+    <div class="band" data-a style="--d:4">
+      <span class="k">Kluczowy wniosek</span>
+      <p>[Jedno zdanie podsumowujące najważniejszą myśl z&nbsp;powyższych trzech kart.]</p>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 40 s
+    <p>Przykładowy układ 3 kart z granatowym paskiem wniosku. Pełna lista 14 komponentów v3 (tabele, porównania .vs, macierz 2×2, wzory, kod, wykresy SVG) znajduje się w komentarzu na górze pliku.</p>
+  </aside>
+</section>
+
+<!-- ===================== 4. PODSUMOWANIE ===================== -->
+<section class="slide" data-title="Podsumowanie" data-part="2" data-crumb="Podsumowanie i pytania" data-cue="Dziękujemy za uwagę · czas na pytania" data-src="[Autor · Przedmiot]">
+  <h2 data-words>Podsumowanie i&nbsp;<em>kluczowe</em> wnioski</h2>
+  <div class="content">
+    <div class="def-box" data-a style="--d:1">
+      <span class="k">Główna myśl</span>
+      <div class="term">[Najważniejszy wniosek z całej prezentacji]</div>
+      <p>[Jednozdaniowe rozwinięcie lub rekomendacja działania.]</p>
+    </div>
+    <div class="facts" data-a style="--d:3">
+      <div class="fact"><span class="k">Wniosek 01</span><b>[Pierwsza zapamiętywalna teza]</b></div>
+      <div class="fact"><span class="k">Wniosek 02</span><b>[Druga zapamiętywalna teza]</b></div>
+      <div class="fact"><span class="k">Wniosek 03</span><b>[Trzecia zapamiętywalna teza]</b></div>
+      <div class="fact"><span class="k">Następny krok</span><b>[Konkretna akcja / pytanie do sali]</b></div>
+    </div>
+  </div>
+  <aside class="speaker"><b>Prelegent</b> · ok. 30 s
+    <p>Zakończenie wystąpienia i zaproszenie do pytań. Plan B na salę: naciśnij <b>Cmd/Ctrl + P</b>, aby zapisać gotowy PDF 1600×900.</p>
+  </aside>
+</section>
+
+<!-- === UEW:SLIDES:END === -->
+</div></div>
+
+<script src="engine/uew-slides.js"></script>
+<script>
+/* === UEW:DATA:START === */
+/* Jedno źródło danych — wszystkie liczby do wykresów i tabel trzymaj w tym obiekcie */
+const DATA = {
+  // Przykład dla UEWSlides.lineChart / UEWSlides.barChart:
+  // labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+  // values: [12, 18, 24, 31]
+};
+
+UEWSlides.init({
+  brand: '[Nazwa przedmiotu / zespołu]',
+  parts: {
+    '0': ['Start', '[Tytuł prezentacji]'],
+    '1': ['01', '[Nazwa części 1]'],
+    '2': ['02', 'Podsumowanie']
+  }
+});
+/* === UEW:DATA:END === */
+</script>
+</body>
+</html>

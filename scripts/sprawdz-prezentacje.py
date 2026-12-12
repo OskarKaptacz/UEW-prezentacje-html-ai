@@ -139,7 +139,8 @@ def count_pdf_pages(pdf_path: Path) -> int:
 
 
 def static_checks(html_path: Path) -> tuple[list[str], list[str], dict]:
-    text = html_path.read_text(encoding="utf-8")
+    raw_text = html_path.read_text(encoding="utf-8")
+    text = re.sub(r"<!--.*?-->", "", raw_text, flags=re.S)
     fails: list[str] = []
     warns: list[str] = []
 
@@ -191,7 +192,7 @@ def static_checks(html_path: Path) -> tuple[list[str], list[str], dict]:
         "todos": len(todos),
         "standalone": len(ext_engine) == 0,
         "size_kb": round(html_path.stat().st_size / 1024, 1),
-        "lines": len(text.splitlines()),
+        "lines": len(raw_text.splitlines()),
         "js_checked": js_checked,
     }
     return fails, warns, meta

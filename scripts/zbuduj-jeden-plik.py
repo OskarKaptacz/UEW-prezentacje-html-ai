@@ -2,8 +2,8 @@
 """Skleja lekki plik prezentacji (korzystający z engine/) w jeden samowystarczalny plik HTML.
 
 Użycie:
-  python3 scripts/zbuduj-jeden-plik.py                            # szablon.html -> index.html
-  python3 scripts/zbuduj-jeden-plik.py moja.html out.html
+  python3 scripts/zbuduj-jeden-plik.py                            # szablon-uew-ai-src.html -> szablon-uew-ai.html
+  python3 scripts/zbuduj-jeden-plik.py szablon.html demo.html
   python3 scripts/zbuduj-jeden-plik.py moja.html out.html --embed-fonts
   python3 scripts/zbuduj-jeden-plik.py moja.html out.html --no-minify
 """
@@ -185,8 +185,8 @@ def bundle(src_path: Path, out_path: Path, *, minify: bool = True, embed_fonts: 
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Skleja prezentację HTML z silnikiem UEW w jeden plik.")
-    p.add_argument("src", nargs="?", default=str(ROOT / "szablon.html"), help="Plik źródłowy HTML")
-    p.add_argument("out", nargs="?", default=str(ROOT / "index.html"), help="Plik wyjściowy HTML")
+    p.add_argument("src", nargs="?", default=str(ROOT / "szablon-uew-ai-src.html"), help="Plik źródłowy HTML")
+    p.add_argument("out", nargs="?", default=str(ROOT / "szablon-uew-ai.html"), help="Plik wyjściowy HTML")
     p.add_argument("--embed-fonts", action="store_true", help="Wbuduj font Poppins WOFF2 jako base64 (100% offline)")
     p.add_argument("--no-minify", action="store_true", help="Nie minifikuj CSS/JS silnika")
     args = p.parse_args()

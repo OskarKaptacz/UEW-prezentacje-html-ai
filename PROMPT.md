@@ -7,16 +7,16 @@ Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 ## Wariant 0 (NAJLEPSZY dla wykładowcy i Microsoft Copilot): z gotowym silnikiem z tego repo
 
 1. Kliknij na GitHubie **Code → Download ZIP** i rozpakuj folder na komputerze.
-2. Załącz w czacie (Microsoft Copilot / ChatGPT / Claude / Gemini) plik [`index.html`](index.html) i wyślij ten prompt:
+2. Załącz w czacie (Microsoft Copilot / ChatGPT / Claude / Gemini) lekki plik [`szablon.html`](szablon.html) i wyślij ten prompt:
 
 ```text
-Przygotuj nową prezentację, modyfikując wyłącznie załączony plik index.html (NIE przepisuj i NIE zmieniaj odwołań do engine/uew-slides.css ani engine/uew-slides.js — silnik animacji i wyglądu jest już gotowy).
+Przygotuj nową prezentację, modyfikując wyłącznie załączony plik szablon.html (NIE przepisuj i NIE zmieniaj odwołań do engine/uew-slides.css ani engine/uew-slides.js — silnik animacji i wyglądu jest już gotowy).
 
 ZASADY:
-- Używaj wyłącznie gotowych klas z index.html (.cover, .title-wrap, .bubbles, .cover-kpis, .row.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .ptbl, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...) i UEWSlides.init(...).
+- Używaj wyłącznie gotowych klas z szablon.html (.cover, .title-wrap, .bubbles, .cover-kpis, .row.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .ptbl, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...) i UEWSlides.init(...).
 - Wszystkie liczby zapisz raz w stałej DATA w <script> i generuj z nich karty/tabele/wykres. Nie zmyślaj liczb — brakujące oznacz [DO UZUPEŁNIENIA].
 - Na każdym slajdzie dodaj krótkie notatki mówcy w <aside class="speaker"> z szacowanym czasem i krokami [klik 1], [klik 2].
-- Zwróć pełny kod gotowego pliku index.html (bez skracania).
+- Zwróć pełny kod gotowego pliku szablon.html (bez skracania).
 
 MÓJ TEMAT I MATERIAŁY:
 - Temat: [WPISZ TEMAT]
@@ -25,7 +25,7 @@ MÓJ TEMAT I MATERIAŁY:
 [WKLEJ SWOJE NOTATKI, PUNKTY, LICZBY]
 ```
 
-3. Podmień zawartość `index.html` w rozpakowanym folderze i otwórz go dwuklikiem w przeglądarce.
+3. Podmień zawartość `szablon.html` w rozpakowanym folderze i otwórz go dwuklikiem w przeglądarce (a jeśli chcesz wysłać komuś **jeden samowystarczalny plik**, uruchom `python3 scripts/zbuduj-jeden-plik.py szablon.html prezentacja.html`).
 4. *(Opcjonalnie)* Chcesz oficjalne logo i wzór UEW? Pobierz `UEW.zip` z https://uew.pl/materialy-do-pobrania/ i wrzuć pliki jako `assets/uew-logo.svg` oraz `assets/uew-pattern.svg` — silnik wykryje je automatycznie.
 
 ---

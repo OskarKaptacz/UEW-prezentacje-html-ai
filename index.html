@@ -4,7 +4,901 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analityka czasu reakcji dziekanatu — wzorzec UEW HTML</title>
-<link rel="stylesheet" href="engine/uew-slides.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+/* ============================================================================
+   UEW-prezentacje-html-ai — Silnik wizualny i animacji (v2)
+   Licencja: MIT | Paleta i typografia zgodna z publiczną Księgą znaku UEW (01.2024).
+   Font Poppins: SIL Open Font License (assets/fonts/OFL.txt).
+   Logo uczelni NIE jest dołączane do repo i NIGDY nie jest animowane.
+   ============================================================================ */
+
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Barwy podstawowe UEW */
+  --brand: #192878;
+  --brand-2: #24379a;
+  --accent: #FAAF0F;
+  --accent-soft: #fef0cf;
+  --accent-ink: #b47a00;
+
+  /* Barwy neutralne */
+  --paper: #ffffff;
+  --card: #ffffff;
+  --ink: #323232;
+  --muted: #62666f;
+  --rule: #e2e3e8;
+
+  /* Barwy pomocnicze z palety UEW */
+  --sky: #AFE1FA;
+  --green: #73BE78;
+  --green-ink: #1d4a22;
+  --green-soft: #e3f3e4;
+  --violet: #643C82;
+  --violet-soft: #ece4f3;
+  --gray: #B4B4B4;
+  --gray-soft: #f0f0f2;
+
+  /* Typografia i ruch */
+  --f-display: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* Wzór tła — silnik automatycznie podmieni na ../assets/uew-pattern.svg jeśli istnieje lokalnie */
+  --bg-pattern: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20860%20900%22%20fill%3D%22none%22%3E%0A%20%20%3C%21--%20Neutralny%2C%20otwarty%20wz%C3%B3r%20geometryczny%20%28MIT%29%20dla%20UEW-prezentacje-html-ai.%0A%20%20%20%20%20%20%20Nie%20jest%20oficjalnym%20wzorem%20UEW%20%E2%80%94%20oficjalny%20wz%C3%B3r%20mo%C5%BCna%20pod%C5%82o%C5%BCy%C4%87%20lokalnie%20jako%20assets%2Fuew-pattern.svg.%20--%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23192878%22%20stop-opacity%3D%220.06%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23192878%22%20stop-opacity%3D%220.01%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g2%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FAAF0F%22%20stop-opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FAAF0F%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cg%20stroke%3D%22%23192878%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221.5%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M220%20-40%20L860%20600%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M310%20-40%20L860%20510%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M400%20-40%20L860%20420%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M490%20-40%20L860%20330%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M580%20-40%20L860%20240%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M130%20-40%20L860%20690%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M40%20-40%20L860%20780%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M-20%2080%20L820%20920%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M860%20120%20L180%20800%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M860%20240%20L260%20840%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M860%20360%20L340%20880%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpolygon%20points%3D%22520%2C60%20820%2C360%20620%2C560%20320%2C260%22%20fill%3D%22url%28%23g1%29%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%22640%2C480%20840%2C680%20700%2C820%20500%2C620%22%20fill%3D%22url%28%23g2%29%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23192878%22%20fill-opacity%3D%220.09%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22520%22%20cy%3D%2260%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22640%22%20cy%3D%22180%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22760%22%20cy%3D%22300%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22380%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22560%22%20cy%3D%22500%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22680%22%20cy%3D%22620%22%20r%3D%224%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22380%22%20cy%3D%22680%22%20r%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%22612%22%20y%3D%22212%22%20width%3D%2212%22%20height%3D%2212%22%20transform%3D%22rotate%2845%20618%20218%29%22%20fill%3D%22%23FAAF0F%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3Crect%20x%3D%22716%22%20y%3D%22544%22%20width%3D%2210%22%20height%3D%2210%22%20transform%3D%22rotate%2845%20721%20549%29%22%20fill%3D%22%23192878%22%20fill-opacity%3D%220.14%22%2F%3E%0A%3C%2Fsvg%3E%0A");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: #0d1440;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== SCENA 1600×900 (centrowana w każdym oknie) ==================== */
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  background: #0d1440;
+}
+.stage {
+  width: 1600px;
+  height: 900px;
+  position: relative;
+  transform: scale(var(--scale, 1));
+  transform-origin: center;
+  flex: none;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  overflow: hidden;
+  visibility: hidden;
+}
+.slide.active { visibility: visible; }
+.slide.active.enter { animation: uew-settle 1.35s var(--ease) both; }
+.slide.active.enter.soft { animation: uew-settle-soft .78s var(--ease) both; }
+@keyframes uew-settle { from { transform: scale(1.06); filter: blur(10px); } to { transform: none; filter: none; } }
+@keyframes uew-settle-soft { from { transform: scale(1.024); filter: blur(4px); opacity: .45; } to { transform: none; filter: none; opacity: 1; } }
+
+/* Powoli dryfujący wzór tła */
+.slide::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -60px;
+  bottom: -20px;
+  width: 860px;
+  pointer-events: none;
+  background: var(--bg-pattern) right center / auto 100% no-repeat;
+  opacity: .7;
+}
+.slide.cover::before { opacity: 1; }
+.slide.active::before { animation: uew-drift 26s ease-in-out infinite alternate; }
+@keyframes uew-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-44px, 10px, 0); } }
+
+/* ==================== SKOŚNA PLANSZA PRZEJŚCIA (WIPE) ==================== */
+.wipe {
+  position: absolute;
+  top: -12%;
+  left: 0;
+  width: 2400px;
+  height: 124%;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--brand);
+  border-left: 14px solid var(--accent);
+  border-right: 14px solid var(--accent);
+  transform: translateX(-2800px) skewX(-14deg);
+  will-change: transform;
+  overflow: hidden;
+}
+.wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-pattern) center / auto 100% repeat-x;
+  opacity: .12;
+}
+.wipe-label {
+  position: absolute;
+  left: 1200px;
+  top: 50%;
+  transform: translate(-50%, -50%) skewX(14deg);
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+.wipe-label .no {
+  display: block;
+  font: 600 18px/1 var(--f-body);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.wipe-label .tt {
+  display: block;
+  font: 600 54px/1.1 var(--f-display);
+}
+
+/* ==================== NAGŁÓWEK I STOPKA ==================== */
+.top {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 2;
+}
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font: 500 15px/1 var(--f-body);
+  letter-spacing: .02em;
+  box-shadow: 0 6px 18px rgba(25, 40, 120, .2);
+}
+.brand-pill .av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.brand-pill .av svg { width: 16px; height: 16px; }
+.slide.active .brand-pill .av svg { animation: uew-spin 1.15s var(--ease) .85s both; }
+@keyframes uew-spin { from { transform: rotate(-180deg) scale(.4); } to { transform: none; } }
+
+.typing { display: inline-flex; gap: 4px; margin-left: 2px; }
+.typing i { width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: .35; }
+.slide.active .typing i { animation: uew-dot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s !important; }
+.typing i:nth-child(3) { animation-delay: .3s !important; }
+@keyframes uew-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.slide.active .top .typing { animation: uew-hide-typing .01s 1.35s forwards; }
+@keyframes uew-hide-typing { to { opacity: 0; width: 0; margin: 0; overflow: hidden; } }
+
+.crumb {
+  font: 500 13px/1 var(--f-mono);
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Znak / logo (NIGDY nie jest animowane!) */
+.brandmark {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+.brandmark img {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+.cover .brandmark img { height: 76px; }
+.brandmark-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, .92);
+  color: var(--brand);
+  font: 600 13px/1.15 var(--f-body);
+  letter-spacing: .04em;
+}
+.brandmark-fallback .mark-sq {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--brand);
+  position: relative;
+  flex: none;
+}
+.brandmark-fallback .mark-sq::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.brandmark-fallback small {
+  display: block;
+  font: 500 10.5px/1.2 var(--f-body);
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Stopka jak kapsuła / pasek kontekstu */
+.input {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 28px;
+  height: 50px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .88);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px 0 20px;
+  font: 400 14.5px/1 var(--f-body);
+  color: var(--muted);
+  z-index: 2;
+}
+.input .cue { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.input .src { font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.input .send {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 600 13px/1 var(--f-mono);
+  flex: none;
+}
+
+/* ==================== OŻYWIONA TYPOGRAFIA NAGŁÓWKÓW ==================== */
+h1, h2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  color: var(--brand);
+  letter-spacing: -.012em;
+}
+h2 {
+  position: absolute;
+  left: 72px;
+  top: 102px;
+  font-size: 42px;
+  line-height: 1.12;
+  font-weight: 600;
+  z-index: 2;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 10px;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.slide.active h2::after {
+  animation: uew-grow .7s var(--ease) calc(var(--base, 1.05s) + .35s) forwards;
+}
+@keyframes uew-grow { to { transform: none; } }
+
+h2 .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(6px);
+}
+.slide.active h2 .w {
+  animation: uew-word .55s var(--ease) forwards;
+  animation-delay: calc(var(--base, 1.05s) - .35s + var(--wi, 0) * 75ms);
+}
+@keyframes uew-word { to { opacity: 1; transform: none; filter: none; } }
+
+h2 em, .title-wrap h1 em {
+  font-style: normal;
+  color: var(--brand);
+  background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%) no-repeat 0 0 / 100% 100%;
+  padding: 0 3px;
+}
+.slide.active h2 em {
+  animation: uew-marker .8s var(--ease) calc(var(--base, 1.05s) + .45s) both;
+}
+.slide.active .title-wrap h1 em {
+  animation: uew-marker .9s var(--ease) 1.25s both;
+}
+@keyframes uew-marker { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+
+.slide.soft { --base: .42s; }
+
+/* Animowane wejścia elementów i kroki */
+[data-a] { opacity: 0; transform: translateY(16px); }
+.slide.active [data-a] {
+  animation: uew-rise .7s var(--ease) forwards;
+  animation-delay: calc(var(--base, 1.05s) + var(--d, 0) * 70ms);
+}
+@keyframes uew-rise { to { opacity: 1; transform: none; } }
+
+.frag {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+}
+.frag.on { opacity: 1; transform: none; }
+svg .frag { transform: none; transition: opacity .55s var(--ease); }
+
+.clicks {
+  position: absolute;
+  right: 72px;
+  top: 120px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.clicks i {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+  transition: background .35s var(--ease);
+}
+.clicks i.on { background: var(--accent); }
+
+/* ==================== OBSZAR TREŚCI I KOMPONENTY UKŁADÓW ==================== */
+.content {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 186px;
+  bottom: 98px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 2;
+}
+
+.k {
+  display: block;
+  font: 600 12.5px/1 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lead { font-size: 20px; line-height: 1.42; color: var(--muted); }
+
+/* Siatki */
+.row { display: grid; gap: 18px; }
+.r2 { grid-template-columns: repeat(2, 1fr); }
+.r3 { grid-template-columns: repeat(3, 1fr); }
+.r4 { grid-template-columns: repeat(4, 1fr); }
+.r5 { grid-template-columns: repeat(5, 1fr); }
+
+/* Karty białe z głębią */
+.box {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 24px rgba(25, 40, 120, .06);
+  display: flex;
+  flex-direction: column;
+}
+.box .num {
+  font: 600 13.5px/1 var(--f-mono);
+  color: var(--accent-ink);
+  letter-spacing: .1em;
+}
+.box h3 {
+  font: 600 22px/1.25 var(--f-display);
+  color: var(--brand);
+  margin-top: 10px;
+}
+.box p {
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.box p b { color: var(--ink); font-weight: 600; }
+.box .big {
+  font: 700 54px/1.05 var(--f-display);
+  color: var(--brand);
+  margin-top: 10px;
+}
+.box .meta-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.box .meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--gray-soft);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.box .meter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.slide.active .box .meter i {
+  animation: uew-bar-x .9s var(--ease) both;
+  animation-delay: calc(var(--base, 1.05s) + .35s + var(--d, 0) * 70ms);
+}
+@keyframes uew-bar-x { from { transform: scaleX(0); } }
+
+/* Karta-kotwica (granatowa z wzorem i żółtym akcentem) */
+.band {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 18px;
+  padding: 24px 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(25, 40, 120, .18);
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-pattern) right center / auto 100% no-repeat;
+  opacity: .12;
+  pointer-events: none;
+}
+.band > * { position: relative; }
+.band .k { color: var(--accent); }
+.band p { font: 500 24px/1.4 var(--f-body); margin-top: 10px; }
+.band p b { color: var(--accent); font-weight: 600; }
+
+/* Karty KPI (białe + granatowa kotwica .hl) */
+.stat {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(25, 40, 120, .06);
+  display: flex;
+  flex-direction: column;
+}
+.stat .v {
+  font: 700 44px/1.08 var(--f-display);
+  color: var(--brand);
+  margin-top: 10px;
+  white-space: nowrap;
+}
+.stat .v small { font: 400 17px var(--f-body); color: var(--muted); margin-left: 6px; }
+.stat p { font-size: 15.5px; line-height: 1.42; color: var(--muted); margin-top: 8px; }
+.stat p b { color: var(--ink); font-weight: 600; }
+.stat.hl {
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 14px 34px rgba(25, 40, 120, .2);
+}
+.stat.hl .k { color: var(--accent); }
+.stat.hl .v { color: #fff; }
+.stat.hl .v small { color: #c9cfee; }
+.stat.hl p { color: #d5d9f1; }
+.stat.hl p b { color: var(--accent); }
+.stat.warm {
+  background: var(--accent-soft);
+  border-color: #f6cf74;
+}
+.stat.warm .k { color: var(--accent-ink); }
+.stat.warm p { color: var(--ink); }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Fakty z żółtą kreską */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fact { border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; }
+.fact b { display: block; font: 600 18px/1.3 var(--f-body); color: var(--ink); margin-top: 8px; }
+
+/* Ramka wyróżniona / ostrzeżenie / brak danych */
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--accent-soft);
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  padding: 20px 26px;
+}
+.notice .notice-t { font: 600 19px/1.35 var(--f-body); color: var(--brand); }
+.notice .notice-sub { display: block; font: 400 15px/1.4 var(--f-body); color: var(--ink); margin-top: 4px; }
+.notice .badge {
+  background: var(--brand);
+  color: var(--accent);
+  font: 700 18px/1 var(--f-mono);
+  letter-spacing: .06em;
+  padding: 12px 20px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Cel / cytat */
+.goal {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 8px solid var(--accent);
+  border-radius: 18px;
+  padding: 36px 44px;
+  box-shadow: 0 16px 40px rgba(25, 40, 120, .08);
+}
+.goal p { font: 500 32px/1.42 var(--f-display); color: var(--brand); }
+
+/* ==================== OKŁADKA I DYMKI CZATU ==================== */
+.title-wrap { position: absolute; left: 72px; top: 196px; width: 920px; z-index: 2; }
+.kicker {
+  font: 600 14.5px/1 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 22px;
+}
+.title-wrap h1 { font-size: 76px; line-height: 1.06; font-weight: 700; }
+.title-wrap h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  background: var(--accent);
+  margin-top: 24px;
+}
+.title-wrap p {
+  margin-top: 26px;
+  font-size: 23px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+.cover-kpis {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 106px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  z-index: 2;
+}
+.cover-kpis .stat { padding: 20px 26px; }
+.cover-kpis .stat .v { font-size: 50px; }
+
+.bubbles {
+  position: absolute;
+  right: 72px;
+  top: 186px;
+  width: 470px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 2;
+}
+.msg {
+  padding: 18px 22px;
+  border-radius: 20px;
+  font-size: 18px;
+  line-height: 1.42;
+  box-shadow: 0 10px 30px rgba(25, 40, 120, .1);
+  position: relative;
+}
+.msg.u {
+  align-self: flex-end;
+  background: var(--brand);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+  max-width: 390px;
+}
+.msg.b {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-bottom-left-radius: 6px;
+  transform-origin: left bottom;
+  transition: opacity .4s var(--ease), transform .5s var(--ease);
+}
+.msg.b b { color: var(--brand); }
+.msg .meta {
+  display: block;
+  margin-top: 10px;
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: opacity .45s;
+}
+.msg.b .dots { position: absolute; left: 22px; top: 24px; display: none; gap: 6px; }
+.msg.b .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--brand); animation: uew-dot 1s infinite; }
+.msg.b .dots i:nth-child(2) { animation-delay: .15s; }
+.msg.b .dots i:nth-child(3) { animation-delay: .3s; }
+.msg.b.hidden { opacity: 0; transform: scale(.9) translateY(10px); }
+.msg.b.typingb .dots { display: flex; }
+.msg.b.typingb .body { visibility: hidden; }
+.sw { opacity: 0; transition: opacity .22s; }
+.sw.on { opacity: 1; }
+
+/* ==================== TABELA PŁYWAJĄCYCH WIERSZY ==================== */
+.ptbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 18.5px;
+}
+.ptbl th {
+  font: 600 12.5px/1 var(--f-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 0 18px 6px;
+}
+.ptbl td {
+  background: var(--card);
+  padding: 18px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 4px 12px rgba(25, 40, 120, .035);
+}
+.ptbl td:first-child {
+  border-left: 1px solid var(--rule);
+  border-radius: 12px 0 0 12px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.ptbl td:last-child {
+  border-right: 1px solid var(--rule);
+  border-radius: 0 12px 12px 0;
+}
+.ptbl th.n, .ptbl td.n { text-align: right; white-space: nowrap; }
+.ptbl tr.tot td {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+  font-weight: 600;
+}
+.ptbl tr.tot td:first-child { color: var(--accent); }
+.ptbl .spbar { display: inline-flex; align-items: center; gap: 12px; justify-content: flex-end; }
+.ptbl .spbar .track { width: 140px; height: 10px; border-radius: 5px; background: var(--gray-soft); overflow: hidden; display: block; }
+.ptbl .spbar .track i { display: block; height: 100%; border-radius: 5px; background: var(--accent); transform-origin: left; }
+.slide.active .ptbl .spbar .track i {
+  animation: uew-bar-x .9s var(--ease) both;
+  animation-delay: calc(var(--base, 1.05s) + .35s + var(--d, 0) * 70ms);
+}
+
+.pill {
+  display: inline-block;
+  min-width: 82px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 600 15.5px/1 var(--f-body);
+  text-align: center;
+  background: var(--gray-soft);
+  color: var(--ink);
+}
+.pill.high { background: var(--green-soft); color: var(--green-ink); }
+.pill.mid { background: var(--accent-soft); color: var(--brand); }
+.pill.violet { background: var(--violet-soft); color: var(--violet); }
+
+/* ==================== OŚ CZASU (bez pułapki flex ze spacjami) ==================== */
+.timeline {
+  display: grid;
+  gap: 8px;
+}
+.timeline .tseg {
+  height: 54px;
+  border-radius: 12px;
+  padding: 0 22px;
+  line-height: 54px;
+  font: 600 16.5px/54px var(--f-body);
+  color: #fff;
+  background: var(--brand);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.timeline .tseg.v { background: var(--violet); }
+.timeline .tseg.cont {
+  color: var(--brand);
+  background: repeating-linear-gradient(90deg, var(--sky) 0 24px, #dcf2fd 24px 32px);
+}
+
+/* ==================== WYKRESY SVG + PANEL BOCZNY ==================== */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1000px 1fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+  align-items: start;
+}
+.chart-wrap { display: flex; flex-direction: column; gap: 8px; }
+.chart-legend {
+  display: flex;
+  gap: 24px;
+  font: 500 14.5px/1 var(--f-body);
+  color: var(--muted);
+  padding-left: 72px;
+  height: 28px;
+  align-items: center;
+}
+.chart-legend .leg { display: inline-flex; align-items: center; gap: 9px; }
+.chart-legend .leg i { width: 26px; height: 0; border-top: 4px solid var(--brand); display: block; }
+.chart-legend .leg.ref i { border-top: 3px dashed var(--gray); }
+.chart-legend .leg.accent i { border-top: 4px solid var(--accent-ink); }
+.chart-box { width: 1000px; height: 550px; }
+.chart-box svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+.chart-side { display: flex; flex-direction: column; gap: 14px; padding-top: 28px; }
+
+/* Style wewnętrzne SVG generowanego przez UEWSlides.lineChart */
+.svg-grid line { stroke: var(--rule); stroke-width: 1; }
+.svg-ax text { font: 500 13.5px var(--f-mono); fill: var(--muted); }
+.svg-ax text.hi { fill: var(--brand); font-weight: 700; }
+.svg-ref { fill: none; stroke: var(--gray); stroke-width: 3; stroke-dasharray: 7 7; stroke-linejoin: round; stroke-linecap: round; }
+.svg-ref-pt { fill: #fff; stroke: var(--gray); stroke-width: 3; }
+.svg-ref-lbl { font: 600 14px var(--f-body); fill: var(--muted); }
+.svg-actual { fill: none; stroke: var(--brand); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.svg-pt { fill: #fff; stroke: var(--brand); stroke-width: 3; opacity: 0; transition: opacity .25s; }
+.svg-pt.on { opacity: 1; }
+.svg-pt-lbl { font: 600 14.5px var(--f-body); fill: var(--brand); opacity: 0; transition: opacity .25s; }
+.svg-pt-lbl.on { opacity: 1; }
+.svg-head { fill: var(--brand); }
+.svg-hi-band { fill: rgba(250, 175, 15, .18); }
+.svg-hi-line { stroke: var(--accent-ink); stroke-width: 2.5; stroke-dasharray: 6 6; }
+.svg-now { fill: var(--accent); stroke: #fff; stroke-width: 3; }
+.svg-pulse { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.frag.on .svg-pulse { animation: uew-pulse 1.8s ease-out .3s infinite; }
+@keyframes uew-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.1); } }
+.svg-note-l { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
+.svg-note-t { font: 500 13.5px var(--f-body); fill: var(--ink); }
+
+/* Podsumowanie + dymki końcowe */
+.thanks-row { display: flex; gap: 24px; align-items: flex-end; margin-top: auto; }
+.thanks-row .msg { font-size: 20px; }
+
+/* ==================== INTERFEJS PREZENTACJI (poza slajdem) ==================== */
+.progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 3px;
+  background: var(--accent);
+  width: 0;
+  transition: width .45s var(--ease);
+  z-index: 60;
+}
+.counter {
+  position: fixed;
+  right: 16px;
+  bottom: 10px;
+  font: 500 12px var(--f-mono);
+  color: #8f97c8;
+  z-index: 60;
+}
+.hint {
+  position: fixed;
+  left: 16px;
+  bottom: 10px;
+  font: 500 12px var(--f-mono);
+  color: #8f97c8;
+  z-index: 60;
+  transition: opacity .6s;
+}
+.hint.off { opacity: 0; }
+.notes {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%) translateY(140%);
+  width: min(980px, 92vw);
+  max-height: 42vh;
+  overflow: auto;
+  background: #121d5c;
+  color: #e7edf6;
+  border: 1px solid #2b3a8f;
+  border-radius: 14px;
+  padding: 16px 22px;
+  font: 400 16px/1.55 var(--f-body);
+  transition: transform .35s var(--ease);
+  z-index: 70;
+}
+.notes.show { transform: translateX(-50%); }
+.notes b { color: var(--accent); }
+.notes p { margin-top: 8px; }
+aside.speaker { display: none; }
+
+/* ==================== DOSTĘPNOŚĆ ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001s !important;
+    animation-delay: 0s !important;
+    transition-duration: .001s !important;
+    transition-delay: 0s !important;
+  }
+  .slide.active::before, .frag.on .svg-pulse { animation: none !important; }
+}
+
+/* ==================== EKSPORT DO PDF (1600×900, stan końcowy) ==================== */
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .viewport { position: static; display: block; overflow: visible; background: #fff; }
+  .stage { transform: none !important; width: 1600px; height: auto; overflow: visible; }
+  .slide {
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  h2 .w, [data-a], .frag, .sw, .msg.b, .svg-pt, .svg-pt-lbl {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  h2::after { transform: none !important; }
+  .msg.b .dots, .typing, .svg-pulse, .wipe, .clicks, .progress, .counter, .notes, .hint, .svg-head {
+    display: none !important;
+  }
+  .msg.b .body { visibility: visible !important; }
+  .msg .meta { opacity: 1 !important; }
+}
+
+</style>
 </head>
 <body>
 <div class="viewport"><div class="stage" id="stage">
@@ -191,7 +1085,630 @@
 
 </div></div>
 
-<script src="engine/uew-slides.js"></script>
+<script>
+/* ============================================================================
+   UEW-prezentacje-html-ai — Silnik interakcji, animacji i wykresów SVG (v2)
+   Licencja: MIT | Czysty Vanilla JS, zero zewnętrznych bibliotek.
+   ============================================================================ */
+(function (global) {
+  'use strict';
+
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easeIO = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+  /* ---------- Polskie formatowanie liczb ---------- */
+  const format = {
+    num(v, dec = 0, thousands = true) {
+      const s = Number(v).toFixed(dec).replace('.', ',');
+      if (!thousands) return s;
+      const [a, b] = s.split(',');
+      const aSpaced = a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      return b !== undefined ? `${aSpaced},${b}` : aSpaced;
+    },
+    int: v => format.num(Math.round(v), 0, true),
+    hrs: v => `${format.int(v)}\u00A0h`,
+    pct: (v, dec = 0) => `${format.num(v, dec, false)}%`
+  };
+
+  /* ---------- Planer animacji (czyszczony przy zmianie slajdu) ---------- */
+  let timers = [];
+  let rafs = [];
+  const later = (fn, ms) => {
+    const id = setTimeout(fn, RM ? 0 : ms);
+    timers.push(id);
+    return id;
+  };
+  const clearAll = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    rafs.forEach(cancelAnimationFrame);
+    rafs = [];
+  };
+  const tween = (ms, fn, done) => {
+    if (RM) { fn(1); if (done) done(); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / ms);
+      fn(k);
+      if (k < 1) rafs.push(requestAnimationFrame(step));
+      else if (done) done();
+    };
+    rafs.push(requestAnimationFrame(step));
+  };
+  const countUp = (el, to, dec = 0, ms = 950, from = 0, suffix = '') => {
+    const useSep = el.dataset.sep !== 'false';
+    tween(ms, k => {
+      const v = from + (to - from) * easeIO(k);
+      el.textContent = format.num(v, dec, useSep) + suffix;
+    });
+  };
+
+  /* ---------- Rejestr kontrolerów (wykresy, dymki, itp.) ---------- */
+  const slideControllers = new WeakMap();
+  let uidCounter = 0;
+
+  /* ---------- Automatyczne wykrywanie lokalnych plików UEW ---------- */
+  function probeImage(src, onOk) {
+    if (!src) return;
+    const img = new Image();
+    img.onload = () => onOk(src);
+    img.onerror = () => {};
+    img.src = src;
+  }
+
+  /* ---------- Dymek czatu z animacją pisania słowo po słowie ---------- */
+  function setupStreamBubble(msgEl) {
+    const body = msgEl.querySelector('.body');
+    if (!body) return null;
+    const meta = body.querySelector('.meta');
+    const wrap = node => {
+      [...node.childNodes].forEach(c => {
+        if (c === meta) return;
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.append(w); return; }
+            const span = document.createElement('span');
+            span.className = 'sw';
+            span.textContent = w;
+            frag.append(span);
+          });
+          c.replaceWith(frag);
+        } else {
+          wrap(c);
+        }
+      });
+    };
+    wrap(body);
+    const words = [...body.querySelectorAll('.sw')];
+    const final = () => {
+      msgEl.classList.remove('hidden', 'typingb');
+      words.forEach(w => w.classList.add('on'));
+      if (meta) meta.style.opacity = 1;
+    };
+    const enter = () => {
+      msgEl.classList.add('hidden');
+      msgEl.classList.remove('typingb');
+      words.forEach(w => w.classList.remove('on'));
+      if (meta) meta.style.opacity = 0;
+      later(() => { msgEl.classList.remove('hidden'); msgEl.classList.add('typingb'); }, 1500);
+      later(() => {
+        msgEl.classList.remove('typingb');
+        words.forEach((w, i) => later(() => w.classList.add('on'), i * 50));
+        if (meta) later(() => { meta.style.opacity = 1; }, words.length * 50 + 180);
+      }, 2400);
+    };
+    return { enter, final };
+  }
+
+  /* ==========================================================================
+     GOTOWY KOMPONENT: Wykres liniowy SVG z krokami, gradientem i pulsem
+     ========================================================================== */
+  function lineChart(containerOrId, opts) {
+    const root = typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+    if (!root) return null;
+    const slide = root.closest('.slide');
+    const uid = ++uidCounter;
+
+    const W = opts.width || 1000;
+    const H = opts.height || 550;
+    const L = 74, R = 44, T = 44, B = 54;
+    const iw = W - L - R;
+    const ih = H - T - B;
+    const labels = opts.labels || [];
+    const n = labels.length;
+    const yMax = opts.yMax || 60;
+    const yStep = opts.yStep || 10;
+    const unit = opts.unit !== undefined ? opts.unit : ' h';
+    const refSeries = opts.refSeries || null;
+    const mainSeries = opts.mainSeries || [];
+    const mainStep = opts.mainStep || 1;
+    const hiIdx = opts.highlightIndex != null ? opts.highlightIndex : null;
+    const hiStep = opts.highlightStep || 2;
+    const hiBadge = opts.highlightBadge || '';
+    const hiBandLabel = opts.highlightBandLabel || '';
+
+    const x = i => L + (n > 1 ? (iw * i) / (n - 1) : iw / 2);
+    const y = v => T + ih * (1 - v / yMax);
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.ariaLabel || 'Wykres liniowy'}">`;
+    svg += `<defs>
+      <linearGradient id="uew-grad-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#192878" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#192878" stop-opacity="0"/>
+      </linearGradient>
+      <pattern id="uew-hatch-${uid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#ececf0" stroke-width="4"/>
+      </pattern>
+    </defs>`;
+
+    /* Siatka i osie */
+    svg += `<g class="svg-grid">`;
+    for (let v = 0; v <= yMax; v += yStep) {
+      svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"${v === 0 ? ' style="stroke:#62666f;stroke-width:1.6"' : ''}/>`;
+    }
+    svg += `</g><g class="svg-ax">`;
+    for (let v = 0; v <= yMax; v += yStep) {
+      svg += `<text x="${L - 14}" y="${y(v) + 5}" text-anchor="end">${v}${unit}</text>`;
+    }
+    labels.forEach((lab, i) => {
+      svg += `<text x="${x(i)}" y="${H - B + 30}" text-anchor="middle" class="${i === hiIdx ? 'hi' : ''}">${lab}</text>`;
+    });
+    svg += `</g>`;
+
+    /* Pas wyróżnienia na kroku hiStep */
+    if (hiIdx != null) {
+      const bandW = n > 1 ? Math.min(116, (iw / (n - 1)) * 0.72) : 100;
+      svg += `<g class="frag" data-step="${hiStep}">
+        <rect class="svg-hi-band" x="${x(hiIdx) - bandW / 2}" y="${T}" width="${bandW}" height="${ih}" rx="6"/>
+        ${hiBandLabel ? `<text x="${x(hiIdx)}" y="${T + 22}" text-anchor="middle" class="svg-note-t" style="fill:#b47a00;font-weight:600">${hiBandLabel}</text>` : ''}
+      </g>`;
+    }
+
+    /* Seria bazowa / referencyjna (widoczna od startu) */
+    if (refSeries && refSeries.length) {
+      const rd = 'M' + refSeries.map((v, i) => `${x(i)},${y(v)}`).join(' L');
+      svg += `<path class="svg-ref" d="${rd}"/>`;
+      refSeries.forEach((v, i) => {
+        svg += `<circle class="svg-ref-pt" cx="${x(i)}" cy="${y(v)}" r="6"/>`;
+        svg += `<text class="svg-ref-lbl" x="${x(i)}" y="${y(v) - 16}" text-anchor="middle">${format.num(v, opts.dec || 0, false)}${unit}</text>`;
+      });
+    }
+
+    /* Seria główna rysowana płynnie w kroku mainStep */
+    svg += `<path id="uew-area-${uid}" fill="url(#uew-grad-${uid})" d=""/>`;
+    svg += `<path id="uew-line-${uid}" class="svg-actual" d=""/>`;
+    mainSeries.forEach((v, i) => {
+      svg += `<circle class="svg-pt" id="uew-pt-${uid}-${i}" cx="${x(i)}" cy="${y(v)}" r="6"/>`;
+      svg += `<text class="svg-pt-lbl" id="uew-lbl-${uid}-${i}" x="${x(i)}" y="${y(v) - 16}" text-anchor="middle">${format.num(v, opts.dec || 0, false)}${unit}</text>`;
+    });
+    svg += `<circle class="svg-head" id="uew-head-${uid}" r="6.5" style="opacity:0"/>`;
+
+    /* Wyróżnienie punktu kluczowego (puls + kapsuła różnicy) na kroku hiStep */
+    if (hiIdx != null && mainSeries[hiIdx] != null) {
+      const yMain = y(mainSeries[hiIdx]);
+      const yRef = refSeries && refSeries[hiIdx] != null ? y(refSeries[hiIdx]) : null;
+      svg += `<g class="frag" data-step="${hiStep}">`;
+      if (yRef != null) {
+        const yTop = Math.min(yRef, yMain);
+        const yBot = Math.max(yRef, yMain);
+        const yMid = (yTop + yBot) / 2;
+        svg += `<line class="svg-hi-line" x1="${x(hiIdx)}" x2="${x(hiIdx)}" y1="${yTop + 14}" y2="${yBot - 28}"/>`;
+        svg += `<circle cx="${x(hiIdx)}" cy="${yRef}" r="11" fill="none" stroke="#FAAF0F" stroke-width="3.5"/>`;
+        if (hiBadge) {
+          svg += `<rect x="${x(hiIdx) - 66}" y="${yMid - 22}" width="132" height="44" rx="22" fill="#FAAF0F"/>`;
+          svg += `<text x="${x(hiIdx)}" y="${yMid + 7}" text-anchor="middle" style="font:700 20px var(--f-display);fill:#192878">${hiBadge}</text>`;
+        }
+      }
+      svg += `<circle class="svg-pulse" cx="${x(hiIdx)}" cy="${yMain}" r="9"/>`;
+      svg += `<circle class="svg-now" cx="${x(hiIdx)}" cy="${yMain}" r="9.5"/>`;
+      svg += `</g>`;
+    }
+
+    /* Opcjonalne adnotacje callout */
+    (opts.annotations || []).forEach(a => {
+      const ax = x(a.index), ay = y(a.value);
+      const tx = ax + (a.dx || 30), ty = ay + (a.dy || -50);
+      const anchor = (a.dx || 30) < 0 ? 'end' : 'start';
+      const lines = Array.isArray(a.lines) ? a.lines : [a.lines];
+      svg += `<g class="frag" data-step="${a.step || hiStep}">
+        <line class="svg-note-l" x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}"/>
+        ${lines.map((t, k) => `<text class="svg-note-t" x="${tx + (anchor === 'end' ? -6 : 6)}" y="${ty + 4 + k * 18}" text-anchor="${anchor}" ${k === 0 ? 'style="font-weight:600"' : ''}>${t}</text>`).join('')}
+      </g>`;
+    });
+
+    svg += `</svg>`;
+    root.innerHTML = svg;
+
+    const lineEl = document.getElementById(`uew-line-${uid}`);
+    const areaEl = document.getElementById(`uew-area-${uid}`);
+    const headEl = document.getElementById(`uew-head-${uid}`);
+    const maxI = mainSeries.length - 1;
+
+    const valAt = t => {
+      const i = Math.floor(t);
+      const f = t - i;
+      if (i >= maxI) return mainSeries[maxI];
+      return mainSeries[i] + (mainSeries[i + 1] - mainSeries[i]) * f;
+    };
+
+    const setT = t => {
+      if (t < 0) {
+        lineEl.setAttribute('d', '');
+        areaEl.setAttribute('d', '');
+        headEl.style.opacity = 0;
+        for (let i = 0; i <= maxI; i++) {
+          document.getElementById(`uew-pt-${uid}-${i}`).classList.remove('on');
+          document.getElementById(`uew-lbl-${uid}-${i}`).classList.remove('on');
+        }
+        return;
+      }
+      const pts = [];
+      for (let i = 0; i <= Math.min(maxI, Math.floor(t)); i++) pts.push([x(i), y(mainSeries[i])]);
+      if (t < maxI && t % 1 !== 0) pts.push([x(t), y(valAt(t))]);
+      const d = 'M' + pts.map(p => p.join(',')).join(' L');
+      lineEl.setAttribute('d', d);
+      const lastPt = pts[pts.length - 1];
+      areaEl.setAttribute('d', `${d} L${lastPt[0]},${y(0)} L${x(0)},${y(0)} Z`);
+      headEl.setAttribute('cx', lastPt[0]);
+      headEl.setAttribute('cy', lastPt[1]);
+      headEl.style.opacity = t >= maxI ? 0 : 1;
+      for (let i = 0; i <= maxI; i++) {
+        const show = t >= i - 0.01;
+        document.getElementById(`uew-pt-${uid}-${i}`).classList.toggle('on', show);
+        document.getElementById(`uew-lbl-${uid}-${i}`).classList.toggle('on', show);
+      }
+      if (opts.onProgress) opts.onProgress(t, valAt(Math.max(0, t)));
+    };
+
+    let busy = false;
+    const ctrl = {
+      enter() { busy = false; setT(-1); },
+      final() { busy = false; setT(maxI); },
+      onStep(k) {
+        if (k === mainStep) {
+          busy = true;
+          tween(opts.duration || 1800, p => setT(maxI * easeIO(p)), () => { busy = false; setT(maxI); });
+        } else if (k > mainStep) {
+          busy = false;
+          setT(maxI);
+        }
+      },
+      finishBusy() {
+        if (!busy) return false;
+        clearAll();
+        busy = false;
+        setT(maxI);
+        return true;
+      },
+      get busy() { return busy; }
+    };
+
+    setT(maxI);
+    if (slide) {
+      const list = slideControllers.get(slide) || [];
+      list.push(ctrl);
+      slideControllers.set(slide, list);
+    }
+    return ctrl;
+  }
+
+  /* ==========================================================================
+     INICJALIZACJA SILNIKA PREZENTACJI
+     ========================================================================== */
+  function init(config = {}) {
+    const stage = document.getElementById('stage') || document.querySelector('.stage');
+    if (!stage) return;
+    const slides = [...stage.querySelectorAll('.slide')];
+    if (!slides.length) return;
+
+    const brandLabel = config.brand || document.title || 'Prezentacja';
+    const showTyping = config.typing !== false;
+    const logoSrc = config.logoSrc !== undefined ? config.logoSrc : 'assets/uew-logo.svg';
+    const patternSrc = config.patternSrc !== undefined ? config.patternSrc : 'assets/uew-pattern.svg';
+    const logoAlt = config.logoAlt || 'Uniwersytet Ekonomiczny we Wrocławiu';
+    const fallbackTitle = config.logoFallbackTitle || 'UEW · Styl';
+    const fallbackSub = config.logoFallbackSub || 'szablon HTML';
+    const parts = config.parts || {};
+
+    /* Podmiana wzoru tła, jeśli użytkownik dodał lokalny plik assets/uew-pattern.svg */
+    probeImage(patternSrc, src => {
+      document.documentElement.style.setProperty('--bg-pattern', `url("${src}")`);
+    });
+
+    /* Nagłówek, stopka i wskaźnik kliknięć dla każdego slajdu */
+    const pillHtml = `<div class="brand-pill"><span class="av"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="#192878"/></svg></span>${brandLabel}${showTyping ? '<span class="typing"><i></i><i></i><i></i></span>' : ''}</div>`;
+    const fallbackHtml = `<span class="brandmark-fallback"><i class="mark-sq"></i><span>${fallbackTitle}<small>${fallbackSub}</small></span></span>`;
+
+    slides.forEach(s => {
+      const d = s.dataset;
+      s.insertAdjacentHTML('afterbegin',
+        `<div class="top">${pillHtml}<span class="crumb">${d.crumb || ''}</span><div class="brandmark">${fallbackHtml}</div></div>`);
+
+      if (!s.hasAttribute('data-no-footer')) {
+        const cue = d.cue || config.defaultCue || '→ dalej / kolejny krok · ← wstecz · N notatki · F pełny ekran';
+        const src = d.src || config.defaultSrc || 'UEW-prezentacje-html-ai';
+        s.insertAdjacentHTML('beforeend',
+          `<div class="input"><span class="cue">${cue}</span><span class="src">${src}</span><span class="send">↵</span></div>`);
+      }
+
+      /* Kreski kliknięć, jeśli slajd ma kroki data-step */
+      const maxSt = getMaxStep(s);
+      if (maxSt > 0) {
+        s.insertAdjacentHTML('beforeend', `<div class="clicks">${'<i></i>'.repeat(maxSt)}</div>`);
+      }
+
+      /* Dymki z animacją pisania słowo po słowie */
+      s.querySelectorAll('.msg.b[data-stream]').forEach(msgEl => {
+        const sc = setupStreamBubble(msgEl);
+        if (sc) {
+          const list = slideControllers.get(s) || [];
+          list.push(sc);
+          slideControllers.set(s, list);
+        }
+      });
+    });
+
+    /* Podmiana logo, jeśli użytkownik włożył lokalny plik assets/uew-logo.svg (zero animacji na znaku!) */
+    probeImage(logoSrc, src => {
+      stage.querySelectorAll('.brandmark').forEach(el => {
+        el.innerHTML = `<img src="${src}" alt="${logoAlt}">`;
+      });
+    });
+
+    /* Słowo po słowie na h2[data-words] */
+    stage.querySelectorAll('h2[data-words]').forEach(h => {
+      let i = 0;
+      const walk = node => {
+        [...node.childNodes].forEach(c => {
+          if (c.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(w => {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.append(w); return; }
+              const span = document.createElement('span');
+              span.className = 'w';
+              span.style.setProperty('--wi', i++);
+              span.textContent = w;
+              frag.append(span);
+            });
+            c.replaceWith(frag);
+          } else {
+            walk(c);
+          }
+        });
+      };
+      walk(h);
+    });
+
+    /* Elementy interfejsu prezentacji */
+    stage.insertAdjacentHTML('beforeend',
+      `<div class="wipe" id="uew-wipe"><div class="wipe-label" id="uew-wipe-label"><span class="no"></span><span class="tt"></span></div></div>`);
+    document.body.insertAdjacentHTML('beforeend',
+      `<div class="progress" id="uew-progress"></div>
+       <div class="counter" id="uew-counter"></div>
+       <div class="hint" id="uew-hint">→ dalej / krok · ← wstecz · R powtórz · F pełny ekran · N notatki</div>
+       <div class="notes" id="uew-notes"></div>`);
+
+    const wipe = document.getElementById('uew-wipe');
+    const wl = document.getElementById('uew-wipe-label');
+    const prog = document.getElementById('uew-progress');
+    const cnt = document.getElementById('uew-counter');
+    const hint = document.getElementById('uew-hint');
+    const notes = document.getElementById('uew-notes');
+
+    /* Skalowanie 1600×900 */
+    const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / 1600, innerHeight / 900));
+    addEventListener('resize', fit);
+    fit();
+
+    /* Liczniki [data-cu] */
+    const cuFinal = s => s.querySelectorAll('[data-cu]').forEach(e => {
+      const dec = +(e.dataset.dec || 0);
+      const sep = e.dataset.sep !== 'false';
+      e.textContent = format.num(+e.dataset.cu, dec, sep) + (e.dataset.suffix || '');
+    });
+    const cuEnter = (s, onlyStep = null) => s.querySelectorAll('[data-cu]').forEach(e => {
+      const frag = e.closest('.frag[data-step]');
+      if (onlyStep === null && frag) return;
+      if (onlyStep !== null && (!frag || +frag.dataset.step !== onlyStep)) return;
+      const to = +e.dataset.cu;
+      const dec = +(e.dataset.dec || 0);
+      const suf = e.dataset.suffix || '';
+      const sep = e.dataset.sep !== 'false';
+      e.textContent = format.num(0, dec, sep) + suf;
+      const delay = onlyStep !== null ? 120 : (s.classList.contains('soft') ? 650 : 1250);
+      later(() => countUp(e, to, dec, 1000, 0, suf), delay);
+    });
+
+    function getMaxStep(s) {
+      const steps = [...s.querySelectorAll('.frag[data-step]')].map(e => +e.dataset.step || 0);
+      return steps.length ? Math.max(...steps) : 0;
+    }
+
+    let cur = -1;
+    let curStep = 0;
+    let moving = false;
+
+    const applyStep = (s, k, animate = true) => {
+      curStep = k;
+      s.dataset.krok = k;
+      s.querySelectorAll('.frag[data-step]').forEach(f => f.classList.toggle('on', +f.dataset.step <= k));
+      s.querySelectorAll('.clicks i').forEach((c, i) => c.classList.toggle('on', i < k));
+      const ctrls = slideControllers.get(s) || [];
+      if (animate && k > 0) {
+        ctrls.forEach(c => c.onStep && c.onStep(k));
+        cuEnter(s, k);
+      }
+    };
+
+    const activate = (n, dir, soft) => {
+      const s = slides[n];
+      s.classList.remove('enter');
+      s.classList.toggle('soft', !!soft);
+      void s.offsetWidth;
+      s.classList.add('active', 'enter');
+
+      const ctrls = slideControllers.get(s) || [];
+      const maxSt = getMaxStep(s);
+      if (dir < 0) {
+        ctrls.forEach(c => c.final && c.final());
+        applyStep(s, maxSt, false);
+        cuFinal(s);
+      } else {
+        ctrls.forEach(c => c.enter && c.enter());
+        applyStep(s, 0, false);
+        cuEnter(s, null);
+      }
+
+      const spk = s.querySelector('aside.speaker');
+      notes.innerHTML = `<b>${n + 1}. ${s.dataset.title || ''}</b>${spk ? spk.innerHTML : ''}`;
+      notes.scrollTop = 0;
+      prog.style.width = `${((n + 1) / slides.length) * 100}%`;
+      cnt.textContent = `${n + 1} / ${slides.length}`;
+      history.replaceState(null, '', '#' + (n + 1));
+    };
+
+    const go = (n, dir = 1) => {
+      n = Math.max(0, Math.min(slides.length - 1, n));
+      if (n === cur || moving) return;
+      clearAll();
+      const prev = slides[cur];
+      const first = cur < 0;
+      cur = n;
+
+      if (first || RM) {
+        if (prev) prev.classList.remove('active', 'enter');
+        activate(n, dir, false);
+        return;
+      }
+
+      moving = true;
+      const samePart = prev.dataset.part === slides[n].dataset.part;
+      if (samePart) {
+        prev.animate(
+          [{ opacity: 1, transform: 'none', filter: 'none' }, { opacity: 0, transform: `translateX(${-dir * 28}px) scale(1.015)`, filter: 'blur(3px)' }],
+          { duration: 280, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+        );
+        setTimeout(() => {
+          prev.getAnimations().forEach(a => a.cancel());
+          prev.classList.remove('active', 'enter');
+          activate(n, dir, true);
+        }, 280);
+        setTimeout(() => { moving = false; }, 380);
+        return;
+      }
+
+      const P = parts[slides[n].dataset.part] || ['', slides[n].dataset.title || ''];
+      wl.querySelector('.no').textContent = P[0];
+      wl.querySelector('.tt').textContent = P[1];
+      const X0 = dir > 0 ? -2800 : 1900;
+      const X2 = dir > 0 ? 1900 : -2800;
+      const XC = -400;
+      const sk = ' skewX(-14deg)';
+      wipe.animate(
+        [
+          { transform: `translateX(${X0}px)${sk}`, offset: 0 },
+          { transform: `translateX(${XC}px)${sk}`, offset: 0.42, easing: 'linear' },
+          { transform: `translateX(${XC + dir * 60}px)${sk}`, offset: 0.6 },
+          { transform: `translateX(${X2}px)${sk}`, offset: 1 }
+        ],
+        { duration: 1200, easing: 'cubic-bezier(.7,0,.3,1)' }
+      );
+      wl.animate(
+        [
+          { opacity: 0, transform: 'translate(-50%,-40%) skewX(14deg)' },
+          { opacity: 0, offset: 0.3 },
+          { opacity: 1, transform: 'translate(-50%,-50%) skewX(14deg)', offset: 0.45 },
+          { opacity: 1, offset: 0.58 },
+          { opacity: 0, transform: 'translate(-50%,-60%) skewX(14deg)', offset: 0.72 },
+          { opacity: 0 }
+        ],
+        { duration: 1200 }
+      );
+      prev.animate(
+        [{ transform: 'none', filter: 'none' }, { transform: 'scale(1.05)', filter: 'blur(5px)' }],
+        { duration: 500, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+      );
+      setTimeout(() => {
+        prev.getAnimations().forEach(a => a.cancel());
+        prev.classList.remove('active', 'enter');
+        activate(n, dir, false);
+      }, 520);
+      setTimeout(() => { moving = false; }, 1200);
+    };
+
+    const next = () => {
+      if (moving) return;
+      const s = slides[cur];
+      const ctrls = slideControllers.get(s) || [];
+      if (ctrls.some(c => c.busy && c.finishBusy && c.finishBusy())) return;
+      const maxSt = getMaxStep(s);
+      if (curStep < maxSt) {
+        applyStep(s, curStep + 1, true);
+        return;
+      }
+      go(cur + 1, 1);
+    };
+    const back = () => { if (!moving) go(cur - 1, -1); };
+
+    const hideHint = () => hint.classList.add('off');
+    setTimeout(hideHint, 6000);
+
+    addEventListener('keydown', e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      hideHint();
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+      else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back(); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0, -1); }
+      else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1, 1); }
+      else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        clearAll();
+        activate(cur, 1, false);
+      } else if (e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        notes.classList.toggle('show');
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+        if (p && p.catch) p.catch(() => {});
+      }
+    });
+
+    addEventListener('click', e => {
+      if (e.target.closest('.notes, a, button')) return;
+      e.clientX > innerWidth * 0.3 ? next() : back();
+    });
+
+    addEventListener('hashchange', () => {
+      const n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+      if (n !== cur) go(n, n > cur ? 1 : -1);
+    });
+
+    addEventListener('beforeprint', () => {
+      clearAll();
+      slides.forEach(s => {
+        (slideControllers.get(s) || []).forEach(c => c.final && c.final());
+        applyStep(s, getMaxStep(s), false);
+        cuFinal(s);
+      });
+    });
+
+    addEventListener('afterprint', () => {
+      if (cur >= 0) applyStep(slides[cur], curStep, false);
+      fit();
+    });
+
+    const startIdx = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+    go(startIdx, 1);
+  }
+
+  global.UEWSlides = { init, lineChart, format, countUp, tween, later };
+})(window);
+
+</script>
 <script>
 /* ==================== JEDNO ŹRÓDŁO DANYCH (DATA) ==================== */
 const DATA = {

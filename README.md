@@ -26,8 +26,10 @@ Wytyczne, prompty i skille dla narzędzi AI (**GitHub Copilot, Microsoft Copilot
 
 | Plik | Dla kogo / do czego |
 |---|---|
-| [`index.html`](index.html) | **Gotowy wzorzec prezentacji (~220 linii)** — przykład 6 slajdów (dane fikcyjne) na silniku `engine/`. Wystarczy podmienić treść i `DATA`. |
-| [`engine/uew-slides.css`](engine/uew-slides.css) + [`engine/uew-slides.js`](engine/uew-slides.js) | **Gotowy silnik wizualny i animacji** — scena `1600×900`, najazd kamery, skośny *wipe*, `data-words`, zakreślacz `em`, karty-kotwice, generator wykresów SVG (`UEWSlides.lineChart`), notatki mówcy i eksport do PDF. |
+| [`index.html`](index.html) | **Gotowy, samowystarczalny plik HTML** (CSS, JS i wzór wbudowane w środku) — otwiera się poprawnie wszędzie jako pojedynczy plik (w przeglądarce, w podglądzie plików, po wysłaniu mailem). |
+| [`szablon.html`](szablon.html) | **Lekki plik źródłowy (~230 linii)** samej treści i danych `DATA` podpinający `engine/` — najlepszy do edycji i podania Copilotowi/AI. |
+| [`scripts/zbuduj-jeden-plik.py`](scripts/zbuduj-jeden-plik.py) | Skleja `szablon.html` (lub Twój plik) + `engine/` w jeden samowystarczalny plik HTML (`python3 scripts/zbuduj-jeden-plik.py`). |
+| [`engine/uew-slides.css`](engine/uew-slides.css) + [`engine/uew-slides.js`](engine/uew-slides.js) | **Silnik wizualny i animacji** — scena `1600×900`, najazd kamery, skośny *wipe*, `data-words`, zakreślacz `em`, karty-kotwice, generator wykresów SVG (`UEWSlides.lineChart`), notatki mówcy i eksport do PDF. |
 | [`WYTYCZNE.md`](WYTYCZNE.md) | **Pełne zasady wizualne i techniczne** — kolory UEW, typografia, układy, animacje, checklista jakości. |
 | [`PROMPT.md`](PROMPT.md) | Gotowe prompty **„kopiuj–wklej”** do przeglądarkowego **Microsoft 365 Copilot**, **ChatGPT**, **Claude.ai** lub **Gemini**. |
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Instrukcje automatycznie czytane przez **GitHub Copilot** (VS Code i github.com). |

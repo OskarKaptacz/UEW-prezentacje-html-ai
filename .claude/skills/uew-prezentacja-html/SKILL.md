@@ -20,7 +20,14 @@ Zaprojektuj kolejność slajdów tak, aby:
 - tam, gdzie są liczby, zaplanować **jeden blok danych w JS** (single source of truth), z którego generują się wykresy SVG i ewentualna tabela zapasowa.
 
 ## Krok 3: Wygeneruj plik `.html` (domyślnie na gotowym silniku `engine/`)
-Domyślnie buduj prezentację jako lekki, czytelny plik `.html` (~150–250 linii) oparty na gotowym silniku `engine/uew-slides.css` + `engine/uew-slides.js` (wzorzec: [`index.html`](../../../index.html)). Dzięki temu wszystkie animacje (najazd kamery, skośny *wipe*, `data-words`, zakreślacz `em`, wykresy `UEWSlides.lineChart`, notatki mówcy i eksport PDF) działają od razu bez pisania silnika od nowa. Tylko jeśli użytkownik wyraźnie poprosi o pojedynczy plik bez folderu `engine/`, wygeneruj pełny standalone HTML.
+Domyślnie buduj prezentację jako lekki, czytelny plik `.html` (~150–300 linii) oparty na gotowym silniku `engine/uew-slides.css` + `engine/uew-slides.js` (wzorzec: [`szablon.html`](../../../szablon.html)), a na koniec sklej go w jeden plik skryptem `python3 scripts/zbuduj-jeden-plik.py`. Dzięki temu wszystkie animacje (najazd kamery, skośny *wipe*, `data-words`, zakreślacz `em`, wykresy `UEWSlides.lineChart` i `UEWSlides.barChart`, pakiet komponentów akademickich v3: `.cover.dark`, `.section`, `.vs`, `.ptbl.compact`, `.matrix2x2`, `.def-box`, `.quote`, `.formula`, `.code-box`, `.agenda`, `.steps`, `.media-split`/`.media-full`, spis slajdów `G`, pasek `.dock`, notatki mówcy i eksport PDF) działają od razu bez pisania silnika od nowa. Tylko jeśli użytkownik wyraźnie poprosi o pojedynczy plik bez folderu `engine/`, wygeneruj pełny standalone HTML.
+
+### Tryb Odświeżacza (PDF / PPTX → styl UEW)
+Gdy użytkownik wrzuca istniejącą prezentację wykładową (PDF lub PPTX) do odświeżenia:
+- **100% wierności merytorycznej:** zachowaj wszystkie definicje, fakty, liczby, nazwiska, wzory i kod; braki oznacz `[DO UZUPEŁNIENIA]`, a poprawione oczywiste literówki wypisz w podsumowaniu.
+- **Schematy i zdjęcia:** proste diagramy blokowe/sieciowe przerysuj jako czyste inline SVG (najlepiej z krokami `.frag data-step="1"` w `.media-split`); dla zdjęć lub złożonych zrzutów wstaw `.media-placeholder` z numerem slajdu źródłowego do podmiany.
+- **Zero meta-komentarzy na rzutniku:** w stopkach (`data-cue`) i tytułach nie pisz o „łączeniu slajdów” ani „odświeżaniu” — treść ma brzmieć jak naturalny, profesjonalny wykład.
+- **Higiena prawna:** materiałów wykładowcy **nigdy** nie commituj do publicznego repozytorium (zapisuj wyniki wyłącznie w lokalnym, ignorowanym folderze `wyniki-testow/`).
 
 Stosuj rygorystycznie:
 - **Zero zewnętrznych bibliotek** (czysty HTML + CSS + Vanilla JS).
@@ -34,7 +41,7 @@ Stosuj rygorystycznie:
 - **Silnik nawigacji:**
   - `→`, `PageDown`, `Spacja`, `Enter` → następny krok (`.frag` / kontroler) lub następny slajd,
   - `←`, `PageUp`, `Backspace` → poprzedni slajd od razu w stanie końcowym,
-  - `F` (fullscreen), `N` (notatki), `R` (powtórz animację), `Home`/`End`, kliknięcie (70% prawo / 30% lewo),
+  - `G` (spis slajdów), `F` (fullscreen), `N` (notatki), `R` (powtórz animację), `Home`/`End`, kliknięcie (70% prawo / 30% lewo) oraz dyskretny pasek `.dock` w prawym dolnym rogu,
   - `hashchange` (`#1`, `#2`, …) bez przeładowania strony,
   - pełne czyszczenie `setTimeout` i `requestAnimationFrame` przy zmianie slajdu.
 - **Eksport do PDF:**

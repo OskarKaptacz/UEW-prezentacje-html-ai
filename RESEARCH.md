@@ -114,17 +114,47 @@ Aby sprawdzić, czy jakość zależy od najdroższego modelu AI, czy od **dobrze
 
 ---
 
-## 7. Rekomendacja końcowa: jakiej ścieżki użyć na UEW?
+## 7. Pięć głębszych obserwacji z testów modeli
+
+Poza główną tabelą wyników z logów i zrzutów wyłoniło się pięć praktycznych wniosków ważnych przy wdrażaniu AI do codziennej pracy na uczelni:
+
+1. **Paradoks kosztu pętli weryfikacji (Haiku `$0,64` vs Sonnet `$3,51`).** Ponad 5-krotna różnica kosztu nie wynikała wyłącznie z ceny tokenów — **Haiku** poprzestał na kontroli składni JS i oddał plik w `1 min 34 s` (`21/22`), natomiast **Sonnet** i **DeepSeek** uruchomiły pełną pętlę w headless Chrome (render PDF/PNG → obejrzenie zrzutów → poprawki), co ponad dwukrotnie zwiększyło zużycie tokenów i czasu. Praktyczny wybór: albo szybki i tani przebieg + 15-sekundowe spojrzenie człowieka, albo pełna autoweryfikacja na darmowym modelu (`DeepSeek = 0 zł`).
+2. **Czysta konsola JS nie oznacza poprawnego slajdu.** Wszystkie realne błędy wizualne w naszych testach — łamanie zagnieżdżonego `<span>` w `.kpi`, zjedzone spacje w flexboxie, etykieta `3,7 h` stykająca się z kapsułą `+1,3 h`, tytuł okładki wchodzący na karty KPI czy duplikat atrybutu `style=` — dawały **0 błędów w konsoli DevTools**. Dopiero zrzuty ekranu z przeglądarki lub podgląd PDF ujawniają kolizje układu.
+3. **Dlaczego Microsoft 365 Copilot nie ucina 2500-liniowego `index.html`.** Zwykłe czaty AI (bez interpretera kodu) przy plikach powyżej ~700 linii często skracają wynik komentarzem `/* ...reszta stylów bez zmian... */`. W **Wariancie 0** celowo wskazujemy użycie skryptu Pythona: Copilot uruchamia **Code Interpreter**, kopiuje `<style>` i `<script>` bez utraty ani jednego znaku, a generuje wyłącznie ~150 linii treści slajdów.
+4. **„Osobowości redakcyjne” modeli po ujednoliceniu CSS.** Gdy gotowy silnik zdejmuje problem wyglądu, wyraźnie widać różnice w stylu redakcyjnym: *Gemini 4 Carbon* najchętniej wzbogaca slajdy o paski postępu i dodatkowe KPI, *Claude Sonnet* jest najbardziej rygorystyczny metodologicznie (wprost odróżnia „czas skupienia” od „wydajności” i oddziela fakty od hipotez), *DeepSeek* najdłużej szlifuje detale iteracyjnie (103 kroki), a *Claude Haiku* stawia na maksymalną zwięzłość.
+5. **100% skuteczności znacznika `[DO UZUPEŁNIENIA]` (zero halucynacji budżetu).** W każdym z 5 przetestowanych modeli (włącznie z przeglądarkowym Copilotem) jawna reguła w prompcie sprawiła, że żaden model nie wymyślił brakującej kwoty „budżetu narzędzi”. Na uczelni to kluczowe zabezpieczenie przed cichym dopisywaniem fałszywych danych.
+
+---
+
+## 8. Eksperyment 5: „Odświeżacz” istniejącego wykładu PDF w uczelnianym Microsoft 365 Copilot (silnik v3)
+
+Po rozbudowie silnika do **v3** (na podstawie audytu rzeczywistych wykładów akademickich: ciemna okładka `.cover.dark`, przekładnik `.slide.section`, porównanie `.vs`, tabela `.ptbl.compact`, macierz `.matrix2x2`, definicje `.def-box`, wzory `.formula`, kod `.code-box`, spis slajdów `G` i dyskretny pasek `.dock`) przetestowaliśmy najbardziej praktyczny scenariusz dla wykładowców:
+
+> **Czy uczelniany Microsoft 365 Copilot (`Auto`, 0 zł) poradzi sobie z odświeżeniem prawdziwego, 10-slajdowego wykładu ze starego PDF (zawierającego definicje, prosty schemat sieciowy i tabelę porównawczą) w jednym przebiegu?**
+
+### Przebieg i wynik (test lokalny — materiały źródłowe nie są publikowane w repo)
+- **Wejście:** załączone przez spinacz dwa pliki — nasz samowystarczalny [`index.html`](index.html) (silnik v3) + 10-slajdowy wykład PDF + prompt z [`PROMPT.md` (Wariant 0B)](PROMPT.md#wariant-0b-odświeżacz-starych-prezentacji-pdf--pptx--styl-uew).
+- **Czas wykonania:** **35 sekund** (Code Interpreter w Pythonie, zapis automatyczny na OneDrive, **0 zł**).
+- **Jakość w podglądzie na żywo:**
+  - **0 błędów JS i CSP** (poprawki sandboxa `iframe` z v2.1 całkowicie wyeliminowały wcześniejszy komunikat o błędzie skryptu).
+  - **10/10 slajdów** z zachowaniem pełnej merytoryki, notatek mówcy (`N`), działającego spisu slajdów (`G`) i paska sterowania `.dock`.
+  - **Przerysowanie starego diagramu:** statyczny, przestarzały rysunek architektury z PDF został automatycznie zamieniony na czysty, wektorowy schemat inline SVG w palecie UEW z animacją na kliknięcie (`.frag data-step="1"`).
+  - **Korekta redakcyjna:** Copilot sam wykrył i poprawił literówkę obecną w oryginalnym nagłówku tabeli oraz udokumentował ją w podsumowaniu.
+- **Wniosek praktyczny:** obawa, że przeglądarkowy czat uczelniany okaże się zbyt słaby na realne wykłady, **nie potwierdziła się dla pojedynczego wykładu (5–12 slajdów)**. Warunkiem sukcesu jest załączenie gotowego `index.html` v3 i wyraźny nakaz skopiowania silnika bez zmian przez Code Interpreter. Przy bardzo długich plikach semestralnych (np. 80–170 slajdów) należy wskazywać zakres stron (po 10–12 slajdów naraz).
+
+---
+
+## 9. Rekomendacja końcowa: jakiej ścieżki użyć na UEW?
 
 | Ścieżka | Dla kogo | Co trzeba zainstalować | Jak to działa | Jakość wizualna |
 |---|---|---|---|---|
-| **A. Microsoft 365 Copilot + załączony `index.html`** *(Wariant 0 w [`PROMPT.md`](PROMPT.md))* | **Wykładowcy i studenci nietechniczni** (konto uczelniane UEW) | **Nic** (tylko przeglądarka) | Pobierasz `index.html`, załączasz przez spinacz w `copilot.cloud.microsoft`, wklejasz prompt i pobierasz gotowy plik HTML. | **Wysoka** (100% silnika UEW, zero grzebania w kodzie) |
+| **A. Microsoft 365 Copilot + załączony `index.html`** *(Wariant 0 i 0B w [`PROMPT.md`](PROMPT.md))* | **Wykładowcy i studenci nietechniczni** (konto uczelniane UEW) | **Nic** (tylko przeglądarka) | Pobierasz `index.html`, załączasz przez spinacz w `copilot.cloud.microsoft` (dla odświeżenia: razem ze starym PDF/PPTX), wklejasz prompt i pobierasz gotowy plik HTML. | **Wysoka** (100% silnika UEW, zero grzebania w kodzie) |
 | **B. VS Code + GitHub Copilot + `szablon.html`** | Studenci techniczni (darmowy GitHub Education Pack) | VS Code + git | Edytujesz krótki `szablon.html` (~230 linii) z `.github/copilot-instructions.md`, na koniec sklejasz 1 plik skryptem Pythona. | **Bardzo wysoka** (łatwe iteracje i własne komponenty) |
 | **C. Claude Code / Cursor / Codex** | Zespoły projektowe, złożone wizualizacje (np. tablice FLIP, niestandardowe wykresy) | CLI / IDE | Pełna praca na repo + skill `.claude/skills/uew-prezentacja-html/SKILL.md` + automatyczne testy w Chrome/PDF. | **Maksymalna** (możliwość rozbudowy silnika) |
 
 ---
 
-## 8. Najważniejsze zasady, które potwierdził ten research
+## 10. Najważniejsze zasady, które potwierdził ten research
 
 1. **Nie każ AI wymyślać silnika od zera.** Oddzielenie gotowego, sprawdzonego silnika (`<style>` + `UEWSlides`) od treści slajdów i `DATA` podnosi jakość nawet w przeglądarkowym Copilocie do poziomu ręcznie dopracowanej prezentacji.
 2. **Zawsze sprawdzaj slajdy wzrokowo, nie tylko w konsoli.** Drobne błędy CSS (jak łamanie `<span>` czy zjedzone spacje w flexboxie) nie zgłaszają żadnych błędów w DevTools.

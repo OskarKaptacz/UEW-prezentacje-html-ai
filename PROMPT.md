@@ -16,9 +16,10 @@ Użyj załączonego pliku index.html jako dokładnego szablonu.
 KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie treść slajdów <section class="slide"> oraz obiekt DATA i wywołania UEWSlides.lineChart / UEWSlides.init.
 
 ZASADY:
-- Używaj wyłącznie gotowych klas z index.html (.cover, .title-wrap, .cover-card, .cover-kpis, .row.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .ptbl, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...) i UEWSlides.init(...).
+- Używaj wyłącznie gotowych klas z index.html (.cover, .cover.dark, .section, .title-wrap, .cover-card, .cover-kpis, .row.r2/.r3/.r4, .box, .band, .stat, .stat.hl, .stat.warm, .vs, .vs-col, .ptbl, .ptbl.compact, .matrix2x2, .def-box, .quote, .formula, .code-box, .agenda, .steps, .media-split, .media-full, .timeline, .notice, .facts, .chart-grid) oraz UEWSlides.lineChart(...), UEWSlides.barChart(...) i UEWSlides.init(...).
 - Wszystkie liczby zapisz raz w stałej DATA w <script> i generuj z nich karty/tabele/wykres. Nie zmyślaj liczb — brakujące oznacz [DO UZUPEŁNIENIA].
 - Na każdym slajdzie dodaj krótkie notatki mówcy w <aside class="speaker"> z szacowanym czasem i krokami [klik 1], [klik 2].
+- Nie pisz meta-komentarzy o samym szablonie ani o przerabianiu slajdów w treści slajdów ani w stopce (data-cue) — stopka ma być naturalnym podpisem dla odbiorców.
 - Zwróć gotowy, kompletny plik HTML do pobrania.
 
 MÓJ TEMAT I MATERIAŁY:
@@ -30,6 +31,50 @@ MÓJ TEMAT I MATERIAŁY:
 
 3. Pobierz wygenerowany plik `.html` i otwórz go dwuklikiem w przeglądarce (plan B na salę: `Cmd/Ctrl + P` → PDF).
 4. *(Opcjonalnie)* Chcesz oficjalne logo i wzór UEW oraz lokalny font Poppins offline? Rozpakuj ZIP repo, pobierz `UEW.zip` z https://uew.pl/materialy-do-pobrania/ i wrzuć pliki jako `assets/uew-logo.svg` oraz `assets/uew-pattern.svg` obok pliku HTML — silnik wykryje je automatycznie.
+
+---
+
+## Wariant 0B: Odświeżacz starych prezentacji (PDF / PPTX → styl UEW)
+
+Masz gotowy wykład albo prezentację w **PDF** lub **PowerPoint (PPTX)** na starym szablonie i chcesz nadać jej nowoczesny wygląd UEW **bez przepisywania treści**?
+
+> **Uczciwa wskazówka o limicie stron:** w przeglądarkowym **Microsoft 365 Copilot** najlepiej wrzucać prezentacje po **5–12 slajdów naraz** (jeden wykład lub rozdział). Jeśli masz cały semestr w jednym pliku (np. 80–170 slajdów), poproś w prompcie o konkretny zakres stron (np. *„przerób tylko slajdy 1–12”*) albo podziel PDF na wykłady.
+
+1. Załącz w Microsoft 365 Copilot / ChatGPT / Claude **dwa pliki przez spinacz**:
+   - nasz wzorzec [`index.html`](index.html),
+   - swoją starą prezentację (`.pdf` lub `.pptx`).
+2. Wklej ten prompt:
+
+```text
+Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając załączonego pliku index.html jako dokładnego szablonu.
+
+KRYTYCZNA ZASADA TECHNICZNA:
+NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie <section class="slide"> oraz ewentualny blok DATA / wywołania UEWSlides.
+
+ZASADY ODŚWIEŻANIA TREŚCI (100% WIERNOŚCI MERYTORYCZNEJ):
+1. Zachowaj wszystkie definicje, fakty, liczby, nazwiska, wzory i kod ze źródła. Nie zmyślaj nowych danych — ewentualne braki oznacz [DO UZUPEŁNIENIA]. Jeśli poprawisz oczywistą literówkę ze źródła, wypisz ją na końcu w podsumowaniu.
+2. Zamiast ścian tekstu dobierz właściwy gotowy komponent z silnika v3:
+   - okładka wykładu: .cover.dark (lub jasna .cover) + .cover-card z planem,
+   - przekładnik między rozdziałami: .slide.section (granatowy, mocny kontrast),
+   - plan wykładu: .agenda (z wyróżnionym .now),
+   - definicje i cytaty: .def-box oraz .quote,
+   - porównania dwóch podejść (zalety/wady, A vs B): .vs + .vs-col (.brand / .hl),
+   - tabele wielowierszowe: .ptbl.compact,
+   - 4 powiązane pojęcia lub analiza 2×2: .matrix2x2 (.mcell.c-brand/.c-accent/.c-green/.c-violet/.c-sky),
+   - wzory matematyczne: .formula (.frac, .vars), kod/SQL/algorytmy: .code-box, kroki procesu: .steps,
+   - wykresy liczbowe: UEWSlides.lineChart(...) lub UEWSlides.barChart(...) zasilane z jednej stałej DATA.
+3. Rysunki i schematy ze źródła:
+   - jeśli źródło ma prosty diagram blokowy/sieciowy/architektury — przerysuj go jako czysty, czytelny inline SVG w .media-split (opcjonalnie z 1–2 krokami .frag data-step="1"),
+   - jeśli źródło ma zdjęcie, złożony zrzut ekranu lub ilustrację trudną do przerysowania — wstaw .media-split lub .media-full z .media-placeholder i opisem, jaki obrazek ze slajdu nr X tam podmienić.
+4. Długie slajdy z oryginału rozbij na 2 czytelne ekrany (max ~60% zapełnienia), a dwa bardzo skąpe slajdy organizacyjne możesz scalić w jeden przejrzysty slajd.
+5. Na każdym slajdzie dodaj krótkie notatki mówcy w <aside class="speaker"> (szacowany czas + treść do powiedzenia).
+6. NIE wpisuj w treści slajdów ani w stopce (data-cue) meta-komentarzy typu „połączono dwa slajdy” czy „odświeżony szablon” — stopki mają brzmieć naturalnie na rzutniku.
+7. Zwróć gotowy, kompletny plik HTML do pobrania oraz krótką listę: liczba slajdów, poprawione literówki i ewentualne miejsca [DO UZUPEŁNIENIA] lub obrazki do podmiany.
+
+ZAKRES DO ODŚWIEŻENIA:
+- Zakres stron/slajdów: [NP. wszystkie slajdy / tylko slajdy 1–12]
+- Przedmiot / prowadzący (opcjonalnie, jeśli brak na okładce): [WPISZ LUB ZOSTAW ZE ŹRÓDŁA]
+```
 
 ---
 

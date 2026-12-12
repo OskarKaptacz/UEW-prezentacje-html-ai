@@ -46,6 +46,10 @@ Nie potrzebujesz gita, terminala ani wiedzy programistycznej. Wystarczy przeglą
    - `Cmd + P` / `Ctrl + P` → **Zapisz jako PDF** — gotowy zapasowy PDF (`1600×900`, każdy slajd w stanie końcowym).
    - *(Nie musisz pamiętać skrótów — po najechaniu myszką w prawy dolny róg pojawia się dyskretny pasek przycisków: `← → Spis Notatki PDF Pełny ekran`.)*
 
+### Masz już stary wykład w PDF lub PowerPoint? (Tryb „Odświeżacza”)
+
+Nie musisz pisać prezentacji od zera. W [**`PROMPT.md` (Wariant 0B)**](PROMPT.md#wariant-0b-odświeżacz-starych-prezentacji-pdf--pptx--styl-uew) znajdziesz gotowy prompt do odświeżania istniejących wykładów: załączasz w AI nasz plik [`index.html`](index.html) **oraz swój plik `.pdf` / `.pptx`**, a AI przenosi 100% merytoryki (definicje, tabele, wzory, kod, a nawet proste schematy przerysowane na klikalne SVG) na czysty styl UEW. *(Dla przeglądarkowego Copilota najlepiej podawać po 5–12 slajdów naraz.)*
+
 ---
 
 ## Jak to wygląda
@@ -66,12 +70,13 @@ Prezentacja ma stałą scenę `1600×900` (nic się nie rozjeżdża między komp
 
 ## Research: co odkryliśmy podczas testów
 
-Pełny raport z 4 eksperymentów i 8 zrzutami porównawczymi znajduje się w [**`RESEARCH.md`**](RESEARCH.md). Najważniejsze wnioski w skrócie:
+Pełny raport z 5 eksperymentów i 8 zrzutami porównawczymi znajduje się w [**`RESEARCH.md`**](RESEARCH.md). Najważniejsze wnioski w skrócie:
 
 1. **Same wytyczne tekstowe (Markdown) nie wystarczają.** Nawet bardzo mocny model (**Claude Sonnet 5.5**) generujący kod od zera z samego opisu wyprodukował poprawny, ale wizualnie płaski szablon (`19/20` technicznie + 2 drobne błędy CSS widoczne dopiero na zrzutach).
 2. **Wydzielony silnik (`engine/`) wyrównuje poziom wszystkich modeli.** Gdy AI nie musi wymyślać 1000+ linii CSS i silnika animacji, tylko wypełnia gotowe klasy i obiekt `DATA`, to **darmowy DeepSeek (0 zł)**, **szybki Haiku (~$0,64)** i **uczelniany Microsoft 365 Copilot (0 zł)** osiągają ten sam wysoki poziom wizualny co najdroższe modele.
 3. **Styl musi być uniwersalny.** Domyślny motyw to czysty układ akademicko-biznesowy (dla każdego przedmiotu), a styl „czatu AI” jest dostępny jako opcjonalny `theme: 'chat'`.
 4. **Działa w podglądzie Copilota i offline.** Silnik jest zabezpieczony przed ograniczeniami sandboxa `iframe` (CSP + `history.replaceState`) i ma dołączony otwarty font **Poppins** (`SIL OFL`).
+5. **Uczelniany Copilot radzi sobie z „Odświeżaczem” realnych wykładów PDF.** W teście na prawdziwym 10-slajdowym wykładzie PDF + `index.html` v3 Microsoft 365 Copilot (`Auto`, 0 zł) wygenerował kompletne 10 slajdów w **35 sekund** — z przerysowanym schematem SVG na kliknięcie, poprawioną literówką, spisem `G` i zerem błędów w podglądzie na żywo.
 
 ---
 
@@ -152,7 +157,8 @@ Repozytorium ma gotowe instrukcje dla wszystkich popularnych narzędzi:
 - [x] Testy porównawcze 5 modeli (Microsoft 365 Copilot, Claude Haiku/Sonnet 5.5, Gemini 4 Carbon, DeepSeek V4.1 Flash Free) + [`RESEARCH.md`](RESEARCH.md)
 - [x] Przebudowa `README.md` pod osoby nietechniczne ze zrzutami ekranu i tabelą modeli
 - [x] Pakiet komponentów akademickich v3 w silniku: ciemna okładka UEW (`.cover.dark`), slajd rozdziałowy (`.section`), porównanie `.vs`, `.ptbl.compact`, macierz 2×2 (`.matrix2x2`), wzory (`.formula`), kod (`.code-box`), definicje/cytaty, plan wykładu (`.agenda`), grafiki (`.media-split`/`.media-full`), wykres słupkowy (`UEWSlides.barChart`), spis slajdów (`G`) i pasek przycisków w rogu
-- [ ] Ręczne testy GitHub Copilot (VS Code), ChatGPT i „odświeżacza” starych wykładów PDF/PPTX
+- [x] Tryb „Odświeżacza prezentacji” (PDF/PPTX → styl UEW) w `PROMPT.md` i `SKILL.md` + testy na prawdziwym 10-slajdowym wykładzie (w tym w uczelnianym Microsoft 365 Copilot: 35 s, 0 zł)
+- [ ] Ręczne testy GitHub Copilot (VS Code) i ChatGPT
 - [x] Publikacja podglądu na żywo przez GitHub Pages: **https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/**
 
 ---

@@ -12,7 +12,9 @@
 ![PDF](https://img.shields.io/badge/eksport%20PDF-1600%C3%97900-192878)
 
 <p>
-  <a href="#jak-zacząć-dla-osób-nietechnicznych"><strong>Jak zacząć (bez kodu) »</strong></a>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/"><strong>Podgląd na żywo (Demo) »</strong></a>
+  ·
+  <a href="#jak-zacząć-dla-osób-nietechnicznych">Jak zacząć (bez kodu)</a>
   ·
   <a href="#jak-to-wygląda">Zrzuty ekranu</a>
   ·
@@ -149,7 +151,7 @@ Repozytorium ma gotowe instrukcje dla wszystkich popularnych narzędzi:
 - [x] Przebudowa `README.md` pod osoby nietechniczne ze zrzutami ekranu i tabelą modeli
 - [ ] Ręczne testy GitHub Copilot (VS Code) i ChatGPT (przeglądarka)
 - [ ] Dodatkowe komponenty silnika: ciemna okładka UEW (`.cover.dark` z białym logo), wykres słupkowy z linią celu i tablica FLIP
-- [ ] Publikacja podglądu na żywo przez GitHub Pages
+- [x] Publikacja podglądu na żywo przez GitHub Pages: **https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/**
 
 ---
 

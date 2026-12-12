@@ -203,7 +203,17 @@ Każda prezentacja **musi** dać się wyeksportować w przeglądarce (`Ctrl/Cmd 
 - **Nie rób ścian tekstu:** maksymalnie 3–5 krótkich punktów albo 2–4 karty na slajd. Pełne zdania do powiedzenia przenieś do `<aside class="speaker">`.
 - **Motyw przewodni dopasowany do tematu:** jeśli temat ma naturalną metaforę wizualną (np. czat, pulpit analityczny, karta procesu, mapa drogowa), wykorzystaj ją spójnie w nagłówku/stopce lub na slajdzie tytułowym — ale nie kosztem czytelności.
 - **Różnorodność układów:** przeplataj typy slajdów (np. tytuł → karty 3-kolumnowe → wykres SVG + boksy KPI po prawej → tabela z wyróżnieniem → cytat/cel w dużej ramce → podsumowanie liczbowe), unikaj 5 identycznych slajdów z listą punktowaną pod rząd.
-- **Slajdy zapasowe:** jeśli projekt ma złożone obliczenia lub dane, umieść na końcu 1–2 slajdy zapasowe z tabelą/założeniami na wypadek pytań prowadzącego.
+- **Komponenty akademickie v3 dostępne w silniku `engine/`:**
+  - `.slide.cover.dark` (ciemna okładka UEW pod białe logo) i `.slide.section` (zatrzymany ciemny slajd rozdziałowy),
+  - `.agenda` (plan wykładu ze stanami `.done` / `.now`) i `.bib` (spis literatury),
+  - `.vs` (porównanie 2-kolumnowe `.vs-col` + `.vs-col.hl`) oraz `.ptbl.compact` (6–9 wierszy bez wylewania się ze slajdu),
+  - `.matrix2x2` (4 ćwiartki `.mcell` z kolorami `.c-green`/`.c-accent`/`.c-violet`/`.c-sky` — SWOT, macierz ryzyk),
+  - `.media-split` / `.media-full` / `.media-placeholder` (obrazki, schematy, diagramy ze źródłem),
+  - `.def-box` (definicja z terminem) i `.quote` (cytat z autorem `.cite`),
+  - `.formula` (wzór z ułamkami `.frac` i legendą zmiennych `.vars`) oraz `.code-box` (kod / SQL / reguły `IF → THEN`),
+  - `.steps` (numerowana procedura krok po kroku pod `.frag`),
+  - `UEWSlides.barChart(...)` (wykres słupkowy SVG z animacją i poziomą linią celu),
+  - nawigacja dla długich wykładów: spis slajdów (**klawisz `G`**) i dyskretny pasek przycisków w dolnym rogu (pojawia się po najechaniu myszką).
 
 ---
 

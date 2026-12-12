@@ -888,6 +888,564 @@ svg .frag { transform: none; transition: opacity .55s var(--ease); }
 .thanks-row { display: flex; gap: 24px; align-items: flex-end; margin-top: auto; }
 .thanks-row .msg { font-size: 20px; }
 
+/* ============================================================================
+   PAKIET AKADEMICKI v3 (wykłady UEW: tabele, porównania, grafiki, wzory, kod,
+   definicje/cytaty, plan wykładu, macierz 2×2, kroki, slajd rozdziałowy,
+   ciemna okładka, wykres słupkowy, spis slajdów G i pasek przycisków)
+   ============================================================================ */
+
+/* 1. Kompaktowa tabela (6–9 wierszy, np. porównania kryterialne) */
+.ptbl.compact { border-spacing: 0 5px; font-size: 15.5px; }
+.ptbl.compact th { padding: 0 14px 4px; font-size: 11.5px; }
+.ptbl.compact td { padding: 10px 14px; line-height: 1.35; }
+.ptbl.compact .pill { min-width: 68px; padding: 4px 10px; font-size: 13.5px; }
+
+/* 2. Porównanie 2-kolumnowe A vs B (.vs) */
+.vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.vs-col {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 6px solid var(--gray);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 26px rgba(25, 40, 120, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vs-col.brand { border-top-color: var(--brand); }
+.vs-col.hl {
+  background: var(--brand);
+  border-color: var(--brand);
+  border-top-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 16px 38px rgba(25, 40, 120, .2);
+}
+.vs-col h3 { font: 600 26px/1.2 var(--f-display); color: var(--brand); }
+.vs-col.hl h3 { color: #fff; }
+.vs-col.hl .k { color: var(--accent); }
+.vs-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.vs-col li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 17px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.vs-col li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.vs-col.hl li { color: #e7eaf8; }
+.vs-col li b { color: var(--brand); font-weight: 600; }
+.vs-col.hl li b { color: var(--accent); }
+.vs-col .vs-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.vs-col.hl .vs-foot { border-top-color: rgba(255, 255, 255, .18); color: #c9cfee; }
+
+/* 3. Slajdy z grafiką / schematem (.media-split, .media-full) */
+.media-split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 26px;
+  flex: 1;
+  min-height: 0;
+}
+.media-split.rev { grid-template-columns: 1fr 1.45fr; }
+.media-frame {
+  background: #f8f9fc;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(25, 40, 120, .05);
+}
+.media-frame img, .media-frame svg {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.media-cap {
+  font: 500 13px/1.3 var(--f-mono);
+  color: var(--muted);
+  text-align: center;
+  flex: none;
+}
+.media-full {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.media-full .media-frame { flex: 1; }
+.media-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.media-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 2px dashed var(--gray);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  background: rgba(255, 255, 255, .65);
+}
+.media-placeholder b { color: var(--brand); font-size: 18px; }
+
+/* 4. Definicje i cytaty z autorem (.def-box, .quote) */
+.def-box {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--brand);
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 8px 24px rgba(25, 40, 120, .06);
+}
+.def-box .term {
+  font: 700 22px/1.25 var(--f-display);
+  color: var(--brand);
+  margin-top: 6px;
+}
+.def-box p {
+  font-size: 18px;
+  line-height: 1.48;
+  color: var(--ink);
+  margin-top: 8px;
+}
+.def-box .src-note {
+  display: block;
+  margin-top: 10px;
+  font: 500 13px/1 var(--f-mono);
+  color: var(--muted);
+}
+
+.quote {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 26px 32px 24px 66px;
+  box-shadow: 0 10px 26px rgba(25, 40, 120, .06);
+}
+.quote::before {
+  content: "„";
+  position: absolute;
+  left: 20px;
+  top: 6px;
+  font: 700 68px/1 var(--f-display);
+  color: var(--accent);
+}
+.quote p {
+  font: 500 21px/1.44 var(--f-body);
+  color: var(--brand);
+}
+.quote .cite {
+  display: block;
+  margin-top: 12px;
+  font: 600 14px/1.2 var(--f-mono);
+  color: var(--muted);
+}
+
+/* 5. Wzory matematyczne / finansowe (.formula) i kod / reguły (.code-box) */
+.formula {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--accent);
+  border-radius: 18px;
+  padding: 24px 32px;
+  box-shadow: 0 12px 30px rgba(25, 40, 120, .08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.formula .eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 600 32px/1.3 var(--f-display);
+  color: var(--brand);
+  padding: 14px 20px;
+  background: #f5f6fb;
+  border-radius: 12px;
+}
+.formula .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: .82em;
+  line-height: 1.15;
+  margin: 0 4px;
+}
+.formula .frac .num { border-bottom: 2.5px solid var(--brand); padding: 0 10px 4px; }
+.formula .frac .den { padding: 4px 10px 0; }
+.formula .vars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 20px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.formula .vars b { color: var(--brand); font-weight: 600; }
+
+.code-box {
+  background: #101a4d;
+  color: #e9edf9;
+  border-radius: 16px;
+  padding: 22px 26px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 16.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(16, 26, 77, .22);
+  border-left: 5px solid var(--accent);
+}
+.code-box .kw { color: var(--accent); font-weight: 600; }
+.code-box .val { color: var(--sky); }
+.code-box .ok { color: var(--green); font-weight: 600; }
+.code-box .cm { color: #8c96c7; }
+
+/* 6. Plan wykładu (.agenda) i literatura (.bib) */
+.agenda {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 18px;
+}
+.agenda.one { grid-template-columns: 1fr; }
+.agenda li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px 20px;
+  font: 500 18px/1.3 var(--f-body);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(25, 40, 120, .04);
+}
+.agenda li .idx {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--gray-soft);
+  color: var(--brand);
+  font: 700 14px/34px var(--f-mono);
+  text-align: center;
+  flex: none;
+}
+.agenda li.done { opacity: .62; }
+.agenda li.done .idx { background: var(--green-soft); color: var(--green-ink); }
+.agenda li.now {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(25, 40, 120, .2);
+}
+.agenda li.now .idx { background: var(--accent); color: var(--brand); }
+
+.bib {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bib li {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.bib li b { color: var(--brand); }
+
+/* 7. Macierz 2×2 (.matrix2x2 — SWOT, ryzyka, oceny 2D) */
+.matrix2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+.mcell {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 6px solid var(--brand);
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 8px 22px rgba(25, 40, 120, .05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mcell.c-green { border-top-color: var(--green); }
+.mcell.c-accent { border-top-color: var(--accent); }
+.mcell.c-violet { border-top-color: var(--violet); }
+.mcell.c-sky { border-top-color: var(--sky); }
+.mcell h3 { font: 600 20px/1.2 var(--f-display); color: var(--brand); }
+.mcell ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.mcell li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.38; color: var(--ink); }
+.mcell li::before { content: "•"; position: absolute; left: 2px; color: var(--accent-ink); font-weight: 700; }
+
+/* 8. Numerowana procedura krok po kroku (.steps) */
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 16px 22px;
+  box-shadow: 0 6px 18px rgba(25, 40, 120, .05);
+}
+.steps li .sn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--accent);
+  font: 700 16px/38px var(--f-mono);
+  text-align: center;
+  flex: none;
+}
+.steps li .st { font: 600 19px/1.3 var(--f-display); color: var(--brand); }
+.steps li p { font-size: 16px; line-height: 1.44; color: var(--muted); margin-top: 4px; }
+
+/* 9. Ciemny slajd rozdziałowy (.slide.section) i ciemna okładka (.slide.cover.dark) */
+.slide.dark, .slide.section {
+  background: var(--brand);
+  color: #fff;
+}
+.slide.dark::before, .slide.section::before { opacity: .14; }
+.slide.dark .brand-tag, .slide.section .brand-tag {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+.slide.dark .crumb, .slide.section .crumb { color: #c9cfee; }
+.slide.dark .brandmark-fallback, .slide.section .brandmark-fallback {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .24);
+  color: #fff;
+}
+.slide.dark .brandmark-fallback .mark-sq, .slide.section .brandmark-fallback .mark-sq {
+  background: rgba(255, 255, 255, .2);
+}
+.slide.dark .brandmark-fallback small, .slide.section .brandmark-fallback small { color: #c9cfee; }
+.slide.dark .slide-foot, .slide.section .slide-foot {
+  border-top-color: rgba(255, 255, 255, .2);
+  color: #c9cfee;
+}
+.slide.dark .slide-foot .pg, .slide.section .slide-foot .pg {
+  color: var(--accent);
+  border-left-color: rgba(255, 255, 255, .2);
+}
+.slide.cover.dark h1 { color: #fff; }
+.slide.cover.dark h1 em,
+.slide.dark h2 em,
+.slide.section h2 em {
+  color: var(--brand);
+  background: linear-gradient(transparent 14%, var(--accent) 14%, var(--accent) 94%, transparent 94%) no-repeat 0 0 / 100% 100%;
+  padding: 0 8px;
+}
+.slide.cover.dark .kicker { color: var(--accent); }
+.slide.cover.dark .title-wrap p { color: #d7dcf3; }
+.slide.cover.dark .cover-card {
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .2);
+}
+
+.section-body {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  max-width: 1120px;
+}
+.section-body .sec-no {
+  display: inline-block;
+  font: 700 18px/1 var(--f-mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: var(--accent);
+  padding: 10px 18px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+.section-body h2 {
+  position: static;
+  color: #fff;
+  font-size: 64px;
+  line-height: 1.08;
+}
+.section-body h2::after { width: 84px; height: 5px; margin-top: 22px; }
+.section-body p {
+  margin-top: 24px;
+  font-size: 24px;
+  line-height: 1.45;
+  color: #d5d9f1;
+  max-width: 880px;
+}
+
+/* 10. Wykres słupkowy SVG (UEWSlides.barChart) */
+.svg-bar {
+  fill: var(--brand);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.svg-bar.hi { fill: var(--accent); }
+.svg-bar.green { fill: var(--green); }
+.svg-bar.violet { fill: var(--violet); }
+.slide.active .svg-bar {
+  animation: uew-bar-y .75s var(--ease) both;
+  animation-delay: calc(var(--base, 1.05s) + .25s + var(--bi, 0) * 85ms);
+}
+@keyframes uew-bar-y { from { transform: scaleY(0); } }
+.svg-bar-val { font: 700 16px var(--f-body); fill: var(--brand); }
+.svg-target { stroke: var(--violet); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.svg-target-lbl { font: 600 13.5px var(--f-body); fill: var(--violet); }
+
+/* 11. Dyskretny pasek przycisków w rogu (dla osób nietechnicznych) */
+.dock {
+  position: fixed;
+  right: 16px;
+  bottom: 34px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(13, 20, 64, .88);
+  border: 1px solid rgba(255, 255, 255, .16);
+  opacity: .22;
+  transition: opacity .25s var(--ease);
+  z-index: 65;
+}
+.dock:hover, .dock:focus-within { opacity: 1; }
+.dock button {
+  appearance: none;
+  border: 0;
+  background: rgba(255, 255, 255, .08);
+  color: #e7edf6;
+  font: 500 12.5px/1 var(--f-body);
+  padding: 8px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.dock button:hover { background: var(--accent); color: var(--brand); }
+
+/* 12. Spis slajdów (klawisz G / przycisk Spis — dla dużych wykładów) */
+.overview {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 20, 64, .94);
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  padding: 32px 44px;
+  color: #fff;
+  overflow: auto;
+}
+.overview.open { display: flex; }
+.ov-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+.ov-head h3 { font: 600 22px/1.2 var(--f-display); color: #fff; }
+.ov-head button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: transparent;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font: 500 14px/1 var(--f-body);
+  cursor: pointer;
+}
+.ov-head button:hover { background: var(--accent); color: var(--brand); border-color: var(--accent); }
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.ov-item {
+  text-align: left;
+  appearance: none;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform .18s var(--ease), border-color .18s, background .18s;
+}
+.ov-item:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(255, 255, 255, .12); }
+.ov-item.cur { border-color: var(--accent); background: rgba(250, 175, 15, .18); }
+.ov-item .ov-n { font: 700 12px/1 var(--f-mono); color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+.ov-item .ov-t { font: 600 16px/1.3 var(--f-body); color: #fff; }
+.ov-item .ov-c { font: 400 12.5px/1.3 var(--f-body); color: #b9c2ea; }
+
 /* ==================== INTERFEJS PREZENTACJI (poza slajdem) ==================== */
 .progress {
   position: fixed;
@@ -969,13 +1527,13 @@ aside.speaker { display: none; }
   }
   .slide:last-of-type { break-after: auto; page-break-after: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  h2 .w, [data-a], .frag, .sw, .msg.b, .svg-pt, .svg-pt-lbl {
+  h2 .w, [data-a], .frag, .sw, .msg.b, .svg-pt, .svg-pt-lbl, .svg-bar {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
   }
   h2::after { transform: none !important; }
-  .msg.b .dots, .typing, .svg-pulse, .wipe, .clicks, .progress, .counter, .notes, .hint, .svg-head {
+  .msg.b .dots, .typing, .svg-pulse, .wipe, .clicks, .progress, .counter, .notes, .hint, .svg-head, .dock, .overview {
     display: none !important;
   }
   .msg.b .body { visibility: visible !important; }

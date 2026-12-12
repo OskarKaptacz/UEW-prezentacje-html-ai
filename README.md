@@ -40,9 +40,11 @@ Nie potrzebujesz gita, terminala ani wiedzy programistycznej. Wystarczy przeglą
    > **Ważne:** nie wklejaj w Microsoft 365 Copilot samego linku do GitHuba — jego środowisko dostaje wtedy błąd `403` i nie czyta szablonu. Po załączeniu pliku przez spinacz Copilot zachowuje **100% stylu UEW** i od razu pokazuje podgląd na żywo!
 3. **Pobierz wygenerowany plik `.html` i otwórz go dwuklikiem w przeglądarce:**
    - `→` / `←` lub `Spacja` — następny krok animacji / poprzedni slajd,
+   - `G` — spis wszystkich slajdów (szybki skok na długim wykładzie),
    - `F` — pełny ekran na rzutniku,
    - `N` — panel notatek mówcy (czas + tekst do powiedzenia),
    - `Cmd + P` / `Ctrl + P` → **Zapisz jako PDF** — gotowy zapasowy PDF (`1600×900`, każdy slajd w stanie końcowym).
+   - *(Nie musisz pamiętać skrótów — po najechaniu myszką w prawy dolny róg pojawia się dyskretny pasek przycisków: `← → Spis Notatki PDF Pełny ekran`.)*
 
 ---
 
@@ -149,8 +151,8 @@ Repozytorium ma gotowe instrukcje dla wszystkich popularnych narzędzi:
 - [x] Samowystarczalny [`index.html`](index.html), skrypt sklejający i skrypt `podlacz-logo-uew.py`
 - [x] Testy porównawcze 5 modeli (Microsoft 365 Copilot, Claude Haiku/Sonnet 5.5, Gemini 4 Carbon, DeepSeek V4.1 Flash Free) + [`RESEARCH.md`](RESEARCH.md)
 - [x] Przebudowa `README.md` pod osoby nietechniczne ze zrzutami ekranu i tabelą modeli
-- [ ] Ręczne testy GitHub Copilot (VS Code) i ChatGPT (przeglądarka)
-- [ ] Dodatkowe komponenty silnika: ciemna okładka UEW (`.cover.dark` z białym logo), wykres słupkowy z linią celu i tablica FLIP
+- [x] Pakiet komponentów akademickich v3 w silniku: ciemna okładka UEW (`.cover.dark`), slajd rozdziałowy (`.section`), porównanie `.vs`, `.ptbl.compact`, macierz 2×2 (`.matrix2x2`), wzory (`.formula`), kod (`.code-box`), definicje/cytaty, plan wykładu (`.agenda`), grafiki (`.media-split`/`.media-full`), wykres słupkowy (`UEWSlides.barChart`), spis slajdów (`G`) i pasek przycisków w rogu
+- [ ] Ręczne testy GitHub Copilot (VS Code), ChatGPT i „odświeżacza” starych wykładów PDF/PPTX
 - [x] Publikacja podglądu na żywo przez GitHub Pages: **https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/**
 
 ---

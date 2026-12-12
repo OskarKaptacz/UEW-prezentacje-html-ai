@@ -312,6 +312,71 @@
   }
 
   /* ==========================================================================
+     GOTOWY KOMPONENT v3: Wykres słupkowy SVG z animacją i linią celu
+     ========================================================================== */
+  function barChart(containerOrId, opts) {
+    const root = typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+    if (!root) return null;
+
+    const W = opts.width || 1000;
+    const H = opts.height || 550;
+    const L = 74, R = 36, T = 44, B = 58;
+    const iw = W - L - R;
+    const ih = H - T - B;
+    const labels = opts.labels || [];
+    const values = opts.values || [];
+    const n = labels.length;
+    const maxData = values.length ? Math.max(...values) : 100;
+    const yMax = opts.yMax || Math.ceil((maxData * 1.15) / 10) * 10 || 100;
+    const yStep = opts.yStep || Math.max(1, Math.round(yMax / 5));
+    const unit = opts.unit !== undefined ? opts.unit : '';
+    const dec = opts.dec || 0;
+    const hiIdx = opts.highlightIndex != null ? opts.highlightIndex : null;
+    const barClasses = opts.barClasses || [];
+
+    const slot = n > 0 ? iw / n : iw;
+    const barW = Math.min(82, slot * 0.56);
+    const cx = i => L + slot * (i + 0.5);
+    const y = v => T + ih * (1 - v / yMax);
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.ariaLabel || 'Wykres słupkowy'}">`;
+    svg += `<g class="svg-grid">`;
+    for (let v = 0; v <= yMax; v += yStep) {
+      svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"${v === 0 ? ' style="stroke:#62666f;stroke-width:1.6"' : ''}/>`;
+    }
+    svg += `</g><g class="svg-ax">`;
+    for (let v = 0; v <= yMax; v += yStep) {
+      svg += `<text x="${L - 14}" y="${y(v) + 5}" text-anchor="end">${v}${unit}</text>`;
+    }
+    labels.forEach((lab, i) => {
+      svg += `<text x="${cx(i)}" y="${H - B + 28}" text-anchor="middle" class="${i === hiIdx ? 'hi' : ''}">${lab}</text>`;
+    });
+    svg += `</g>`;
+
+    /* Słupki */
+    values.forEach((v, i) => {
+      const h = Math.max(2, y(0) - y(v));
+      const cls = barClasses[i] || (i === hiIdx ? 'hi' : '');
+      svg += `<rect class="svg-bar${cls ? ' ' + cls : ''}" style="--bi:${i}" x="${cx(i) - barW / 2}" y="${y(v)}" width="${barW}" height="${h}" rx="8"/>`;
+      svg += `<text class="svg-bar-val" x="${cx(i)}" y="${y(v) - 10}" text-anchor="middle">${format.num(v, dec, false)}${unit}</text>`;
+    });
+
+    /* Opcjonalna pozioma linia celu / średniej */
+    if (opts.targetValue != null) {
+      const ty = y(opts.targetValue);
+      svg += `<line class="svg-target" x1="${L}" x2="${W - R}" y1="${ty}" y2="${ty}"/>`;
+      if (opts.targetLabel) {
+        svg += `<rect x="${L + 8}" y="${ty - 28}" width="${Math.max(120, opts.targetLabel.length * 8.2 + 20)}" height="24" rx="6" fill="#fff" fill-opacity="0.92"/>`;
+        svg += `<text class="svg-target-lbl" x="${L + 16}" y="${ty - 11}">${opts.targetLabel}</text>`;
+      }
+    }
+
+    svg += `</svg>`;
+    root.innerHTML = svg;
+    return { enter() {}, final() {} };
+  }
+
+  /* ==========================================================================
      INICJALIZACJA SILNIKA PREZENTACJI
      ========================================================================== */
   function init(config = {}) {
@@ -324,6 +389,7 @@
     const brandLabel = config.brand || '';
     const showTyping = config.typing !== false;
     const logoSrc = config.logoSrc !== undefined ? config.logoSrc : 'assets/uew-logo.svg';
+    const logoWhiteSrc = config.logoWhiteSrc !== undefined ? config.logoWhiteSrc : 'assets/uew-logo-biale.svg';
     const patternSrc = config.patternSrc !== undefined ? config.patternSrc : 'assets/uew-pattern.svg';
     const logoAlt = config.logoAlt || 'Uniwersytet Ekonomiczny we Wrocławiu';
     const fallbackTitle = config.logoFallbackTitle || 'UEW · Styl';
@@ -375,9 +441,14 @@
       });
     });
 
-    /* Podmiana logo, jeśli użytkownik włożył lokalny plik assets/uew-logo.svg (zero animacji na znaku!) */
+    /* Podmiana logo, jeśli użytkownik włożył lokalne pliki assets/uew-logo*.svg (zero animacji na znaku!) */
     probeImage(logoSrc, src => {
-      stage.querySelectorAll('.brandmark').forEach(el => {
+      stage.querySelectorAll('.slide:not(.dark):not(.section) .brandmark').forEach(el => {
+        el.innerHTML = `<img src="${src}" alt="${logoAlt}">`;
+      });
+    });
+    probeImage(logoWhiteSrc, src => {
+      stage.querySelectorAll('.slide.dark .brandmark, .slide.section .brandmark').forEach(el => {
         el.innerHTML = `<img src="${src}" alt="${logoAlt}">`;
       });
     });
@@ -407,13 +478,30 @@
       walk(h);
     });
 
-    /* Elementy interfejsu prezentacji */
+    /* Elementy interfejsu prezentacji (+ spis slajdów G i pasek przycisków dla wykładowcy) */
     stage.insertAdjacentHTML('beforeend',
       `<div class="wipe" id="uew-wipe"><div class="wipe-label" id="uew-wipe-label"><span class="no"></span><span class="tt"></span></div></div>`);
+    const ovItems = slides.map((s, i) => {
+      const t = s.dataset.title || `Slajd ${i + 1}`;
+      const c = s.dataset.crumb || '';
+      return `<button class="ov-item" type="button" data-go="${i}"><span class="ov-n">Slajd ${i + 1} / ${slides.length}</span><span class="ov-t">${t}</span>${c ? `<span class="ov-c">${c}</span>` : ''}</button>`;
+    }).join('');
     document.body.insertAdjacentHTML('beforeend',
       `<div class="progress" id="uew-progress"></div>
        <div class="counter" id="uew-counter"></div>
-       <div class="hint" id="uew-hint">→ dalej / krok · ← wstecz · R powtórz · F pełny ekran · N notatki</div>
+       <div class="hint" id="uew-hint">→ dalej / krok · ← wstecz · G spis · N notatki · F pełny ekran · R powtórz</div>
+       <div class="dock" id="uew-dock" aria-label="Sterowanie prezentacją">
+         <button type="button" data-act="back" title="Poprzedni slajd (←)">←</button>
+         <button type="button" data-act="next" title="Następny krok / slajd (→)">→</button>
+         <button type="button" data-act="overview" title="Spis wszystkich slajdów (G)">Spis</button>
+         <button type="button" data-act="notes" title="Notatki mówcy (N)">Notatki</button>
+         <button type="button" data-act="print" title="Eksport do PDF (Cmd/Ctrl + P)">PDF</button>
+         <button type="button" data-act="fs" title="Pełny ekran (F)">Pełny ekran</button>
+       </div>
+       <div class="overview" id="uew-overview" role="dialog" aria-label="Spis slajdów">
+         <div class="ov-head"><h3>Spis slajdów (${slides.length})</h3><button type="button" id="uew-ov-close">Zamknij (Esc)</button></div>
+         <div class="ov-grid">${ovItems}</div>
+       </div>
        <div class="notes" id="uew-notes"></div>`);
 
     const wipe = document.getElementById('uew-wipe');
@@ -422,6 +510,8 @@
     const cnt = document.getElementById('uew-counter');
     const hint = document.getElementById('uew-hint');
     const notes = document.getElementById('uew-notes');
+    const overview = document.getElementById('uew-overview');
+    const dock = document.getElementById('uew-dock');
 
     /* Skalowanie 1600×900 */
     const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / 1600, innerHeight / 900));
@@ -492,6 +582,7 @@
       notes.scrollTop = 0;
       prog.style.width = `${((n + 1) / slides.length) * 100}%`;
       cnt.textContent = `${n + 1} / ${slides.length}`;
+      overview.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === n));
       try { history.replaceState(null, '', '#' + (n + 1)); } catch (_) {}
     };
 
@@ -581,9 +672,44 @@
     const hideHint = () => hint.classList.add('off');
     setTimeout(hideHint, 6000);
 
+    const toggleFullscreen = () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    };
+    const toggleOverview = force => {
+      const open = force !== undefined ? force : !overview.classList.contains('open');
+      overview.classList.toggle('open', open);
+    };
+
+    dock.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      if (act === 'back') back();
+      else if (act === 'next') next();
+      else if (act === 'overview') toggleOverview();
+      else if (act === 'notes') notes.classList.toggle('show');
+      else if (act === 'print') window.print();
+      else if (act === 'fs') toggleFullscreen();
+    });
+    document.getElementById('uew-ov-close').addEventListener('click', () => toggleOverview(false));
+    overview.addEventListener('click', e => {
+      const btn = e.target.closest('.ov-item[data-go]');
+      if (btn) {
+        const target = +btn.dataset.go;
+        toggleOverview(false);
+        go(target, target >= cur ? 1 : -1);
+      } else if (e.target === overview) {
+        toggleOverview(false);
+      }
+    });
+
     addEventListener('keydown', e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       hideHint();
+      if (e.key === 'Escape' && overview.classList.contains('open')) { e.preventDefault(); toggleOverview(false); return; }
+      if (e.key.toLowerCase() === 'g') { e.preventDefault(); toggleOverview(); return; }
+      if (overview.classList.contains('open')) return;
       if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
       else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back(); }
       else if (e.key === 'Home') { e.preventDefault(); go(0, -1); }
@@ -597,13 +723,12 @@
         notes.classList.toggle('show');
       } else if (e.key.toLowerCase() === 'f') {
         e.preventDefault();
-        const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-        if (p && p.catch) p.catch(() => {});
+        toggleFullscreen();
       }
     });
 
     addEventListener('click', e => {
-      if (e.target.closest('.notes, a, button')) return;
+      if (e.target.closest('.notes, .dock, .overview, a, button')) return;
       e.clientX > innerWidth * 0.3 ? next() : back();
     });
 
@@ -630,5 +755,5 @@
     go(startIdx, 1);
   }
 
-  global.UEWSlides = { init, lineChart, format, countUp, tween, later };
+  global.UEWSlides = { init, lineChart, barChart, format, countUp, tween, later };
 })(window);

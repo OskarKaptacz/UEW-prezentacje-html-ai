@@ -12,10 +12,10 @@ Wytyczne, prompty i skille dla narzędzi AI (**GitHub Copilot, Microsoft Copilot
 - To jest **nieoficjalny, studencki projekt edukacyjny**, niepowiązany formalnie z władzami ani Biurem Komunikacji i Promocji UEW.
 - **W tym repozytorium nie ma plików graficznych logo, sygnetu ani wzoru (patternu) UEW.** Znaki graficzne są własnością uczelni.
 - Jeśli przygotowujesz prezentację na zajęcia UEW i chcesz dodać oficjalne logo/wzór:
-  1. Pobierz aktualną paczkę z *Księgą identyfikacji wizualnej* bezpośrednio ze strony lub intranetu UEW.
+  1. Pobierz aktualną paczkę z *Księgą identyfikacji wizualnej* bezpośrednio z oficjalnej strony uczelni: **https://uew.pl/materialy-do-pobrania/**.
   2. Zapisz pliki lokalnie w folderze `assets/` obok swojej prezentacji (np. `assets/uew-logo.svg`, `assets/uew-pattern.svg`).
   3. Pliki pasujące do `assets/uew-*` są wpisane w `.gitignore`, żeby przez przypadek nie trafiły do publicznego repozytorium.
-- Krój pisma **Poppins** jest dostępny na otwartej licencji **SIL Open Font License (OFL)** (np. z Google Fonts).
+- Krój pisma **Poppins** (dołączony w [`assets/fonts/`](assets/fonts/)) jest na otwartej licencji **SIL Open Font License (OFL)** ([`OFL.txt`](assets/fonts/OFL.txt)) — dzięki temu prezentacje działają w 100% offline.
 - Kod i dokumentacja w tym repo są na licencji [MIT](LICENSE).
 
 ---

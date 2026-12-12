@@ -41,12 +41,14 @@ Stosuj rygorystycznie:
 - **Dostępność:** `@media (prefers-reduced-motion: reduce)`.
 
 ## Krok 4: Weryfikacja jakości (obowiązkowa przed oddaniem)
-Sprawdź kod pod kątem najczęstszych błędów modeli AI:
-1. **Przepełnienie slajdów:** czy któryś slajd ma zbyt dużo kart/wierszy tabeli, które mogą wyjść poza wysokość `900px` lub wejść na stopkę? Jeśli tak — skróć treść lub podziel na dwa slajdy.
-2. **Kontrast:** czy gdziekolwiek użyto żółtego `#FAAF0F` jako koloru tekstu na białym tle? Jeśli tak — zamień na `#b47a00` lub `#192878`.
-3. **Błędy JS / SVG:** sprawdź poprawność składni JS, unikalność `id` w SVG (`<linearGradient>`, `<mask>`, `<pattern>`) i czy `viewBox` wykresów mieści wszystkie etykiety (żadne napisy nie są ucięte na krawędziach SVG).
-4. **Spójność danych:** sprawdź, czy sumy i liczby w tekście, na wykresach SVG i w notatkach mówcy są identyczne.
-5. **PDF i cofanie:** upewnij się, że `beforeprint` + `@media print` nie zostawiają niewidocznych elementów (`opacity: 0` lub `stroke-dashoffset: 1`).
+Sprawdź kod (i — jeśli masz dostęp do przeglądarki/Chrome — zrzuty ekranu każdego slajdu) pod kątem najczęstszych błędów modeli AI:
+1. **Przepełnienie i pułapki CSS:** czy któryś slajd ma zbyt dużo treści wchodzącej na stopkę? Czy selektory typu `.kpi > span` nie łamią zagnieżdżonych `<span data-v="...">` do nowych linii? Czy `display: flex` nie zjadł spacji między tekstem a `<span>`?
+2. **Skalowanie w wąskim oknie:** czy `.viewport` ma `grid-template: minmax(0,1fr)/minmax(0,1fr)` albo pozycjonowanie absolutne z ujemnymi marginesami (samo `display: grid; place-items: center` psuje centrowanie poniżej 1600 px)?
+3. **Jakość wizualna i motion design:** czy slajdy mają głębię (delikatne cienie, karty-kotwice `--brand`, subtelny dryfujący wzór tła, skośny *wipe*, `data-words` + zakreślacz `em`, gradient pod wykresem SVG i pulsujący punkt kluczowy)?
+4. **Kontrast:** czy gdziekolwiek użyto żółtego `#FAAF0F` jako koloru tekstu na białym tle? Jeśli tak — zamień na `#b47a00` lub `#192878`.
+5. **Błędy JS / SVG:** sprawdź poprawność składni JS, unikalność `id` w SVG (`<linearGradient>`, `<mask>`, `<pattern>`) i czy `viewBox` wykresów mieści wszystkie etykiety.
+6. **Spójność danych:** sprawdź, czy sumy, średnie i liczby w tekście, na wykresach SVG i w notatkach mówcy są identyczne.
+7. **PDF i cofanie:** upewnij się, że `beforeprint` + `@media print` nie zostawiają niewidocznych elementów, a `Cmd/Ctrl + P` i `Cmd/Ctrl + R` nie są przechwytywane przez handler klawiatury.
 
 Na koniec wypisz użytkownikowi:
 - liczbę slajdów i szacowany czas wystąpienia,

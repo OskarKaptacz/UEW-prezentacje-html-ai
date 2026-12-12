@@ -39,16 +39,16 @@ Skopiuj całość poniżej i uzupełnij sekcję w nawiasach kwadratowych:
 Stwórz profesjonalną prezentację jako JEDEN, samowystarczalny plik HTML (czysty HTML + CSS + Vanilla JS, bez zewnętrznych bibliotek), gotowy do otwarcia dwuklikiem w przeglądarce.
 
 ZASADY WIZUALNE I TECHNICZNE:
-1. Stała scena 1600×900 centrowana na ekranie i skalowana proporcjonalnie przez transform: scale(Math.min(innerWidth/1600, innerHeight/900)). Marginesy boczne 72px, treść między top: 186px a bottom: 100px — nic nie może się ucinać ani nachodzić na stopkę.
-2. Paleta kolorów (styl UEW): tło slajdu #ffffff, główny granat #192878, akcent żółty #FAAF0F (jako tło/podkreślenie; do tekstu na białym tle używaj ciemniejszego #b47a00), tekst #323232, opisy #62666f, linie #e2e3e8; kolory pomocnicze do wykresów: #73BE78, #643C82, #AFE1FA, #B4B4B4.
-3. Typografia: Poppins (Google Fonts + fallback sans-serif), tabular-nums dla liczb, polskie przecinki dziesiętne.
+1. Stała scena 1600×900 centrowana na ekranie (użyj grid-template: minmax(0,1fr)/minmax(0,1fr); place-items: center albo position: absolute; left: 50%; top: 50%; margin: -450px 0 0 -800px) i skalowana przez transform: scale(Math.min(innerWidth/1600, innerHeight/900)). Marginesy boczne 72px, treść między top: 186px a bottom: 100px — nic nie może się ucinać ani nachodzić na stopkę.
+2. Paleta kolorów i głębia (styl UEW): tło slajdu #ffffff z subtelnym dryfującym wzorem geometrycznym, główny granat #192878, akcent żółty #FAAF0F (jako tło/podkreślenie; do tekstu na białym tle używaj ciemniejszego #b47a00), tekst #323232, opisy #62666f, linie #e2e3e8; kolory pomocnicze do wykresów: #73BE78, #643C82, #AFE1FA, #B4B4B4. Wyróżniaj kluczowe kafelki jako ciemnogranatowe karty-kotwice (#192878 z białym tekstem i żółtą etykietą), dodawaj lekkie granatowe cienie (rgba(25,40,120,.08)).
+3. Typografia: Poppins (Google Fonts + fallback sans-serif), tabular-nums dla liczb, polskie przecinki dziesiętne. Uważaj na selektory CSS: pisz .kpi > span zamiast .kpi span (żeby zagnieżdżone liczby nie łamały linii) i nie łącz display: flex ze spacjami obok <span>.
 4. Bez ścian tekstu: max 1 główna myśl i 3–5 krótkich punktów/kart na slajd. Zróżnicowane układy (okładka, karty, 2 kolumny z wykresem SVG + KPI, tabela, wniosek/cytat, podsumowanie).
-5. Dane i wykresy: zapisz wszystkie liczby raz w stałej JS i generuj z nich inline SVG oraz tabele, żeby liczby nigdzie się nie rozjeżdżały. Nie wymyślaj danych — braki oznacz [DO UZUPEŁNIENIA].
+5. Dane i wykresy: zapisz wszystkie liczby raz w stałej JS i generuj z nich inline SVG (z gradientem pod krzywą, adnotacjami i pulsującym punktem kluczowym) oraz tabele, żeby liczby nigdzie się nie rozjeżdżały. Nie wymyślaj danych — braki oznacz [DO UZUPEŁNIENIA].
 6. Animacje i nawigacja:
-   - przejścia miękkie w obrębie jednej części (data-part) i plansza przejścia (wipe) przy zmianie części,
-   - kroki na kliknięcie (.frag) na slajdach z wykresem/argumentacją,
-   - skróty: →/←/Spacja/PageDown/PageUp, F (fullscreen), N (panel notatek mówcy), R (powtórz animację), hash URL (#1, #2...),
-   - cofanie (←) pokazuje od razu stan końcowy slajdu; czyść wszystkie timery/RAF przy zmianie slajdu,
+   - miękki najazd kamery w obrębie jednej części (data-part) i skośna plansza przejścia (wipe, skewX(-14deg)) z podwójną żółtą krawędzią przy zmianie części,
+   - tytuły wchodzące słowo po słowie z rysowanym żółtym zakreślaczem na <em>, kroki na kliknięcie (.frag) na slajdach z wykresem,
+   - skróty: →/←/Spacja/PageDown/PageUp, F (fullscreen), N (panel notatek mówcy), R (powtórz animację), hash URL (#1, #2...), bez blokowania Cmd/Ctrl+P/R,
+   - cofanie (←) cofa o cały slajd w stanie końcowym; → w trakcie animacji kończy ją od razu; czyść wszystkie timery/RAF przy zmianie slajdu,
    - respektuj prefers-reduced-motion.
 7. Notatki mówcy: na każdym slajdzie dodaj ukryte <aside class="speaker"> z szacowanym czasem (np. "ok. 40 s") i krokami [klik 1], [klik 2], pokazywane po naciśnięciu klawisza N.
 8. Eksport do PDF (Plan B): @media print z @page { size: 1600px 900px; margin: 0 }, print-color-adjust: exact, każdy slajd jako jedna strona w stanie końcowym + zdarzenie beforeprint ustawiające wykresy i liczniki w stanie końcowym.

@@ -175,7 +175,7 @@
     if (hiIdx != null) {
       const bandW = n > 1 ? Math.min(116, (iw / (n - 1)) * 0.72) : 100;
       svg += `<g class="frag" data-step="${hiStep}">
-        <rect class="svg-hi-band" x="${x(hiIdx) - bandW / 2}" y="${T}" width="${bandW}" height="${ih}" rx="6"/>
+        <rect class="svg-hi-band" x="${x(hiIdx) - bandW / 2}" y="${T}" width="${bandW}" height="${ih}"/>
         ${hiBandLabel ? `<text x="${x(hiIdx)}" y="${T + 22}" text-anchor="middle" class="svg-note-t" style="fill:#b47a00;font-weight:600">${hiBandLabel}</text>` : ''}
       </g>`;
     }
@@ -214,7 +214,7 @@
         svg += `<line class="svg-hi-line" x1="${x(hiIdx)}" x2="${x(hiIdx)}" y1="${yTop + 14}" y2="${yBot - 28}"/>`;
         svg += `<circle cx="${x(hiIdx)}" cy="${yRef}" r="11" fill="none" stroke="#FAAF0F" stroke-width="3.5"/>`;
         if (hiBadge) {
-          svg += `<rect x="${x(hiIdx) - 66}" y="${yMid - 22}" width="132" height="44" rx="22" fill="#FAAF0F"/>`;
+          svg += `<rect x="${x(hiIdx) - 66}" y="${yMid - 22}" width="132" height="44" rx="3" fill="#FAAF0F"/>`;
           svg += `<text x="${x(hiIdx)}" y="${yMid + 7}" text-anchor="middle" style="font:700 20px var(--f-display);fill:#192878">${hiBadge}</text>`;
         }
       }
@@ -357,7 +357,7 @@
     values.forEach((v, i) => {
       const h = Math.max(2, y(0) - y(v));
       const cls = barClasses[i] || (i === hiIdx ? 'hi' : '');
-      svg += `<rect class="svg-bar${cls ? ' ' + cls : ''}" style="--bi:${i}" x="${cx(i) - barW / 2}" y="${y(v)}" width="${barW}" height="${h}" rx="8"/>`;
+      svg += `<rect class="svg-bar${cls ? ' ' + cls : ''}" style="--bi:${i}" x="${cx(i) - barW / 2}" y="${y(v)}" width="${barW}" height="${h}" rx="2"/>`;
       svg += `<text class="svg-bar-val" x="${cx(i)}" y="${y(v) - 10}" text-anchor="middle">${format.num(v, dec, false)}${unit}</text>`;
     });
 
@@ -367,8 +367,19 @@
       const ty = y(tv);
       svg += `<line class="svg-target" x1="${L}" x2="${W - R}" y1="${ty}" y2="${ty}"/>`;
       if (opts.targetLabel) {
-        svg += `<rect x="${L + 8}" y="${ty - 28}" width="${Math.max(120, opts.targetLabel.length * 8.2 + 20)}" height="24" rx="6" fill="#fff" fill-opacity="0.92"/>`;
-        svg += `<text class="svg-target-lbl" x="${L + 16}" y="${ty - 11}">${opts.targetLabel}</text>`;
+        /* Etykieta linii celu: pierwsze wolne miejsce (luka między słupkami / brzegi), które nie zasłania słupka ani jego wartości */
+        const lw = opts.targetLabel.length * 8.2 + 16;
+        const clash = (x0, x1) => values.some((v, i) => {
+          const bx0 = cx(i) - barW / 2 - 4, bx1 = cx(i) + barW / 2 + 4;
+          return bx1 > x0 && bx0 < x1 && y(v) - 30 < ty;
+        });
+        const spots = [];
+        for (let k = 1; k < n; k++) spots.push(L + slot * k - lw / 2);
+        spots.push(L + 6, W - R - lw);
+        const lx = spots.find(sx => !clash(sx, sx + lw));
+        const fx = lx != null ? lx : L + slot - lw / 2;
+        svg += `<rect x="${fx}" y="${ty - 30}" width="${lw}" height="24" fill="#fff" fill-opacity="0.94"/>`;
+        svg += `<text class="svg-target-lbl" x="${fx + lw / 2}" y="${ty - 13}" text-anchor="middle">${opts.targetLabel}</text>`;
       }
     }
 

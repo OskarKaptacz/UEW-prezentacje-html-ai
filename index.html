@@ -258,6 +258,52 @@ details.prompt-box pre {
 .prev-body h3 { font-size: 18px; font-weight: 600; color: var(--brand); }
 .prev-body p { font-size: 13.5px; font-weight: 300; color: #4d515a; }
 
+/* ==================== SUWAK PRZED / PO (ODŚWIEŻACZ) ==================== */
+.ba-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.ba-wrap { margin-top: 28px; }
+.ba-stage {
+  --pos: 50%;
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+  background: var(--paper); user-select: none; touch-action: pan-y;
+}
+.ba-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; pointer-events: none;
+}
+.ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-divider {
+  position: absolute; top: 0; bottom: 0; left: var(--pos);
+  width: 2px; background: var(--brand); transform: translateX(-1px);
+  pointer-events: none; z-index: 3;
+}
+.ba-divider::before {
+  content: ""; position: absolute; inset: 0 -1px;
+  border-left: 1px solid rgba(255,255,255,.85); border-right: 1px solid rgba(255,255,255,.85);
+}
+.ba-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 44px; height: 44px; border-radius: 4px;
+  background: var(--brand); border: 2px solid var(--accent); color: #fff;
+  display: grid; place-items: center;
+}
+.ba-label {
+  position: absolute; bottom: 16px; z-index: 2; pointer-events: none;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+  padding: 6px 12px; border-radius: 3px;
+}
+.ba-label.left { left: 16px; background: rgba(50, 50, 50, .88); color: #fff; }
+.ba-label.right { right: 16px; background: var(--brand); color: #fff; border-bottom: 2px solid var(--accent); }
+.ba-range {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: ew-resize; z-index: 4; margin: 0;
+}
+.ba-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  margin-top: 16px; font-size: 13.5px; font-weight: 300; color: #4d515a;
+}
+.ba-foot b { font-weight: 600; color: var(--brand); }
+
 /* ==================== SEKCJA RESEARCH ==================== */
 .res-lead-grid {
   display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: start;
@@ -375,6 +421,7 @@ footer a:hover { color: var(--accent); }
       <a href="#start">Jak zacząć</a>
       <a href="#ai">Narzędzia AI</a>
       <a href="#podglad">Podgląd v3</a>
+      <a href="#odswiezacz">Przed / Po</a>
       <a href="#research">Research</a>
       <a href="#uew">Logo UEW</a>
     </div>
@@ -638,8 +685,48 @@ footer a:hover { color: var(--accent); }
   </div>
 </section>
 
+<!-- ==================== SEKCJA 3B: SUWAK PRZED / PO (ODŚWIEŻACZ) ==================== -->
+<section class="sec tinted" id="odswiezacz">
+  <div class="wrap">
+    <div class="ba-head">
+      <div class="sec-head">
+        <div class="sec-kicker">Odświeżacz starych wykładów PDF / PPTX</div>
+        <h2 class="sec-h2">Przed i&nbsp;po — przeciągnij suwak</h2>
+        <div class="sec-bar"></div>
+        <p class="sec-lead">Tak w&nbsp;praktyce wygląda przeniesienie starego slajdu na nasz silnik v3.1 przy zachowaniu <b>100% merytoryki</b> — w&nbsp;teście z&nbsp;uczelnianym Microsoft 365 Copilot cały 10-slajdowy wykład odświeżył się w&nbsp;<b>35 sekund</b>.</p>
+      </div>
+      <div class="mode-switch" id="ba-tabs" role="tablist" aria-label="Przykład porównania przed i po">
+        <button type="button" class="on" data-ba="schemat">01 · Schemat procesu</button>
+        <button type="button" data-ba="tabela">02 · Tabela porównawcza</button>
+      </div>
+    </div>
+
+    <div class="ba-wrap">
+      <div class="ba-stage" id="ba-stage" style="--pos:50%">
+        <img class="ba-img ba-after" id="ba-after" src="docs/podglad/po-schemat.png" alt="Odświeżony slajd ze schematem w stylu UEW HTML">
+        <img class="ba-img ba-before" id="ba-before" src="docs/podglad/przed-schemat.png" alt="Stary slajd PowerPoint ze schematem przed odświeżeniem">
+        <div class="ba-label left">PRZED · Stary PPTX</div>
+        <div class="ba-label right">PO · Silnik UEW HTML</div>
+        <div class="ba-divider" aria-hidden="true">
+          <div class="ba-handle">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+          </div>
+        </div>
+        <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Suwak porównania slajdu przed i po odświeżeniu">
+      </div>
+      <div class="ba-foot">
+        <span id="ba-caption"><b>Przykład 01 (fikcyjne dane):</b> stary slajd ze ścianą tekstu i gradientowymi strzałkami zamieniony na 4 czytelne karty etapów, kluczowy wskaźnik i wniosek.</span>
+        <a class="btn btn-outline" href="#ai" id="ba-try-refresh">
+          Przejdź do trybu Odświeżacza
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== OSOBNA SEKCJA 4: RESEARCH I BENCHMARK ==================== -->
-<section class="sec tinted" id="research">
+<section class="sec" id="research">
   <div class="wrap">
     <div class="res-lead-grid">
       <div>
@@ -822,7 +909,7 @@ footer a:hover { color: var(--accent); }
 </section>
 
 <!-- ==================== SEKCJA 5: LOGO UEW I NOTA PRAWNA ==================== -->
-<section class="sec" id="uew">
+<section class="sec tinted" id="uew">
   <div class="wrap">
     <div class="legal-grid">
       <div>
@@ -922,13 +1009,54 @@ function copyText(txt, label) {
 document.getElementById('copy-new').onclick = () => copyText(PROMPT_NEW, 'Skopiowano prompt: nowa prezentacja.');
 document.getElementById('copy-refresh').onclick = () => copyText(PROMPT_REFRESH, 'Skopiowano prompt: Odświeżacz PDF/PPTX.');
 
-document.querySelectorAll('.mode-switch button').forEach(btn => {
+document.querySelectorAll('.mode-switch button[data-mode]').forEach(btn => {
   btn.onclick = () => {
     activeMode = btn.dataset.mode;
-    document.querySelectorAll('.mode-switch button').forEach(b => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('.mode-switch button[data-mode]').forEach(b => b.classList.toggle('on', b === btn));
     refreshPreview();
   };
 });
+
+/* Suwak Przed / Po */
+const BA_CASES = {
+  schemat: {
+    before: 'docs/podglad/przed-schemat.png',
+    after: 'docs/podglad/po-schemat.png',
+    caption: '<b>Przykład 01 (fikcyjne dane):</b> stary slajd ze ścianą tekstu i gradientowymi strzałkami zamieniony na 4 czytelne karty etapów, kluczowy wskaźnik i wniosek.'
+  },
+  tabela: {
+    before: 'docs/podglad/przed-tabela.png',
+    after: 'docs/podglad/po-tabela.png',
+    caption: '<b>Przykład 02 (fikcyjne dane):</b> ciasna, pstrokata tabela Office bez polskich znaków uporządkowana do kompaktowej tabeli .ptbl.compact z czytelną rekomendacją.'
+  }
+};
+const baStage = document.getElementById('ba-stage');
+const baRange = document.getElementById('ba-range');
+const baBefore = document.getElementById('ba-before');
+const baAfter = document.getElementById('ba-after');
+const baCaption = document.getElementById('ba-caption');
+if (baStage && baRange) {
+  const setPos = v => baStage.style.setProperty('--pos', v + '%');
+  baRange.addEventListener('input', e => setPos(e.target.value));
+  document.querySelectorAll('#ba-tabs button[data-ba]').forEach(btn => {
+    btn.onclick = () => {
+      const c = BA_CASES[btn.dataset.ba];
+      if (!c) return;
+      baBefore.src = c.before;
+      baAfter.src = c.after;
+      baCaption.innerHTML = c.caption;
+      document.querySelectorAll('#ba-tabs button[data-ba]').forEach(b => b.classList.toggle('on', b === btn));
+    };
+  });
+}
+const tryRefreshBtn = document.getElementById('ba-try-refresh');
+if (tryRefreshBtn) {
+  tryRefreshBtn.addEventListener('click', () => {
+    activeMode = 'refresh';
+    document.querySelectorAll('.mode-switch button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === 'refresh'));
+    refreshPreview();
+  });
+}
 
 document.querySelectorAll('.ai-card[data-ai]').forEach(link => {
   link.addEventListener('click', () => {

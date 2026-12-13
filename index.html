@@ -30,6 +30,8 @@
   --violet: #643C82;
   --red-ink: #9c2727;
   --red-soft: #fbeeee;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --hero-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 900' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.5'%3E%3Cpath d='M40 -40 L860 780'/%3E%3Cpath d='M130 -40 L860 690'/%3E%3Cpath d='M220 -40 L860 600'/%3E%3Cpath d='M310 -40 L860 510'/%3E%3Cpath d='M400 -40 L860 420'/%3E%3Cpath d='M490 -40 L860 330'/%3E%3Cpath d='M580 -40 L860 240'/%3E%3Cpath d='M-20 80 L820 920'/%3E%3Cpath d='M860 120 L180 800'/%3E%3Cpath d='M860 240 L260 840'/%3E%3Cpath d='M860 360 L340 880'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,6 +48,13 @@ body {
 .ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .ico-lg { width: 20px; height: 20px; flex-shrink: 0; }
 
+/* ==================== PASEK POSTĘPU CZYTANIA (jak w silniku UEWSlides) ==================== */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 60;
+  background: var(--accent); transform: scaleX(0); transform-origin: left center;
+  pointer-events: none; will-change: transform;
+}
+
 /* ==================== NAWIGACJA (płaski granat UEW) ==================== */
 .nav {
   position: sticky; top: 0; z-index: 50;
@@ -59,31 +68,46 @@ body {
 }
 .nav-mark {
   width: 22px; height: 22px; background: #fff; border-radius: 0 0 0 9px;
-  position: relative; display: block;
+  position: relative; display: block; transition: transform .35s var(--ease);
 }
+.nav-brand:hover .nav-mark { transform: scale(1.06); }
 .nav-mark::after {
   content: ""; width: 7px; height: 7px; background: var(--accent);
   position: absolute; right: 4px; bottom: 4px;
 }
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-links a {
+  position: relative; padding: 6px 0;
   color: rgba(255,255,255,.78); text-decoration: none; font-size: 13.5px; font-weight: 400;
-  transition: color .15s;
+  transition: color .2s var(--ease);
 }
-.nav-links a:hover { color: #fff; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 .nav-cta {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--accent); color: var(--brand); text-decoration: none;
   font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 4px;
-  transition: background .15s;
+  transition: background .2s var(--ease), transform .2s var(--ease);
 }
-.nav-cta:hover { background: #ffbc2c; }
+.nav-cta:hover { background: #ffbc2c; transform: translateY(-1px); }
+.nav-cta:active { transform: none; }
 
-/* ==================== HERO (styl okładki Księgi UEW) ==================== */
+/* ==================== HERO (styl okładki Księgi UEW + choreografia wejścia) ==================== */
 .hero {
   position: relative; overflow: hidden;
   background: var(--brand); color: #fff;
   padding: 72px 0 80px;
+}
+.hero::before {
+  content: ""; position: absolute; top: -24px; right: -60px; bottom: -24px; width: 780px;
+  pointer-events: none; z-index: 0;
+  background: var(--hero-pattern) right center / auto 100% no-repeat;
+  animation: uew-drift 26s ease-in-out infinite alternate;
 }
 .hero-grid {
   position: relative; z-index: 1;
@@ -92,29 +116,42 @@ body {
 .hero-meta {
   font-size: 14px; font-weight: 600; letter-spacing: .01em;
   color: var(--accent);
+  animation: uew-rise .55s var(--ease) .05s both;
 }
 .hero h1 {
   font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; line-height: 1.12;
   letter-spacing: -.02em; margin-top: 14px;
+  animation: uew-rise .65s var(--ease) .12s both;
 }
 .hero h1 span { color: var(--accent); }
-.hero-bar { width: 64px; height: 4px; background: var(--accent); margin: 22px 0; }
-.hero-sub { font-size: 15.5px; font-weight: 300; color: rgba(255,255,255,.86); max-width: 530px; }
+.hero-bar {
+  width: 64px; height: 4px; background: var(--accent); margin: 22px 0;
+  transform-origin: left center;
+  animation: uew-bar-x .7s var(--ease) .24s both;
+}
+.hero-sub {
+  font-size: 15.5px; font-weight: 300; color: rgba(255,255,255,.86); max-width: 530px;
+  animation: uew-rise .6s var(--ease) .3s both;
+}
 .hero-sub b { font-weight: 600; color: #fff; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero .actions { animation: uew-rise .6s var(--ease) .38s both; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 11px 18px; border-radius: 4px; font-family: inherit; font-weight: 600; font-size: 13.5px;
   text-decoration: none; cursor: pointer; border: 1px solid transparent;
-  transition: background .15s, border-color .15s, color .15s;
+  transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
 }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+.btn .ico { transition: transform .25s var(--ease); }
 .btn-accent { background: var(--accent); color: var(--brand); }
 .btn-accent:hover { background: #ffbc2c; }
 .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
 .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
 .btn-link { background: transparent; color: rgba(255,255,255,.86); padding-left: 4px; padding-right: 4px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; }
-.btn-link:hover { color: #fff; text-decoration-color: var(--accent); }
+.btn-link:hover { color: #fff; text-decoration-color: var(--accent); transform: none; }
 .btn-brand { background: var(--brand); color: #fff; }
 .btn-brand:hover { background: var(--brand-dark); }
 .btn-outline { background: var(--paper); color: var(--brand); border-color: var(--rule); }
@@ -123,6 +160,7 @@ body {
 .hero-metrics {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
   margin-top: 38px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16);
+  animation: uew-rise .6s var(--ease) .46s both;
 }
 .hm b { display: block; font-size: 24px; font-weight: 700; color: #fff; line-height: 1.1; }
 .hm span { display: block; font-size: 12px; font-weight: 300; color: rgba(255,255,255,.72); margin-top: 5px; }
@@ -130,13 +168,21 @@ body {
 .hero-frame {
   border: 1px solid rgba(255,255,255,.22); border-radius: 6px; overflow: hidden;
   background: var(--brand-dark);
+  animation: uew-frame-in .82s var(--ease) .2s both;
+  transition: border-color .3s var(--ease);
 }
+.hero-frame:hover { border-color: rgba(255,255,255,.45); }
 .hero-frame-bar {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.12);
   font-size: 11.5px; color: rgba(255,255,255,.68);
 }
-.hero-frame img { display: block; width: 100%; height: auto; }
+.hero-frame-img { overflow: hidden; display: block; }
+.hero-frame img {
+  display: block; width: 100%; height: auto;
+  transition: transform .55s var(--ease);
+}
+.hero-frame:hover img { transform: scale(1.018); }
 
 /* ==================== SEKCJE REDAKCYJNE (styl stron 4, 20-24 Księgi) ==================== */
 section.sec { padding: 76px 0; scroll-margin-top: 64px; }
@@ -194,9 +240,11 @@ code {
 .ai-card {
   display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink);
   background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 22px;
-  transition: border-color .15s, background .15s;
+  transition: border-color .22s var(--ease), background .22s var(--ease), transform .25s var(--ease);
 }
-.ai-card:hover { border-color: var(--brand); background: #fcfdff; }
+.ai-card:hover { border-color: var(--brand); background: #fcfdff; transform: translateY(-2px); }
+.ai-card .ai-foot .ico { transition: transform .25s var(--ease); }
+.ai-card:hover .ai-foot .ico { transform: translate(3px, -3px); }
 .ai-card.featured { border-color: var(--brand); }
 .ai-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ai-card .ai-no { display: block; margin: 0; font-size: 22px; font-weight: 700; line-height: 1; color: var(--brand); }
@@ -224,6 +272,7 @@ details.prompt-box pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55;
   white-space: pre-wrap; overflow-x: auto;
 }
+details.prompt-box[open] pre { animation: uew-rise .35s var(--ease) both; }
 
 .skill-strip {
   margin-top: 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
@@ -238,9 +287,12 @@ details.prompt-box pre {
 .prev-card {
   background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
   display: flex; flex-direction: column;
+  transition: border-color .25s var(--ease), transform .28s var(--ease);
 }
+.prev-card:hover { border-color: var(--brand); transform: translateY(-2px); }
 .prev-thumb { aspect-ratio: 16 / 9; background: var(--brand); border-bottom: 1px solid var(--rule); overflow: hidden; }
-.prev-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prev-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s var(--ease); }
+.prev-card:hover .prev-thumb img { transform: scale(1.024); }
 .prev-katalog {
   height: 100%; padding: 28px; color: #fff; background: var(--brand);
   display: flex; flex-direction: column; justify-content: space-between;
@@ -270,7 +322,9 @@ details.prompt-box pre {
 .ba-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; display: block; pointer-events: none;
+  transition: opacity .24s var(--ease);
 }
+.ba-stage.switching .ba-img { opacity: .35; }
 .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .ba-divider {
   position: absolute; top: 0; bottom: 0; left: var(--pos);
@@ -286,6 +340,11 @@ details.prompt-box pre {
   width: 44px; height: 44px; border-radius: 4px;
   background: var(--brand); border: 2px solid var(--accent); color: #fff;
   display: grid; place-items: center;
+  transition: transform .22s var(--ease), background .22s var(--ease);
+}
+.ba-stage:hover .ba-handle, .ba-stage.dragging .ba-handle {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--brand-dark);
 }
 .ba-label {
   position: absolute; bottom: 16px; z-index: 2; pointer-events: none;
@@ -325,7 +384,11 @@ details.prompt-box pre {
 
 /* Porównania wizualne (Przed / Po) */
 .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.cmp-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.cmp-card {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+  transition: border-color .25s var(--ease), transform .28s var(--ease);
+}
+.cmp-card:hover { border-color: var(--brand); transform: translateY(-2px); }
 .cmp-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 13px 18px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; color: var(--brand);
@@ -334,7 +397,9 @@ details.prompt-box pre {
 .cmp-tag::before { content: ""; width: 7px; height: 7px; background: currentColor; }
 .cmp-tag.bad { color: var(--red-ink); }
 .cmp-tag.good { color: var(--green-ink); }
-.cmp-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--rule); }
+.cmp-img-wrap { overflow: hidden; border-bottom: 1px solid var(--rule); }
+.cmp-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .55s var(--ease); }
+.cmp-card:hover img { transform: scale(1.022); }
 .cmp-cap { padding: 14px 18px; font-size: 13px; font-weight: 300; color: #4d515a; }
 
 /* Tabela benchmarku */
@@ -397,6 +462,87 @@ footer a:hover { color: var(--accent); }
 }
 .toast.show { opacity: 1; transform: none; }
 
+/* ==================== ANIMACJE UEW (wspólny język ruchu z UEWSlides v3.1) ==================== */
+@keyframes uew-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes uew-frame-in {
+  from { opacity: 0; transform: translateY(16px) scale(1.018); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes uew-bar-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes uew-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-38px, 10px, 0); }
+}
+
+/* Progresywne odsłanianie przy przewijaniu (aktywne tylko gdy JS doda .js-anim) */
+html.js-anim [data-reveal]:not(.is-done) {
+  transition: opacity .58s var(--ease) var(--d, 0ms), transform .58s var(--ease) var(--d, 0ms);
+}
+html.js-anim [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Rysowanie żółtych belek UEW z lewej do prawej po wejściu sekcji */
+html.js-anim [data-reveal]:not(.is-done) .sec-bar,
+html.js-anim [data-reveal]:not(.is-done) .ins-bar,
+html.js-anim [data-reveal]:not(.is-done) .cell-num::before,
+html.js-anim .res-subhead[data-reveal]:not(.is-done)::before {
+  transform-origin: left center;
+  transition: transform .65s var(--ease) calc(var(--d, 0ms) + 120ms);
+}
+html.js-anim [data-reveal]:not(.is-in) .sec-bar,
+html.js-anim [data-reveal]:not(.is-in) .ins-bar,
+html.js-anim [data-reveal]:not(.is-in) .cell-num::before,
+html.js-anim .res-subhead[data-reveal]:not(.is-in)::before {
+  transform: scaleX(0);
+}
+
+/* Kaskada wierszy tabeli i elementów katalogu */
+html.js-anim [data-stagger]:not(.is-done) > * {
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+html.js-anim [data-stagger]:not(.is-in) > * {
+  opacity: 0;
+  transform: translateY(10px);
+}
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(1) { transition-delay: 40ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(2) { transition-delay: 85ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(3) { transition-delay: 130ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(4) { transition-delay: 175ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(5) { transition-delay: 220ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(6) { transition-delay: 265ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(7) { transition-delay: 310ms; }
+html.js-anim [data-stagger].is-in:not(.is-done) > *:nth-child(8) { transition-delay: 355ms; }
+
+table.bench tbody tr { transition: background .2s var(--ease); }
+table.bench tbody tr:hover { background: #f3f6fc; }
+table.bench tbody tr.hl-row:hover { background: #ecf1fc; }
+
+@media (prefers-reduced-motion: reduce), print {
+  html { scroll-behavior: auto; }
+  .hero::before, .hero-meta, .hero h1, .hero-bar, .hero-sub, .hero .actions, .hero-metrics, .hero-frame {
+    animation: none !important;
+  }
+  html.js-anim [data-reveal]:not(.is-in),
+  html.js-anim [data-stagger]:not(.is-in) > *,
+  html.js-anim [data-reveal]:not(.is-in) .sec-bar,
+  html.js-anim [data-reveal]:not(.is-in) .ins-bar,
+  html.js-anim [data-reveal]:not(.is-in) .cell-num::before,
+  html.js-anim .res-subhead[data-reveal]:not(.is-in)::before {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-progress { display: none; }
+}
+
 @media (max-width: 960px) {
   .hero-grid, .grid-3, .ai-grid, .preview-grid, .res-lead-grid, .cmp-grid, .insights-grid, .legal-grid { grid-template-columns: minmax(0, 1fr); }
   .nav-links { display: none; }
@@ -405,6 +551,7 @@ footer a:hover { color: var(--accent); }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
   .nav-cta { display: none; }
+  .hero-meta { font-size: 12.5px; }
   .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .res-kpis, .pk-list { grid-template-columns: minmax(0, 1fr); }
   .ai-header { align-items: flex-start; }
@@ -412,6 +559,7 @@ footer a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <!-- ==================== NAWIGACJA ==================== -->
 <nav class="nav">
@@ -452,9 +600,9 @@ footer a:hover { color: var(--accent); }
         <a class="btn btn-link" href="#research">Research: 6 testów modeli AI</a>
       </div>
       <div class="hero-metrics">
-        <div class="hm"><b>35 s</b><span>odświeżenie 10-slajdowego PDF w Copilot 365</span></div>
+        <div class="hm"><b data-count="35" data-suffix=" s">35 s</b><span>odświeżenie 10-slajdowego PDF w Copilot 365</span></div>
         <div class="hm"><b>0 zł</b><span>na koncie uczelnianym UEW (i DeepSeek Free)</span></div>
-        <div class="hm"><b>1600×900</b><span>stała scena i eksport PDF 1:1 (Plan B)</span></div>
+        <div class="hm"><b data-count-pair="1600,900">1600×900</b><span>stała scena i eksport PDF 1:1 (Plan B)</span></div>
       </div>
     </div>
 
@@ -463,7 +611,9 @@ footer a:hover { color: var(--accent); }
         <span>demo.html · 1600×900</span>
         <span>Spis (G) · Prezenter (P) · PDF</span>
       </div>
-      <img src="docs/podglad/demo-wykres.png" alt="Podgląd slajdu z animowanym wykresem SVG w stylu UEW">
+      <span class="hero-frame-img">
+        <img src="docs/podglad/demo-wykres.png" alt="Podgląd slajdu z animowanym wykresem SVG w stylu UEW">
+      </span>
     </div>
   </div>
 </header>
@@ -471,7 +621,7 @@ footer a:hover { color: var(--accent); }
 <!-- ==================== SEKCJA 1: JAK ZACZĄĆ ==================== -->
 <section class="sec" id="start">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-reveal>
       <div class="sec-kicker">Dla wykładowców i studentów nietechnicznych</div>
       <h2 class="sec-h2">Od notatek lub starego PDF do gotowych slajdów w 3 krokach</h2>
       <div class="sec-bar"></div>
@@ -479,7 +629,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="grid-3">
-      <div class="cell">
+      <div class="cell" data-reveal style="--d:0ms">
         <div class="cell-num">Krok 01 · 5 sekund</div>
         <h3>Pobierz <code>szablon-uew-ai.html</code></h3>
         <p>Neutralny wzorzec (bez mylącej przykładowej treści). W komentarzu na górze ma wbudowaną dokumentację komponentów i kotwice <code>UEW:SLIDES</code> dla AI.</p>
@@ -491,7 +641,7 @@ footer a:hover { color: var(--accent); }
         </div>
       </div>
 
-      <div class="cell">
+      <div class="cell" data-reveal style="--d:80ms">
         <div class="cell-num">Krok 02 · 1 kliknięcie</div>
         <h3>Skopiuj gotowy prompt</h3>
         <p>Wybierz, czy budujesz prezentację z notatek, czy odświeżasz gotowy wykład <code>.pdf</code> / <code>.pptx</code> (w Copilocie najlepiej po 5–12 slajdów naraz).</p>
@@ -507,7 +657,7 @@ footer a:hover { color: var(--accent); }
         </div>
       </div>
 
-      <div class="cell">
+      <div class="cell" data-reveal style="--d:160ms">
         <div class="cell-num">Krok 03 · 35–60 sekund</div>
         <h3>Załącz przez spinacz w AI</h3>
         <p>Otwórz narzędzie poniżej, załącz <code>szablon-uew-ai.html</code> (przy odświeżaniu również swój plik PDF/PPTX), wklej prompt i otwórz wynik dwuklikiem.</p>
@@ -526,20 +676,20 @@ footer a:hover { color: var(--accent); }
 <section class="sec tinted" id="ai">
   <div class="wrap">
     <div class="ai-header">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div class="sec-kicker">Szybkie uruchomienie</div>
         <h2 class="sec-h2">Otwórz w swoim narzędziu AI</h2>
         <div class="sec-bar"></div>
         <p class="sec-lead">Kliknięcie kafelka <b>automatycznie kopiuje aktywny prompt do schowka</b>. W Claude i ChatGPT prompt wkleja się w polu wiadomości przez <code>?q=</code>; w Microsoft 365 Copilot i Gemini wystarczy <code>Cmd/Ctrl + V</code> i załączenie <code>szablon-uew-ai.html</code>.</p>
       </div>
-      <div class="mode-switch" role="tablist" aria-label="Tryb promptu">
+      <div class="mode-switch" data-reveal style="--d:90ms" role="tablist" aria-label="Tryb promptu">
         <button type="button" class="on" data-mode="new">Nowa prezentacja</button>
         <button type="button" data-mode="refresh">Odświeżacz PDF / PPTX</button>
       </div>
     </div>
 
     <div class="ai-grid">
-      <a class="ai-card featured" data-ai="copilot" href="https://copilot.cloud.microsoft" target="_blank" rel="noopener">
+      <a class="ai-card featured" data-reveal style="--d:0ms" data-ai="copilot" href="https://copilot.cloud.microsoft" target="_blank" rel="noopener">
         <div class="ai-top">
           <span class="ai-no">01</span>
           <span class="ai-tag rec">UEW · 0 zł</span>
@@ -554,7 +704,7 @@ footer a:hover { color: var(--accent); }
         </div>
       </a>
 
-      <a class="ai-card" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener">
+      <a class="ai-card" data-reveal style="--d:70ms" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener">
         <div class="ai-top">
           <span class="ai-no">02</span>
           <span class="ai-tag auto">Wkleja prompt</span>
@@ -569,7 +719,7 @@ footer a:hover { color: var(--accent); }
         </div>
       </a>
 
-      <a class="ai-card" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
+      <a class="ai-card" data-reveal style="--d:140ms" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
         <div class="ai-top">
           <span class="ai-no">03</span>
           <span class="ai-tag auto">Wkleja prompt</span>
@@ -584,7 +734,7 @@ footer a:hover { color: var(--accent); }
         </div>
       </a>
 
-      <a class="ai-card" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">
+      <a class="ai-card" data-reveal style="--d:210ms" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">
         <div class="ai-top">
           <span class="ai-no">04</span>
           <span class="ai-tag">Auto-kopiuje</span>
@@ -600,7 +750,7 @@ footer a:hover { color: var(--accent); }
       </a>
     </div>
 
-    <details class="prompt-box">
+    <details class="prompt-box" data-reveal style="--d:80ms">
       <summary>
         <span style="display:inline-flex;align-items:center;gap:8px">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -611,7 +761,7 @@ footer a:hover { color: var(--accent); }
       <pre id="prompt-preview"></pre>
     </details>
 
-    <div class="skill-strip">
+    <div class="skill-strip" data-reveal style="--d:120ms">
       <div>
         <h4>Paczka Agent Skill <code>uew-prezentacja-html-skill.zip</code> (25 KB) — dla Claude &amp; Copilot Studio</h4>
         <p>Zawiera <code>SKILL.md</code> i <code>assets/szablon-uew-ai.html</code>. W teście na koncie edukacyjnym Microsoft 365 Copilot Chat paczka wgrywa się w <i>Plugins → Upload</i>, ale wywołanie w czacie zwraca obecnie <code>Resource not found</code> — tam korzystaj z załączenia <code>szablon-uew-ai.html</code> przez spinacz.</p>
@@ -627,7 +777,7 @@ footer a:hover { color: var(--accent); }
 <!-- ==================== SEKCJA 3: PODGLĄD I KATALOG ==================== -->
 <section class="sec" id="podglad">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-reveal>
       <div class="sec-kicker">Podgląd w przeglądarce</div>
       <h2 class="sec-h2">Interaktywne demo i katalog 14&nbsp;komponentów&nbsp;v3</h2>
       <div class="sec-bar"></div>
@@ -635,7 +785,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="preview-grid">
-      <div class="prev-card">
+      <div class="prev-card" data-reveal style="--d:0ms">
         <div class="prev-thumb">
           <img src="docs/podglad/demo-okladka.png" alt="Okładka prezentacji demonstracyjnej UEW">
         </div>
@@ -651,14 +801,14 @@ footer a:hover { color: var(--accent); }
         </div>
       </div>
 
-      <div class="prev-card">
+      <div class="prev-card" data-reveal style="--d:100ms">
         <div class="prev-thumb">
           <div class="prev-katalog">
             <div>
               <div class="pk-meta">Pakiet akademicki v3.1</div>
               <div class="pk-title">Katalog gotowych układów na wykłady, seminaria i&nbsp;obrony</div>
             </div>
-            <ol class="pk-list">
+            <ol class="pk-list" data-stagger>
               <li><b>01</b>Okładka, plan wykładu, kroki</li>
               <li><b>02</b>Przekładnik rozdziału</li>
               <li><b>03</b>Definicja i&nbsp;cytat</li>
@@ -689,19 +839,19 @@ footer a:hover { color: var(--accent); }
 <section class="sec tinted" id="odswiezacz">
   <div class="wrap">
     <div class="ba-head">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div class="sec-kicker">Odświeżacz starych wykładów PDF / PPTX</div>
         <h2 class="sec-h2">Przed i&nbsp;po — przeciągnij suwak</h2>
         <div class="sec-bar"></div>
         <p class="sec-lead">Tak w&nbsp;praktyce wygląda przeniesienie starego slajdu na nasz silnik v3.1 przy zachowaniu <b>100% merytoryki</b> — w&nbsp;teście z&nbsp;uczelnianym Microsoft 365 Copilot cały 10-slajdowy wykład odświeżył się w&nbsp;<b>35 sekund</b>.</p>
       </div>
-      <div class="mode-switch" id="ba-tabs" role="tablist" aria-label="Przykład porównania przed i po">
+      <div class="mode-switch" id="ba-tabs" data-reveal style="--d:90ms" role="tablist" aria-label="Przykład porównania przed i po">
         <button type="button" class="on" data-ba="schemat">01 · Schemat procesu</button>
         <button type="button" data-ba="tabela">02 · Tabela porównawcza</button>
       </div>
     </div>
 
-    <div class="ba-wrap">
+    <div class="ba-wrap" data-reveal style="--d:80ms">
       <div class="ba-stage" id="ba-stage" style="--pos:50%">
         <img class="ba-img ba-after" id="ba-after" src="docs/podglad/po-schemat.png" alt="Odświeżony slajd ze schematem w stylu UEW HTML">
         <img class="ba-img ba-before" id="ba-before" src="docs/podglad/przed-schemat.png" alt="Stary slajd PowerPoint ze schematem przed odświeżeniem">
@@ -729,61 +879,61 @@ footer a:hover { color: var(--accent); }
 <section class="sec" id="research">
   <div class="wrap">
     <div class="res-lead-grid">
-      <div>
+      <div data-reveal>
         <div class="sec-kicker">Research · 6 eksperymentów praktycznych</div>
         <h2 class="sec-h2">Co pokazały testy 5&nbsp;modeli AI na&nbsp;UEW?</h2>
         <div class="sec-bar"></div>
         <p class="sec-lead">Sprawdziliśmy ten sam brief, prawdziwy 10-slajdowy wykład PDF oraz paczkę Skilla na uczelnianym Microsoft 365 Copilot, Claude Haiku/Sonnet 5.5, Gemini 4 Carbon i darmowym DeepSeek. Główny wniosek: <b>powtarzalną jakość daje wydzielony silnik <code>engine/</code>, a nie najdroższa subskrypcja AI.</b></p>
       </div>
-      <div class="res-kpis">
-        <div class="res-kpi"><b>5 modeli</b><span>ocenionych wg tej samej rubryki 22 pkt</span></div>
-        <div class="res-kpi"><b>35 s · 0 zł</b><span>Copilot 365 na realnym 10-slajdowym PDF</span></div>
-        <div class="res-kpi"><b>5,5× taniej</b><span>Haiku ($0,64) vs Sonnet ($3,51) na silniku</span></div>
+      <div class="res-kpis" data-reveal style="--d:90ms">
+        <div class="res-kpi"><b data-count="5" data-suffix=" modeli">5 modeli</b><span>ocenionych wg tej samej rubryki 22 pkt</span></div>
+        <div class="res-kpi"><b data-count="35" data-suffix=" s · 0 zł">35 s · 0 zł</b><span>Copilot 365 na realnym 10-slajdowym PDF</span></div>
+        <div class="res-kpi"><b data-count="5.5" data-dec="1" data-suffix="× taniej">5,5× taniej</b><span>Haiku ($0,64) vs Sonnet ($3,51) na silniku</span></div>
         <div class="res-kpi"><b>0 zmyśleń</b><span>żaden z 5 modeli nie wymyślił brakującej kwoty</span></div>
       </div>
     </div>
 
-    <h3 class="res-subhead">Eksperymenty 1 i 3: dlaczego sam prompt i sam link nie wystarczają</h3>
+    <h3 class="res-subhead" data-reveal>Eksperymenty 1 i 3: dlaczego sam prompt i sam link nie wystarczają</h3>
     <div class="cmp-grid">
-      <div class="cmp-card">
+      <div class="cmp-card" data-reveal style="--d:0ms">
         <div class="cmp-head">
           <span>Same wytyczne Markdown (Claude Sonnet 5.5)</span>
           <span class="cmp-tag bad">Płaski + 2 błędy CSS</span>
         </div>
-        <img src="docs/research/01-sonnet-zeroshot-wykres.png" alt="Wykres wygenerowany zero-shot z samych wytycznych Markdown">
+        <div class="cmp-img-wrap"><img src="docs/research/01-sonnet-zeroshot-wykres.png" alt="Wykres wygenerowany zero-shot z samych wytycznych Markdown"></div>
         <div class="cmp-cap">Nawet mocny model piszący CSS od zera z samego opisu generuje poprawny, ale płaski szablon — a błędy układu nie pojawiają się w konsoli JS.</div>
       </div>
 
-      <div class="cmp-card">
+      <div class="cmp-card" data-reveal style="--d:90ms">
         <div class="cmp-head">
           <span>Wydzielony silnik engine/ + dane w DATA</span>
           <span class="cmp-tag good">22 / 22 · Spójny styl UEW</span>
         </div>
-        <img src="docs/research/08-deepseek-free-v2-wykres.png" alt="Wykres wygenerowany przez darmowy DeepSeek na gotowym silniku">
+        <div class="cmp-img-wrap"><img src="docs/research/08-deepseek-free-v2-wykres.png" alt="Wykres wygenerowany przez darmowy DeepSeek na gotowym silniku"></div>
         <div class="cmp-cap">Ten sam brief na gotowym silniku: nawet <b>darmowy DeepSeek (0 zł)</b> daje spójny wykres SVG, pulsujący punkt kluczowy, karty KPI i czysty PDF.</div>
       </div>
 
-      <div class="cmp-card">
+      <div class="cmp-card" data-reveal style="--d:0ms">
         <div class="cmp-head">
           <span>Microsoft 365 Copilot — sam link do GitHuba</span>
           <span class="cmp-tag bad">Błąd 403 w sandboxie</span>
         </div>
-        <img src="docs/research/05-m365-copilot-sam-link.png" alt="Microsoft 365 Copilot po podaniu samego linku do GitHuba">
+        <div class="cmp-img-wrap"><img src="docs/research/05-m365-copilot-sam-link.png" alt="Microsoft 365 Copilot po podaniu samego linku do GitHuba"></div>
         <div class="cmp-cap">Uczelniany Copilot nie pobiera plików z GitHuba (HTTP 403) i tworzy generyczny, ciemny szablon bez palety i siatki UEW.</div>
       </div>
 
-      <div class="cmp-card">
+      <div class="cmp-card" data-reveal style="--d:90ms">
         <div class="cmp-head">
           <span>Microsoft 365 Copilot — załączony szablon HTML</span>
           <span class="cmp-tag good">100% stylu UEW · 35–53 s</span>
         </div>
-        <img src="docs/research/06-m365-copilot-z-index-html.png" alt="Microsoft 365 Copilot po załączeniu szablonu HTML przez spinacz">
+        <div class="cmp-img-wrap"><img src="docs/research/06-m365-copilot-z-index-html.png" alt="Microsoft 365 Copilot po załączeniu szablonu HTML przez spinacz"></div>
         <div class="cmp-cap">Po załączeniu pliku przez spinacz Copilot uruchamia Code Interpreter, kopiuje silnik bez strat i wyświetla gotowe slajdy na żywo.</div>
       </div>
     </div>
 
-    <h3 class="res-subhead">Eksperymenty 4 i 5: zestawienie 5 modeli (jakość, czas, koszt)</h3>
-    <div class="tbl-wrap">
+    <h3 class="res-subhead" data-reveal>Eksperymenty 4 i 5: zestawienie 5 modeli (jakość, czas, koszt)</h3>
+    <div class="tbl-wrap" data-reveal>
       <table class="bench">
         <thead>
           <tr>
@@ -795,7 +945,7 @@ footer a:hover { color: var(--accent); }
             <th>Dla kogo najlepszy</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody data-stagger>
           <tr class="hl-row">
             <td><b>Microsoft 365 Copilot</b> (Auto)</td>
             <td>Przeglądarka UEW + załączony szablon HTML</td>
@@ -857,39 +1007,39 @@ footer a:hover { color: var(--accent); }
     </div>
     <p style="font-size:12px;color:var(--muted);margin-top:10px">*Koszty Claude policzone z lokalnych logów zużycia tokenów API (input/output/cache). Przy subskrypcji miesięcznej zużywa limit okna zamiast osobnej opłaty.</p>
 
-    <h3 class="res-subhead">Sześć kluczowych wniosków z badań</h3>
+    <h3 class="res-subhead" data-reveal>Sześć kluczowych wniosków z badań</h3>
     <div class="insights-grid">
-      <div class="ins">
+      <div class="ins" data-reveal style="--d:0ms">
         <div class="ins-bar"></div>
         <div class="ins-no">Wniosek 01</div>
         <h4>Paradoks kosztu pętli weryfikacji</h4>
         <p>Sonnet kosztował 5,5× więcej niż Haiku głównie przez pisanie jednorazowych skryptów testowych w Chrome. Stąd powstał gotowy skrypt <code>sprawdz-prezentacje.py</code>, który zbija ten narzut do jednej komendy.</p>
       </div>
-      <div class="ins">
+      <div class="ins" data-reveal style="--d:70ms">
         <div class="ins-bar"></div>
         <div class="ins-no">Wniosek 02</div>
         <h4>Czysta konsola JS ≠ poprawny slajd</h4>
         <p>Wszystkie realne usterki układu (łamanie <code>&lt;span&gt;</code>, nakładanie etykiet wykresu, duplikat <code>style=</code>) dawały 0 błędów w DevTools. Zawsze sprawdzaj slajdy wzrokowo w PDF lub PNG.</p>
       </div>
-      <div class="ins">
+      <div class="ins" data-reveal style="--d:140ms">
         <div class="ins-bar"></div>
         <div class="ins-no">Wniosek 03</div>
         <h4>Dlaczego Copilot nie ucina szablonu</h4>
         <p>Dzięki wskazaniu Pythona (Code Interpreter) oraz kotwic <code>UEW:SLIDES</code> Copilot nie przepisuje silnika token po tokenie — kopiuje go bez strat i generuje wyłącznie treść slajdów.</p>
       </div>
-      <div class="ins">
+      <div class="ins" data-reveal style="--d:0ms">
         <div class="ins-bar"></div>
         <div class="ins-no">Wniosek 04</div>
         <h4>Odświeżacz realnych wykładów działa w 35 s</h4>
         <p>Na prawdziwym 10-slajdowym wykładzie PDF uczelniany Copilot 365 w 35 s przeniósł 100% faktów na styl UEW, przerysował stary schemat na klikalne SVG i poprawił literówkę w tabeli.</p>
       </div>
-      <div class="ins">
+      <div class="ins" data-reveal style="--d:70ms">
         <div class="ins-bar"></div>
         <div class="ins-no">Wniosek 05</div>
         <h4>Zero zmyślonych liczb dzięki <code>[DO UZUPEŁNIENIA]</code></h4>
         <p>Żaden z 5 testowanych modeli nie wymyślił brakującej kwoty budżetu narzędzi — jawna reguła w prompcie okazała się w 100% skuteczna jako akademicki bezpiecznik.</p>
       </div>
-      <div class="ins">
+      <div class="ins" data-reveal style="--d:140ms">
         <div class="ins-bar"></div>
         <div class="ins-no">Wniosek 06</div>
         <h4>Własny Skill <code>.zip</code> w&nbsp;M365 Copilot Chat</h4>
@@ -897,7 +1047,7 @@ footer a:hover { color: var(--accent); }
       </div>
     </div>
 
-    <div class="actions" style="margin-top:28px">
+    <div class="actions" data-reveal style="margin-top:28px">
       <a class="btn btn-brand" href="https://github.com/OskarKaptacz/UEW-prezentacje-html-ai/blob/main/RESEARCH.md" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         Pełny raport RESEARCH.md
@@ -912,7 +1062,7 @@ footer a:hover { color: var(--accent); }
 <section class="sec tinted" id="uew">
   <div class="wrap">
     <div class="legal-grid">
-      <div>
+      <div data-reveal>
         <div class="sec-kicker">Higiena prawna i Księga znaku UEW (01.2024)</div>
         <h3 style="margin-top:6px">Oficjalne logo i pattern UEW</h3>
         <div class="sec-bar"></div>
@@ -928,7 +1078,7 @@ footer a:hover { color: var(--accent); }
           </a>
         </div>
       </div>
-      <div class="cmd-box">
+      <div class="cmd-box" data-reveal style="--d:100ms">
         <span># Po pobraniu UEW.zip w przeglądarce (lokalnie, pliki w .gitignore):</span>
         python3 scripts/podlacz-logo-uew.py
         <span># Wersja „na pendrive” z wbudowanym fontem Poppins (100% offline):</span>
@@ -1017,7 +1167,8 @@ document.querySelectorAll('.mode-switch button[data-mode]').forEach(btn => {
   };
 });
 
-/* Suwak Przed / Po */
+/* Suwak Przed / Po + jednorazowa animacja pokazowa */
+const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BA_CASES = {
   schemat: {
     before: 'docs/podglad/przed-schemat.png',
@@ -1035,17 +1186,89 @@ const baRange = document.getElementById('ba-range');
 const baBefore = document.getElementById('ba-before');
 const baAfter = document.getElementById('ba-after');
 const baCaption = document.getElementById('ba-caption');
+let baUserTouched = false;
+let baAnimRaf = 0;
+
 if (baStage && baRange) {
-  const setPos = v => baStage.style.setProperty('--pos', v + '%');
-  baRange.addEventListener('input', e => setPos(e.target.value));
+  const setPos = v => {
+    const clamped = Math.max(0, Math.min(100, Number(v)));
+    baStage.style.setProperty('--pos', clamped + '%');
+    baRange.value = String(Math.round(clamped));
+  };
+  const stopBaAnim = () => {
+    baUserTouched = true;
+    if (baAnimRaf) { cancelAnimationFrame(baAnimRaf); baAnimRaf = 0; }
+  };
+  const tweenBaPos = (from, to, ms) => {
+    if (baAnimRaf) cancelAnimationFrame(baAnimRaf);
+    const t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - p, 3);
+      setPos(from + (to - from) * e);
+      if (p < 1) baAnimRaf = requestAnimationFrame(tick);
+      else baAnimRaf = 0;
+    };
+    baAnimRaf = requestAnimationFrame(tick);
+  };
+  const runBaIntroSweep = () => {
+    if (REDUCED_MOTION || baUserTouched) return;
+    const keyframes = [
+      { t: 0, v: 50 },
+      { t: 0.34, v: 26 },
+      { t: 0.72, v: 72 },
+      { t: 1, v: 50 }
+    ];
+    const duration = 1650;
+    const t0 = performance.now();
+    const easeInOut = x => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+    const tick = now => {
+      if (baUserTouched) { baAnimRaf = 0; return; }
+      const p = Math.min(1, (now - t0) / duration);
+      let seg = 0;
+      while (seg < keyframes.length - 2 && p > keyframes[seg + 1].t) seg++;
+      const a = keyframes[seg], b = keyframes[seg + 1];
+      const lp = (p - a.t) / (b.t - a.t);
+      setPos(a.v + (b.v - a.v) * easeInOut(lp));
+      if (p < 1) baAnimRaf = requestAnimationFrame(tick);
+      else baAnimRaf = 0;
+    };
+    baAnimRaf = requestAnimationFrame(tick);
+  };
+
+  baRange.addEventListener('pointerdown', () => { stopBaAnim(); baStage.classList.add('dragging'); });
+  window.addEventListener('pointerup', () => baStage.classList.remove('dragging'));
+  baRange.addEventListener('touchstart', stopBaAnim, { passive: true });
+  baRange.addEventListener('keydown', stopBaAnim);
+  baRange.addEventListener('input', e => { stopBaAnim(); setPos(e.target.value); });
+
+  if ('IntersectionObserver' in window && !REDUCED_MOTION) {
+    const baObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          baObs.disconnect();
+          setTimeout(runBaIntroSweep, 280);
+        }
+      });
+    }, { threshold: 0.45 });
+    baObs.observe(baStage);
+  }
+
   document.querySelectorAll('#ba-tabs button[data-ba]').forEach(btn => {
     btn.onclick = () => {
       const c = BA_CASES[btn.dataset.ba];
-      if (!c) return;
-      baBefore.src = c.before;
-      baAfter.src = c.after;
-      baCaption.innerHTML = c.caption;
+      if (!c || btn.classList.contains('on')) return;
+      stopBaAnim();
       document.querySelectorAll('#ba-tabs button[data-ba]').forEach(b => b.classList.toggle('on', b === btn));
+      if (!REDUCED_MOTION) baStage.classList.add('switching');
+      setTimeout(() => {
+        baBefore.src = c.before;
+        baAfter.src = c.after;
+        baCaption.innerHTML = c.caption;
+        baStage.classList.remove('switching');
+        const cur = Number(baRange.value);
+        if (!REDUCED_MOTION && (cur < 18 || cur > 82)) tweenBaPos(cur, 50, 420);
+      }, REDUCED_MOTION ? 0 : 120);
     };
   });
 }
@@ -1056,6 +1279,130 @@ if (tryRefreshBtn) {
     document.querySelectorAll('.mode-switch button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === 'refresh'));
     refreshPreview();
   });
+}
+
+/* ==================== ANIMACJE STRONY (UEWSlides motion language) ==================== */
+function animateCount(el) {
+  if (REDUCED_MOTION || el.dataset.counted) return;
+  el.dataset.counted = '1';
+  const duration = 900;
+  const t0 = performance.now();
+  if (el.dataset.countPair) {
+    const [a, b] = el.dataset.countPair.split(',').map(Number);
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / duration);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(a * e) + '×' + Math.round(b * e);
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = a + '×' + b;
+    };
+    requestAnimationFrame(tick);
+    return;
+  }
+  const target = parseFloat(el.dataset.count);
+  const dec = parseInt(el.dataset.dec || '0', 10);
+  const suffix = el.dataset.suffix || '';
+  const fmt = v => (dec > 0 ? v.toFixed(dec).replace('.', ',') : String(Math.round(v))) + suffix;
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / duration);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(target * e);
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = fmt(target);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* Pasek postępu czytania + aktywna sekcja w nawigacji */
+const progressBar = document.getElementById('scroll-progress');
+const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+const trackedSections = navLinks
+  .map(a => ({ link: a, el: document.querySelector(a.getAttribute('href')) }))
+  .filter(item => item.el);
+
+function updateScrollUi() {
+  if (progressBar && !REDUCED_MOTION) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+  }
+  if (trackedSections.length) {
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+    let currentId = atBottom ? '#' + trackedSections[trackedSections.length - 1].el.id : null;
+    if (!currentId) {
+      const marker = window.scrollY + 140;
+      for (let i = 0; i < trackedSections.length; i++) {
+        const top = trackedSections[i].el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) currentId = '#' + trackedSections[i].el.id;
+      }
+    }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === currentId));
+  }
+}
+window.addEventListener('scroll', updateScrollUi, { passive: true });
+window.addEventListener('resize', updateScrollUi, { passive: true });
+window.addEventListener('hashchange', () => setTimeout(updateScrollUi, 60));
+updateScrollUi();
+
+/* Liczniki w Hero (start po wejściu okładki) */
+if (!REDUCED_MOTION) {
+  setTimeout(() => {
+    document.querySelectorAll('.hero-metrics [data-count], .hero-metrics [data-count-pair]').forEach(animateCount);
+  }, 420);
+}
+
+/* Odsłanianie sekcji i belek UEW przy przewijaniu (IntersectionObserver + fallback scroll) */
+if (!REDUCED_MOTION) {
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal], [data-stagger]'));
+  const pending = new Set();
+
+  const markVisible = (el, immediate) => {
+    if (el.classList.contains('is-in')) return;
+    pending.delete(el);
+    el.classList.add('is-in');
+    el.querySelectorAll('[data-count], [data-count-pair]').forEach(c => {
+      setTimeout(() => animateCount(c), immediate ? 0 : 140);
+    });
+    const delayStr = el.style.getPropertyValue('--d') || '0';
+    const delayMs = parseInt(delayStr, 10) || 0;
+    const settleMs = immediate ? 0 : (el.hasAttribute('data-stagger') ? 900 : delayMs + 720);
+    if (settleMs === 0) el.classList.add('is-done');
+    else setTimeout(() => el.classList.add('is-done'), settleMs);
+  };
+
+  const checkPending = immediate => {
+    const vh = window.innerHeight || 900;
+    pending.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94) markVisible(el, immediate);
+    });
+  };
+
+  /* Elementy już nad lub w bieżącym oknie pozostają widoczne bez migotania */
+  const vh = window.innerHeight || 900;
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.94) markVisible(el, true);
+    else pending.add(el);
+  });
+  document.documentElement.classList.add('js-anim');
+
+  if (pending.size) {
+    if ('IntersectionObserver' in window) {
+      const revObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            markVisible(entry.target, false);
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+      pending.forEach(el => revObs.observe(el));
+    }
+    window.addEventListener('scroll', () => checkPending(false), { passive: true });
+    window.addEventListener('resize', () => checkPending(false), { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(() => checkPending(false), 80));
+  }
 }
 
 document.querySelectorAll('.ai-card[data-ai]').forEach(link => {

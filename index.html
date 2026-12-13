@@ -869,7 +869,12 @@ footer a:hover { color: var(--accent); }
 <div class="toast" id="toast">Skopiowano prompt do schowka.</div>
 
 <script>
-const PROMPT_NEW = `Użyj załączonego pliku szablon-uew-ai.html jako dokładnego szablonu prezentacji (przeczytaj dokumentację i ściągawkę komponentów v3 w komentarzu na samej górze pliku).
+const TEMPLATE_RAW_URL = 'https://raw.githubusercontent.com/OskarKaptacz/UEW-prezentacje-html-ai/main/szablon-uew-ai.html';
+
+const PROMPT_NEW = `Pobierz dokładny szablon prezentacji HTML z linku na GitHubie:
+${TEMPLATE_RAW_URL}
+(lub użyj załączonego przeze mnie pliku szablon-uew-ai.html — w Microsoft 365 Copilot skorzystaj z załącznika) i przeczytaj dokumentację oraz ściągawkę 14 komponentów v3 w komentarzu na samej górze pliku.
+
 KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
 
 MÓJ TEMAT I MATERIAŁY:
@@ -880,7 +885,9 @@ MÓJ TEMAT I MATERIAŁY:
 
 Zwróć gotowy, kompletny plik HTML do pobrania.`;
 
-const PROMPT_REFRESH = `Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając załączonego pliku szablon-uew-ai.html jako dokładnego szablonu (przeczytaj dokumentację i snippety 14 komponentów v3 w komentarzu na górze pliku).
+const PROMPT_REFRESH = `Odśwież załączoną prezentację (PDF/PPTX) do nowoczesnego formatu HTML, używając dokładnego szablonu z linku na GitHubie:
+${TEMPLATE_RAW_URL}
+(lub załączonego przeze mnie pliku szablon-uew-ai.html — w Microsoft 365 Copilot skorzystaj z załącznika) i przeczytaj dokumentację oraz snippety 14 komponentów v3 w komentarzu na górze pliku.
 
 KRYTYCZNA ZASADA: NIE zmieniaj, NIE upraszczaj i NIE przepisuj sekcji <style> ani silnika UEWSlides w <script>. Skopiuj je w 100% bez zmian (np. skryptem Pythona) i podmień wyłącznie fragment między <!-- === UEW:SLIDES:START === --> a <!-- === UEW:SLIDES:END === --> oraz blok między /* === UEW:DATA:START === */ a /* === UEW:DATA:END === */.
 
@@ -930,12 +937,12 @@ document.querySelectorAll('.ai-card[data-ai]').forEach(link => {
     const enc = encodeURIComponent(prompt);
     if (ai === 'claude') {
       link.href = 'https://claude.ai/new?q=' + enc;
-      copyText(prompt, 'Otwieram Claude z gotowym promptem (również w schowku) — załącz szablon-uew-ai.html.');
+      copyText(prompt, 'Otwieram Claude z gotowym promptem i linkiem do szablonu HTML na GitHubie (również w schowku).');
     } else if (ai === 'chatgpt') {
       link.href = 'https://chatgpt.com/?q=' + enc;
-      copyText(prompt, 'Otwieram ChatGPT z gotowym promptem (również w schowku) — załącz szablon-uew-ai.html.');
+      copyText(prompt, 'Otwieram ChatGPT z gotowym promptem i linkiem do szablonu HTML na GitHubie (również w schowku).');
     } else {
-      copyText(prompt, 'Prompt skopiowany. W nowej karcie wklej Cmd/Ctrl+V i załącz szablon-uew-ai.html.');
+      copyText(prompt, 'Prompt z linkiem do szablonu skopiowany. W nowej karcie wklej Cmd/Ctrl+V (w Copilot 365 załącz też szablon-uew-ai.html).');
     }
   });
 });

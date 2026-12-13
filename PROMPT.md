@@ -2,6 +2,8 @@
 
 Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 
+> **⚡ Jeszcze szybciej (Microsoft 365 Copilot & Claude):** zamiast za każdym razem załączać szablon i kopiować prompt, pobierz raz paczkę **[`uew-prezentacja-html-skill.zip`](uew-prezentacja-html-skill.zip)** (`25 KB`) i wgraj ją w Copilot przez **Plugins → Add ⌄ → Upload** (w Claude: **Settings → Skills**). Potem wystarczy zwykłe zdanie z tematem albo załączony PDF!
+
 ---
 
 ## Wariant 0 (NAJLEPSZY dla uczelnianego Microsoft 365 Copilot / ChatGPT / Claude): załącz jeden plik `szablon-uew-ai.html`

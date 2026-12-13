@@ -182,7 +182,16 @@ section.sec.alt { background: #fff; border-top: 1px solid var(--rule); border-bo
 .sec-lead { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 720px; }
 
 /* ==================== KROKI ==================== */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+.skill-box {
+  margin-top: 26px; background: linear-gradient(135deg, #f0f4ff 0%, #fff9ea 100%);
+  border: 1.5px solid var(--brand); border-radius: 16px; padding: 22px 26px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+  box-shadow: 0 10px 26px rgba(25, 40, 120, .07);
+}
+.skill-box h3 { font-size: 18px; color: var(--brand); margin: 4px 0 4px; }
+.skill-box p { font-size: 13.5px; color: var(--muted); max-width: 680px; }
+.skill-box code { background: #fff; border: 1px solid var(--rule); color: var(--brand); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
 .card {
   background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--brand);
   border-radius: 16px; padding: 26px;
@@ -400,7 +409,7 @@ footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
       <a href="#research">Research</a>
       <a href="#uew">Logo UEW</a>
     </div>
-    <a class="nav-cta" href="szablon-uew-ai.html" download="szablon-uew-ai.html">⬇ Pobierz szablon AI</a>
+    <a class="nav-cta" href="uew-prezentacja-html-skill.zip" download="uew-prezentacja-html-skill.zip">⚡ Pobierz Skill (.zip)</a>
   </div>
 </nav>
 
@@ -412,9 +421,9 @@ footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
       <h1>Nowoczesne prezentacje HTML w&nbsp;stylu <em>UEW</em> — bez pisania kodu</h1>
       <p class="hero-sub">Jeden plik szablonu + gotowy prompt zamieniają Twoje notatki albo stary wykład <b>PDF / PPTX</b> w animowaną prezentację z wykresami SVG, oknem prezentera i eksportem do PDF.</p>
       <div class="hero-actions">
-        <a class="btn btn-accent" href="szablon-uew-ai.html" download="szablon-uew-ai.html">⬇ Pobierz szablon AI (81 KB)</a>
+        <a class="btn btn-accent" href="uew-prezentacja-html-skill.zip" download="uew-prezentacja-html-skill.zip">⚡ Pobierz Skill (.zip · 25 KB)</a>
+        <a class="btn btn-ghost" href="szablon-uew-ai.html" download="szablon-uew-ai.html">⬇ Sam szablon HTML</a>
         <a class="btn btn-ghost" href="demo.html">▶ Demo na żywo</a>
-        <a class="btn btn-ghost" href="#research">📊 Sekcja Research</a>
       </div>
       <div class="hero-metrics">
         <div class="hm"><b>35 s</b><span>odświeżenie 10-slajdowego PDF w Copilot 365</span></div>
@@ -445,6 +454,18 @@ footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
     <span class="sec-kicker">Dla wykładowców i studentów nietechnicznych</span>
     <h2 class="sec-h2">Od notatek lub starego PDF do gotowych slajdów w&nbsp;3 krokach</h2>
     <p class="sec-lead">Nie instalujesz żadnych programów i nie dotykasz kodu. Wszystkie style, dokumentacja 14 komponentów v3, wykresy SVG i skróty prezentacji siedzą już w jednym, neutralnym pliku <code>szablon-uew-ai.html</code>.</p>
+
+    <div class="skill-box">
+      <div>
+        <span class="ai-pill rec">Najwygodniej · 1 raz na zawsze (Copilot 365 &amp; Claude)</span>
+        <h3>Wgraj gotowy Skill w Microsoft 365 Copilot — bez kopiowania promptów</h3>
+        <p>Pobierz paczkę <code>uew-prezentacja-html-skill.zip</code> (25 KB, ma w środku <code>SKILL.md</code> i szablon v3.1), w Copilot otwórz <b>Plugins → Add ⌄ → Upload</b> i upuść plik. Od tego momentu wystarczy napisać temat albo wrzucić swój PDF wykładu!</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-brand" href="uew-prezentacja-html-skill.zip" download="uew-prezentacja-html-skill.zip">⚡ Pobierz Skill (.zip)</a>
+        <a class="btn btn-outline" href="https://copilot.cloud.microsoft/plugins" target="_blank" rel="noopener">Otwórz Plugins w Copilot ↗</a>
+      </div>
+    </div>
 
     <div class="steps">
       <div class="card">

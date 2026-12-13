@@ -140,11 +140,22 @@ Po rozbudowie silnika do **v3** (na podstawie audytu rzeczywistych wykładów ak
   - **10/10 slajdów** z zachowaniem pełnej merytoryki, notatek mówcy (`N`), działającego spisu slajdów (`G`) i paska sterowania `.dock`.
   - **Przerysowanie starego diagramu:** statyczny, przestarzały rysunek architektury z PDF został automatycznie zamieniony na czysty, wektorowy schemat inline SVG w palecie UEW z animacją na kliknięcie (`.frag data-step="1"`).
   - **Korekta redakcyjna:** Copilot sam wykrył i poprawił literówkę obecną w oryginalnym nagłówku tabeli oraz udokumentował ją w podsumowaniu.
-- **Wniosek praktyczny:** obawa, że przeglądarkowy czat uczelniany okaże się zbyt słaby na realne wykłady, **nie potwierdziła się dla pojedynczego wykładu (5–12 slajdów)**. Warunkiem sukcesu jest załączenie gotowego `index.html` v3 i wyraźny nakaz skopiowania silnika bez zmian przez Code Interpreter. Przy bardzo długich plikach semestralnych (np. 80–170 slajdów) należy wskazywać zakres stron (po 10–12 slajdów naraz).
+- **Wniosek praktyczny:** obawa, że przeglądarkowy czat uczelniany okaże się zbyt słaby na realne wykłady, **nie potwierdziła się dla pojedynczego wykładu (5–12 slajdów)**. Warunkiem sukcesu jest załączenie gotowego `szablon-uew-ai.html` v3.1 i wyraźny nakaz skopiowania silnika bez zmian przez Code Interpreter. Przy bardzo długich plikach semestralnych (np. 80–170 slajdów) należy wskazywać zakres stron (po 10–12 slajdów naraz).
 
 ---
 
-## 9. Rekomendacja końcowa: jakiej ścieżki użyć na UEW?
+## 9. Eksperyment 6: Test paczki Skilla (`.zip` z `SKILL.md`) w uczelnianym Microsoft 365 Copilot
+
+Uczelniany Microsoft 365 Copilot wyświetla w zakładce **Plugins → `Add ⌄` → `Upload`** formularz wgrywania własnych skilli (*„Must be a `SKILL.md` file or a `.zip` package that includes a `SKILL.md` file”*). Sprawdziliśmy, czy wykładowca może wgrać raz naszą paczkę [`uew-prezentacja-html-skill.zip`](uew-prezentacja-html-skill.zip) (`SKILL.md` + `assets/szablon-uew-ai.html`), żeby nie musiał już załączać pliku w każdym czacie.
+
+### Wynik testu na koncie uczelnianym UEW
+- **Upload i walidacja YAML:** **SUKCES** — Copilot przyjął plik `.zip` bez błędu i pokazał `uew-prezentacja-html` w pickerze skilli w czacie.
+- **Wywołanie w czacie** (zarówno opisowo, jak i po jawnym przypięciu tagu `uew-prezentacja-html`): **NIEZADZIAŁAŁO** — Copilot zwrócił komunikat *„Uwaga: wskazany skill nie był dostępny, dlatego przygotowałem samodzielną wersję prezentacji HTML”* i wygenerował generyczną, ciemną prezentację bez naszego szablonu UEW.
+- **Wniosek:** na edukacyjnej licencji M365 Copilot Chat interfejs pozwala wgrać i wybrać własny skill `.zip`, ale warstwa wykonawcza czatu nie udostępnia jeszcze customowego skilla (ani jego zasobów `assets/`) w sesji Code Interpretera. Dlatego **jedyną sprawdzoną i niezawodną metodą w uczelnianym Microsoft 365 Copilot pozostaje załączenie neutralnego pliku [`szablon-uew-ai.html`](szablon-uew-ai.html) przez spinacz** (100% stylu UEW, 35–53 s, 0 zł), natomiast paczka `.zip` pozostaje w repo dla użytkowników **Claude (`Settings → Skills`)** oraz płatnego **Copilot Studio**.
+
+---
+
+## 10. Rekomendacja końcowa: jakiej ścieżki użyć na UEW?
 
 | Ścieżka | Dla kogo | Co trzeba zainstalować | Jak to działa | Jakość wizualna |
 |---|---|---|---|---|
@@ -154,7 +165,7 @@ Po rozbudowie silnika do **v3** (na podstawie audytu rzeczywistych wykładów ak
 
 ---
 
-## 10. Najważniejsze zasady, które potwierdził ten research
+## 11. Najważniejsze zasady, które potwierdził ten research
 
 1. **Nie każ AI wymyślać silnika od zera.** Oddzielenie gotowego, sprawdzonego silnika (`<style>` + `UEWSlides`) od treści slajdów i `DATA` podnosi jakość nawet w przeglądarkowym Copilocie do poziomu ręcznie dopracowanej prezentacji.
 2. **Zawsze sprawdzaj slajdy wzrokowo, nie tylko w konsoli.** Drobne błędy CSS (jak łamanie `<span>` czy zjedzone spacje w flexboxie) nie zgłaszają żadnych błędów w DevTools.

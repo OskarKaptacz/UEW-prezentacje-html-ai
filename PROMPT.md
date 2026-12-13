@@ -2,7 +2,7 @@
 
 Nie korzystasz z gita ani VS Code? Wybierz jeden z poniższych wariantów.
 
-> **⚡ Jeszcze szybciej (Microsoft 365 Copilot & Claude):** zamiast za każdym razem załączać szablon i kopiować prompt, pobierz raz paczkę **[`uew-prezentacja-html-skill.zip`](uew-prezentacja-html-skill.zip)** (`25 KB`) i wgraj ją w Copilot przez **Plugins → Add ⌄ → Upload** (w Claude: **Settings → Skills**). Potem wystarczy zwykłe zdanie z tematem albo załączony PDF!
+> **Dla użytkowników Claude (`Settings → Skills`) i Copilot Studio:** dostępna jest gotowa paczka **[`uew-prezentacja-html-skill.zip`](uew-prezentacja-html-skill.zip)** (`25 KB`). W uczelnianym **Microsoft 365 Copilot Chat** wgrane customowe skille nie są obecnie uruchamiane w zwykłym czacie — tam używaj sprawdzonego **Wariantu 0** poniżej (załączenie `szablon-uew-ai.html` przez spinacz).
 
 ---
 

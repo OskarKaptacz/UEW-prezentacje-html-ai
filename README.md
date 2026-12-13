@@ -26,12 +26,12 @@
 ### Szybkie otwieranie (1 kliknięcie)
 
 <p>
-  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/uew-prezentacja-html-skill.zip"><img src="https://img.shields.io/badge/⚡_Pobierz_Skill_.zip_(Copilot_365_/_Claude)-FAAF0F?style=for-the-badge&logoColor=192878" alt="Pobierz paczkę Skill ZIP dla Copilot 365 i Claude"></a>
-  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/"><img src="https://img.shields.io/badge/🚀_Strona_startowa_+_Szablon_HTML-192878?style=for-the-badge" alt="Strona startowa i pobieranie szablonu"></a>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/"><img src="https://img.shields.io/badge/⬇_Pobierz_szablon--uew--ai.html_+_Auto--kopiuj-192878?style=for-the-badge" alt="Pobierz szablon-uew-ai.html i skopiuj prompt"></a>
   <a href="https://copilot.cloud.microsoft"><img src="https://img.shields.io/badge/Otwórz_w_Microsoft_365_Copilot_(UEW)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Otwórz w Microsoft 365 Copilot"></a>
   <a href="https://claude.ai/new?q=U%C5%BCyj%20za%C5%82%C4%85czonego%20pliku%20szablon-uew-ai.html%20jako%20dok%C5%82adnego%20szablonu%20prezentacji%20%28przeczytaj%20dokumentacj%C4%99%20i%20%C5%9Bci%C4%85gawk%C4%99%2014%20komponent%C3%B3w%20v3%20w%20komentarzu%20na%20g%C3%B3rze%20pliku%29.%0AKRYTYCZNA%20ZASADA%3A%20NIE%20zmieniaj%20%3Cstyle%3E%20ani%20silnika%20UEWSlides%20w%20%3Cscript%3E%20%E2%80%94%20skopiuj%20je%20w%20100%25%20bez%20zmian%20%28np.%20w%20Pythonie%29%20i%20podmie%C5%84%20wy%C5%82%C4%85cznie%20fragment%20mi%C4%99dzy%20%3C%21--%20%3D%3D%3D%20UEW%3ASLIDES%3ASTART%20%3D%3D%3D%20--%3E%20a%20%3C%21--%20%3D%3D%3D%20UEW%3ASLIDES%3AEND%20%3D%3D%3D%20--%3E%20oraz%20blok%20mi%C4%99dzy%20%2F%2A%20%3D%3D%3D%20UEW%3ADATA%3ASTART%20%3D%3D%3D%20%2A%2F%20a%20%2F%2A%20%3D%3D%3D%20UEW%3ADATA%3AEND%20%3D%3D%3D%20%2A%2F.%0A%0AM%C3%93J%20TEMAT%20I%20MATERIA%C5%81Y%3A%0A-%20Temat%3A%20%5BWPISZ%20TEMAT%5D%0A-%20Liczba%20slajd%C3%B3w%3A%20%5BNP.%208%20slajd%C3%B3w%5D%0A-%20Materia%C5%82y%20%28braki%20oznacz%20%5BDO%20UZUPE%C5%81NIENIA%5D%29%3A%20%5BWKLEJ%20NOTATKI%20LUB%20ZA%C5%81%C4%84CZ%20PDF%2FPPTX%20DO%20OD%C5%9AWIE%C5%BBENIA%5D%0A%0AZwr%C3%B3%C4%87%20gotowy%2C%20kompletny%20plik%20HTML%20do%20pobrania."><img src="https://img.shields.io/badge/Otwórz_w_Claude_(prompt_gotowy)-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Otwórz w Claude z gotowym promptem"></a>
   <a href="https://chatgpt.com/?q=U%C5%BCyj%20za%C5%82%C4%85czonego%20pliku%20szablon-uew-ai.html%20jako%20dok%C5%82adnego%20szablonu%20prezentacji%20%28przeczytaj%20dokumentacj%C4%99%20i%20%C5%9Bci%C4%85gawk%C4%99%2014%20komponent%C3%B3w%20v3%20w%20komentarzu%20na%20g%C3%B3rze%20pliku%29.%0AKRYTYCZNA%20ZASADA%3A%20NIE%20zmieniaj%20%3Cstyle%3E%20ani%20silnika%20UEWSlides%20w%20%3Cscript%3E%20%E2%80%94%20skopiuj%20je%20w%20100%25%20bez%20zmian%20%28np.%20w%20Pythonie%29%20i%20podmie%C5%84%20wy%C5%82%C4%85cznie%20fragment%20mi%C4%99dzy%20%3C%21--%20%3D%3D%3D%20UEW%3ASLIDES%3ASTART%20%3D%3D%3D%20--%3E%20a%20%3C%21--%20%3D%3D%3D%20UEW%3ASLIDES%3AEND%20%3D%3D%3D%20--%3E%20oraz%20blok%20mi%C4%99dzy%20%2F%2A%20%3D%3D%3D%20UEW%3ADATA%3ASTART%20%3D%3D%3D%20%2A%2F%20a%20%2F%2A%20%3D%3D%3D%20UEW%3ADATA%3AEND%20%3D%3D%3D%20%2A%2F.%0A%0AM%C3%93J%20TEMAT%20I%20MATERIA%C5%81Y%3A%0A-%20Temat%3A%20%5BWPISZ%20TEMAT%5D%0A-%20Liczba%20slajd%C3%B3w%3A%20%5BNP.%208%20slajd%C3%B3w%5D%0A-%20Materia%C5%82y%20%28braki%20oznacz%20%5BDO%20UZUPE%C5%81NIENIA%5D%29%3A%20%5BWKLEJ%20NOTATKI%20LUB%20ZA%C5%81%C4%84CZ%20PDF%2FPPTX%20DO%20OD%C5%9AWIE%C5%BBENIA%5D%0A%0AZwr%C3%B3%C4%87%20gotowy%2C%20kompletny%20plik%20HTML%20do%20pobrania."><img src="https://img.shields.io/badge/Otwórz_w_ChatGPT_(prompt_gotowy)-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="Otwórz w ChatGPT z gotowym promptem"></a>
   <a href="https://gemini.google.com/app"><img src="https://img.shields.io/badge/Otwórz_w_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Otwórz w Gemini"></a>
+  <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/uew-prezentacja-html-skill.zip"><img src="https://img.shields.io/badge/Skill_.zip_(Claude_/_Copilot_Studio)-643C82?style=for-the-badge" alt="Paczka Skill ZIP dla Claude i Copilot Studio"></a>
 </p>
 
 <sub><b>Claude</b> i <b>ChatGPT</b> otwierają się od razu z wklejonym promptem (<code>?q=</code>). <b>Microsoft 365 Copilot</b> i <b>Gemini</b> nie obsługują wklejania promptu przez URL — na <a href="https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/">stronie startowej</a> kliknięcie ich kafelka automatycznie kopiuje prompt do schowka (wystarczy <code>Cmd/Ctrl + V</code>).</sub>
@@ -44,13 +44,7 @@
 
 Nie potrzebujesz gita, terminala ani wiedzy programistycznej. Wystarczy przeglądarka i uczelniane konto **Microsoft 365 Copilot** (`copilot.cloud.microsoft`) albo ChatGPT / Claude.
 
-### Droga 1 (NAJWYGODNIEJSZA — instalujesz raz na zawsze w Microsoft 365 Copilot / Claude)
-
-1. Pobierz gotową paczkę **[`uew-prezentacja-html-skill.zip`](https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/uew-prezentacja-html-skill.zip)** (`25 KB` — ma w środku `SKILL.md` oraz kompletny szablon v3.1).
-2. W uczelnianym **Microsoft 365 Copilot** (`copilot.cloud.microsoft`) otwórz po lewej zakładkę **Plugins** → kliknij **`Add ⌄` → `Upload`** i wrzuć pobrany plik `.zip` *(ta sama paczka działa w Claude: `Settings → Skills`)*.
-3. **Gotowe!** Od teraz nie musisz już załączać szablonu ani kopiować promptu — po prostu napisz temat albo wrzuć swój stary wykład PDF/PPTX.
-
-### Droga 2 (bez instalacji Skilla — 3 kroki w ok. 3 minuty)
+### 3 sprawdzone kroki do gotowej prezentacji (ok. 3 minuty)
 
 1. **Otwórz [stronę startową](https://oskarkaptacz.github.io/UEW-prezentacje-html-ai/)** (1 kliknięciem pobierzesz neutralny plik [`szablon-uew-ai.html`](szablon-uew-ai.html) — z wbudowaną dokumentacją i snippetami wszystkich 14 komponentów v3 — oraz skopiujesz prompt).
 2. **Otwórz [`copilot.cloud.microsoft`](https://copilot.cloud.microsoft)** (konto uczelniane UEW — lub Claude / ChatGPT / Gemini z przycisków wyżej), kliknij spinacz **Dodaj załącznik**, wybierz pobrany plik `szablon-uew-ai.html` i wklej gotowy prompt z [**`PROMPT.md` (Wariant 0)**](PROMPT.md) ze swoim tematem i notatkami.
@@ -66,6 +60,8 @@ Nie potrzebujesz gita, terminala ani wiedzy programistycznej. Wystarczy przeglą
 ### Masz już stary wykład w PDF lub PowerPoint? (Tryb „Odświeżacza”)
 
 Nie musisz pisać prezentacji od zera. W [**`PROMPT.md` (Wariant 0B)**](PROMPT.md#wariant-0b-odświeżacz-starych-prezentacji-pdf--pptx--styl-uew) znajdziesz gotowy prompt do odświeżania istniejących wykładów: załączasz w AI nasz plik [`szablon-uew-ai.html`](szablon-uew-ai.html) **oraz swój plik `.pdf` / `.pptx`**, a AI przenosi 100% merytoryki (definicje, tabele, wzory, kod, a nawet proste schematy przerysowane na klikalne SVG) na czysty styl UEW. *(Dla przeglądarkowego Copilota najlepiej podawać po 5–12 slajdów naraz.)*
+
+> **Uwaga o wgraniu paczki Skilla (`uew-prezentacja-html-skill.zip`):** paczkę w formacie Agent Skills (`SKILL.md` + `assets/szablon-uew-ai.html`) można wgrać w **Claude (`Settings → Skills`)** oraz w Copilot Studio. W naszym teście na uczelnianym **Microsoft 365 Copilot Chat** plik `.zip` przyjmuje się bez błędu przez `Plugins → Add → Upload`, ale przy wywołaniu w zwykłym czacie Copilot zgłasza *„wskazany skill nie był dostępny”* (ograniczenie środowiska/licencji edukacyjnej) — dlatego w uczelnianym Copilocie **zawsze używaj sprawdzonej drogi z załączeniem `szablon-uew-ai.html` przez spinacz** (szczegóły w [`RESEARCH.md`](RESEARCH.md)).
 
 ---
 
